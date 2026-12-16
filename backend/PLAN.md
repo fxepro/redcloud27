@@ -270,32 +270,31 @@ The marketing site (Netlify) stays separate. It posts forms to the API and gets 
 
 ---
 
-## 5. Data model (core tables)
+## 5. Data model
 
-```
-users (type: staff|client)        roles, permissions (spatie)
-accounts                          account_user (role: owner|member)
-contacts                          leads (source, form_key, campaign_id, payload json, utm json)
-pipelines, pipeline_stages        opportunities (account, contact, stage, amount, campaign_id)
-activities (polymorphic: call|meeting|email|note|task)
-tags, taggables
-scraper_runs (query, schedule)    import_batches, import_rows (match, decision)
-audiences (filter json)           email_templates
-campaigns, campaign_steps         campaign_sends, email_events
-suppressions
-products                          quotes, quote_items
-contracts
-projects, project_user            milestones, tasks, time_entries
-files (polymorphic, R2)           tickets, ticket_messages
-invoices, invoice_items           payments, credit_notes
-subscriptions (Cashier)           tax_rates, number_sequences
-frameworks, requirements          controls, control_requirement
-compliance_assessments (subject: redcloud|vendor|account)
-evidence (R2, expires_at)         vendors
-policies, policy_acknowledgements risks, risk_control
-settings                          activity_log (spatie)
-notifications
-```
+The full design — 62 tables in 7 areas, every column, keys, links and an overview diagram — is in
+**`docs/schema.html`** (data in `docs/schema-data.js`). Summary:
+
+- **Identity:** `users` (staff | client), roles/permissions, `account_user` (owner | member | billing),
+  `account_invitations`, `account_join_requests`, `login_events`, API tokens with named abilities.
+- **Sales:** `forms`, `leads`, `accounts`, `contacts`, `pipelines`, `pipeline_stages`, `opportunities`,
+  `activities` (on any record), `tags`.
+- **Growth:** `scraper_runs`, `auto_approve_rules`, `import_batches`, `import_rows`, `audiences`,
+  `email_templates`, `campaigns`, `campaign_steps`, `campaign_sends`, `email_events`, `suppressions`.
+- **Delivery:** `products`, `quotes`, `quote_items`, `contracts`, `projects`, `project_user`,
+  `milestones`, `tasks`, `time_entries`, `files` (R2), `tickets`, `ticket_messages`.
+- **Finance:** `tax_rates`, `number_sequences`, `invoices`, `invoice_items`, `payments`, `credit_notes`,
+  `subscriptions` (Cashier).
+- **Compliance:** `frameworks`, `requirements`, `controls`, `control_requirement`, `vendors`,
+  `compliance_assessments`, `assessment_results`, `evidence`, `policies`, `policy_acknowledgements`,
+  `risks`, `risk_control`.
+- **System:** `settings`, `notifications`, `activity_log`.
+
+Conventions: ULID primary keys (not guessable in the portal); `timestamptz` in UTC; soft deletes on
+business records; `created_by` / `updated_by`; money as whole cents + currency; statuses as checked
+strings driven by model-states; quotes, invoices and credit notes frozen once issued; logs, events and
+payments append-only; gap-free numbers from `number_sequences`. Leads, contacts and accounts carry the
+**provenance tag** (rule 7) as columns; leads and contacts carry **email consent**.
 
 ---
 

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database schema · Redcloud Platform docs</title>
+<style>
+  :root { --navy:#1d3557; --brand:#dc2836; --accent:#457b9d; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --soft:#f1f5f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font:14.5px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  article { max-width:1340px; margin:0 auto; padding:32px 28px 80px; }
+  h1, h2, h3 { color:var(--navy); letter-spacing:-0.02em; line-height:1.25; }
+  h1 { font-size:28px; margin:0 0 6px; }
+  h2 { font-size:21px; margin:40px 0 6px; padding-top:20px; border-top:1px solid var(--line); }
+  .lede { color:var(--muted); margin:0 0 18px; max-width:90ch; }
+  code { font:12.5px ui-monospace, "Cascadia Code", Consolas, monospace; background:var(--soft); padding:1px 5px; border-radius:4px; }
+  a { color:var(--accent); }
+  .stats { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 18px; }
+  .stats span { background:var(--soft); border-radius:999px; padding:3px 12px; font-size:13px; color:#334155; }
+  .stats b { color:var(--navy); }
+  .fig { border:1px solid var(--line); border-radius:14px; padding:12px; overflow-x:auto; background:#fcfdfe; }
+  .fig svg { display:block; min-width:1100px; width:100%; height:auto; }
+  .fig svg text { font-family:Inter, system-ui, sans-serif; }
+  .conv { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:12px; margin:10px 0; }
+  .conv div { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:#fff; }
+  .conv b { display:block; color:var(--navy); margin-bottom:2px; }
+  .conv p { margin:0; color:#334155; font-size:13.5px; }
+  table.fixes { width:100%; border-collapse:collapse; font-size:13.5px; }
+  table.fixes th, table.fixes td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  table.fixes th { background:var(--soft); color:var(--navy); }
+  /* table browser */
+  .bar { position:sticky; top:0; z-index:5; background:rgba(255,255,255,.95); backdrop-filter:blur(6px); padding:10px 0; display:flex; gap:8px; flex-wrap:wrap; align-items:center; border-bottom:1px solid var(--line); }
+  .bar input { height:34px; border:1px solid var(--line); border-radius:8px; padding:0 12px; font:inherit; min-width:240px; }
+  .bar a { font-size:13px; text-decoration:none; padding:5px 11px; border-radius:999px; background:var(--soft); color:#334155; font-weight:500; }
+  .bar a:hover { background:#e2e8f0; }
+  .area-d { color:var(--muted); margin:0 0 12px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(560px, 1fr)); gap:14px; align-items:start; }
+  .tb { border:1px solid var(--line); border-radius:12px; background:#fff; overflow:hidden; scroll-margin-top:70px; }
+  .tb:target { box-shadow:0 0 0 3px rgba(220,40,54,.35); border-color:var(--brand); }
+  .tb header { background:var(--navy); color:#fff; padding:9px 12px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .tb header h3 { color:#fff; margin:0; font:600 14px ui-monospace, "Cascadia Code", Consolas, monospace; }
+  .tb header .fl { margin-left:auto; display:flex; gap:4px; }
+  .fl i { font-style:normal; font-size:10.5px; font-weight:600; padding:1px 7px; border-radius:999px; background:rgba(255,255,255,.16); color:#e2e8f0; }
+  .tb .d { padding:8px 12px 6px; font-size:13px; color:#334155; border-bottom:1px solid var(--line); }
+  .tb table { width:100%; border-collapse:collapse; font-size:12.5px; table-layout:fixed; }
+  .tb td:nth-child(1) { width:34%; } .tb td:nth-child(2) { width:22%; }
+  .tb tr.grp td { width:auto; }
+  .tb td { padding:4px 12px; border-bottom:1px solid #f1f5f9; vertical-align:top; }
+  .tb td:first-child { font-family:ui-monospace, Consolas, monospace; overflow-wrap:anywhere; color:var(--ink); }
+  .tb td:nth-child(2) { font-family:ui-monospace, Consolas, monospace; overflow-wrap:anywhere; color:#7c3aed; }
+  .tb td:nth-child(3) { color:var(--muted); }
+  .tb tr.std td { color:#94a3b8 !important; }
+  .tb tr.grp td { background:#f8fafc; color:var(--accent) !important; font:600 11px Inter, sans-serif; letter-spacing:.04em; text-transform:uppercase; padding-top:6px; }
+  .tb tr.mixed td:first-child { padding-left:22px; }
+  .tb td a.fk { color:var(--brand); text-decoration:none; font-weight:600; }
+  .tb td a.fk:hover { text-decoration:underline; }
+  .tb .refs { padding:7px 12px 9px; font-size:12px; color:var(--muted); background:#fcfdfe; }
+  .tb .refs a { font-family:ui-monospace, Consolas, monospace; text-decoration:none; margin-right:6px; }
+  .hide { display:none !important; }
+  @media (max-width:1200px) { .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<article>
+  <h1>Database schema</h1>
+  <p class="lede">PostgreSQL, built with Laravel migrations. This page is the design to build from; the tables and columns come from <code>docs/schema-data.js</code> — edit that file and this page, the links and the "referenced by" lists update themselves.</p>
+  <div class="stats" id="stats"></div>
+
+  <h2 id="overview">Overview — how the main records connect</h2>
+  <p class="area-d">Core tables only (support tables such as tags, tasks or tax rates are in the lists below). An arrow reads <b>"one … has many …"</b>; red arrows are the lead conversion; dashed lines are rules, not foreign keys.</p>
+  <div class="fig"><svg id="erd" viewBox="0 0 1300 640" role="img" aria-label="Overview of how the main tables connect"></svg></div>
+
+  <h2 id="conventions">Conventions (apply to every table)</h2>
+  <div class="conv">
+    <div><b>IDs</b><p>Primary key <code>id</code> is a ULID (Laravel <code>HasUlids</code>): sortable by time and not guessable, so a client can't step through <code>/portal/invoices/1, 2, 3…</code>. Foreign keys are ULIDs too.</p></div>
+    <div><b>Timestamps</b><p>Every table has <code>created_at</code> and <code>updated_at</code> (<code>timestamptz</code>, stored in UTC, shown in America/Denver).</p></div>
+    <div><b>Soft delete <code>sd</code></b><p>Business records get <code>deleted_at</code>: "delete" archives, and the record can be restored. Hard deletes only for GDPR erasure requests.</p></div>
+    <div><b>Who changed it <code>by</code></b><p><code>created_by</code> and <code>updated_by</code> (→ users). The full before/after history is in <code>activity_log</code>.</p></div>
+    <div><b>Money</b><p>Whole cents in <code>bigint</code> columns ending <code>_cents</code>, plus a <code>currency</code> code (USD). Never floats.</p></div>
+    <div><b>Statuses</b><p>Strings with a check constraint, driven by spatie/model-states so only allowed moves happen (an invoice can't go from paid back to draft).</p></div>
+    <div><b>Frozen documents <code>imm</code></b><p>Quotes once sent, invoices and credit notes once issued are never edited. Changes are a new quote version, a credit note or a void.</p></div>
+    <div><b>Append-only <code>app</code></b><p>Logs, events, payments and acknowledgements are only ever inserted. A refund is a new negative payment, not an edit.</p></div>
+    <div><b>Numbering</b><p>Quote, invoice, credit-note and ticket numbers come from <code>number_sequences</code>, locked in the same transaction, so there are no gaps or doubles.</p></div>
+    <div><b>Emails and search</b><p>Emails are matched on <code>lower(email)</code>; Postgres full-text and trigram indexes power the global search across leads, contacts, accounts.</p></div>
+    <div><b>Package tables <code>pkg</code></b><p>Created by Laravel or a package (permissions, Sanctum, Cashier, notifications, activity log). Shown so the picture is complete; we don't design them.</p></div>
+    <div><b>Not shown</b><p>Framework tables: sessions, cache, jobs, failed_jobs, password reset tokens, Horizon metrics.</p></div>
+  </div>
+
+  <h2 id="fixes">Gaps from the plan, now filled</h2>
+  <table class="fixes">
+    <tr><th>Gap</th><th>Where it's handled</th></tr>
+    <tr><td>Provenance tag (source, load method, data quality)</td><td>A shared column group on <a href="#t-leads">leads</a>, <a href="#t-contacts">contacts</a> and <a href="#t-accounts">accounts</a>, linked back to the <a href="#t-import_rows">import row</a> it came from.</td></tr>
+    <tr><td>Email consent</td><td>A shared column group on leads and contacts, with when, where (form + checkbox wording from <a href="#t-forms">forms</a>) and IP.</td></tr>
+    <tr><td>Billing role in the portal</td><td><a href="#t-account_user">account_user</a>.role is owner | member | billing.</td></tr>
+    <tr><td>Join requests and invitations</td><td>New tables <a href="#t-account_join_requests">account_join_requests</a> and <a href="#t-account_invitations">account_invitations</a>.</td></tr>
+    <tr><td>Website forms (27 of them)</td><td>New <a href="#t-forms">forms</a> registry; each lead points at its form.</td></tr>
+    <tr><td>Auto-approve rules for Imports</td><td>New <a href="#t-auto_approve_rules">auto_approve_rules</a>; rows record who decided (empty = the rule).</td></tr>
+    <tr><td>Sign-in history, devices, lockouts</td><td>New <a href="#t-login_events">login_events</a> — also compliance evidence.</td></tr>
+    <tr><td>API permission controls</td><td><a href="#t-personal_access_tokens">personal_access_tokens</a> with named abilities.</td></tr>
+    <tr><td>"Start a project" in the portal</td><td>Creates an <a href="#t-opportunities">opportunity</a> with origin = portal_request.</td></tr>
+    <tr><td>Quote e-signature</td><td><a href="#t-quotes">quotes</a> store who accepted, typed name, IP, time and a hash of the PDF.</td></tr>
+    <tr><td>Assessment outcomes per requirement</td><td>New <a href="#t-assessment_results">assessment_results</a>.</td></tr>
+  </table>
+
+  <h2 id="tables">All tables</h2>
+  <div class="bar" id="bar"><input id="q" type="search" placeholder="Filter tables or columns… e.g. consent, stripe, →accounts"></div>
+  <div id="areas"></div>
+</article>
+
+<script src="schema-data.js"></script>
+<script>
+(function () {
+  const S = window.SCHEMA, G = window.SCHEMA_GROUPS, A = window.SCHEMA_AREAS;
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const id = (t) => 't-' + t.replace(/[^a-z_]/g, '_');
+  const names = new Set(S.map((x) => x.t));
+  const FLAG = { sd: 'soft delete', by: 'who changed', imm: 'frozen', app: 'append-only', pkg: 'package' };
+
+  // Expand column groups, find foreign keys, build "referenced by".
+  const refs = {};
+  S.forEach((tb) => {
+    tb.all = [];
+    tb.c.forEach((c) => tb.all.push({ c }));
+    (tb.mix || []).forEach((g) => { tb.all.push({ grp: G[g].label }); G[g].cols.forEach((c) => tb.all.push({ c, mixed: true })); });
+    (tb.f || []).includes('by') && tb.all.push({ grp: 'Standard' }, { c: ['created_by / updated_by', '→users?', ''], std: true });
+    tb.all.forEach((r) => {
+      if (!r.c || r.std) return; // created_by/updated_by would list nearly every table under users
+      const m = /^→([a-z_]+)/.exec(r.c[1]);
+      if (m && m[1] !== tb.t) (refs[m[1]] = refs[m[1]] || new Set()).add(tb.t);
+    });
+  });
+
+  const typeCell = (ty) => {
+    const m = /^→([a-z_]+)(\??)$/.exec(ty);
+    if (!m) return esc(ty);
+    return names.has(m[1]) ? '<a class="fk" href="#' + id(m[1]) + '">→ ' + m[1] + '</a>' + m[2] : '→ ' + esc(m[1]) + m[2];
+  };
+
+  let html = '', bar = '';
+  A.forEach(([key, title, desc]) => {
+    const tables = S.filter((x) => x.a === key);
+    bar += '<a href="#area-' + key + '">' + title + ' <b>' + tables.length + '</b></a>';
+    html += '<section class="area" data-area="' + key + '"><h2 id="area-' + key + '">' + title + '</h2><p class="area-d">' + desc + '</p><div class="grid">';
+    tables.forEach((tb) => {
+      const fl = (tb.f || []).map((f) => '<i title="' + FLAG[f] + '">' + f + '</i>').join('');
+      let rows = '<tr class="std"><td>id</td><td>ulid</td><td>primary key · created_at, updated_at' + ((tb.f || []).includes('sd') ? ', deleted_at' : '') + '</td></tr>';
+      tb.all.forEach((r) => {
+        if (r.grp) { rows += '<tr class="grp"><td colspan="3">' + esc(r.grp) + '</td></tr>'; return; }
+        rows += '<tr class="' + (r.mixed ? 'mixed' : '') + (r.std ? ' std' : '') + '"><td>' + esc(r.c[0]) + '</td><td>' + typeCell(r.c[1]) + '</td><td>' + esc(r.c[2]) + '</td></tr>';
+      });
+      const by = refs[tb.t] ? [...refs[tb.t]].sort().map((t) => '<a href="#' + id(t) + '">' + t + '</a>').join(' ') : '';
+      const text = (tb.t + ' ' + tb.d + ' ' + tb.all.map((r) => r.c ? r.c.join(' ') : '').join(' ')).toLowerCase();
+      html += '<div class="tb" id="' + id(tb.t) + '" data-text="' + esc(text).replace(/"/g, '&quot;') + '"><header><h3>' + esc(tb.t) + '</h3><span class="fl">' + fl + '</span></header>' +
+        '<div class="d">' + esc(tb.d) + '</div><table>' + rows + '</table>' + (by ? '<div class="refs">Referenced by: ' + by + '</div>' : '') + '</div>';
+    });
+    html += '</div></section>';
+  });
+  document.getElementById('areas').innerHTML = html;
+  document.getElementById('bar').insertAdjacentHTML('beforeend', bar);
+
+  const cols = S.reduce((n, tb) => n + tb.all.filter((r) => r.c).length + 1, 0);
+  const fks = Object.values(refs).reduce((n, s) => n + s.size, 0);
+  document.getElementById('stats').innerHTML = '<span><b>' + S.length + '</b> tables</span><span><b>' + A.length + '</b> areas</span>' +
+    '<span><b>~' + cols + '</b> columns</span><span><b>' + fks + '</b> table-to-table links</span>';
+
+  // Filter
+  const q = document.getElementById('q');
+  q.addEventListener('input', () => {
+    const v = q.value.trim().toLowerCase();
+    document.querySelectorAll('.tb').forEach((el) => el.classList.toggle('hide', v && !el.dataset.text.includes(v)));
+    document.querySelectorAll('.area').forEach((sec) => sec.classList.toggle('hide', !sec.querySelector('.tb:not(.hide)')));
+  });
+  if (location.hash) { const el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }
+
+  // ───── Overview diagram ─────
+  const W = 150, H = 38;
+  const BANDS = [
+    ['Growth intake', 20, 20, 200, 380, '#f2f8f9', '#a8dadc'],
+    ['Sales (CRM)', 240, 20, 380, 380, '#fff', '#457b9d'],
+    ['Delivery', 640, 20, 360, 380, '#fff', '#94a3b8'],
+    ['Finance', 1020, 20, 260, 380, '#fff', '#94a3b8'],
+    ['Identity', 20, 420, 380, 200, '#fff', '#94a3b8'],
+    ['Campaigns', 420, 420, 380, 200, '#fff7ed', '#f59e0b'],
+    ['Compliance', 820, 420, 470, 200, '#fff', '#94a3b8'],
+  ];
+  const N = {
+    forms: [45, 70], scraper_runs: [45, 160], import_batches: [45, 240], import_rows: [45, 320],
+    leads: [260, 190, 'lead'], accounts: [450, 70], contacts: [450, 160], opportunities: [450, 250], activities: [260, 320, 'muted'],
+    quotes: [660, 250], contracts: [660, 330], projects: [830, 160], milestones: [830, 250], tickets: [830, 70], files: [830, 330, 'muted'],
+    subscriptions: [1060, 70], invoices: [1060, 160], payments: [1060, 250], credit_notes: [1060, 330],
+    users: [45, 470], account_user: [230, 470], account_join_requests: [230, 555], login_events: [45, 555],
+    audiences: [440, 470], campaigns: [615, 470], campaign_sends: [615, 555], suppressions: [440, 555],
+    frameworks: [835, 470], requirements: [995, 470], controls: [995, 555], compliance_assessments: [835, 555], evidence: [1162, 512, 'small'],
+  };
+  // [from, to, style, label]
+  const E = [
+    ['forms', 'leads'], ['scraper_runs', 'import_batches'], ['import_batches', 'import_rows'], ['import_rows', 'leads', 'dash', 'approved rows load', 262, 296],
+    ['leads', 'accounts', 'red', 'convert'], ['leads', 'contacts', 'red'], ['leads', 'opportunities', 'red'],
+    ['accounts', 'contacts'], ['opportunities', 'quotes'], ['quotes', 'contracts'], ['quotes', 'projects'],
+    ['projects', 'milestones'], ['projects', 'tickets'], ['projects', 'invoices'], ['subscriptions', 'invoices'],
+    ['invoices', 'payments'], ['invoices', 'credit_notes'], ['accounts', 'tickets', 'arcTop'],
+    ['users', 'account_user'], ['account_user', 'accounts', 'up', 'client users', 418, 412], ['users', 'login_events'], ['account_user', 'account_join_requests', 'dash'],
+    ['audiences', 'campaigns'], ['campaigns', 'campaign_sends'], ['suppressions', 'campaign_sends', 'dash', 'checked first', 600, 541],
+    ['campaign_sends', 'leads', 'dashA', 'to leads + contacts'],
+    ['frameworks', 'requirements'], ['requirements', 'controls', 'dash', 'met by'], ['frameworks', 'compliance_assessments'], ['controls', 'evidence'], ['compliance_assessments', 'evidence'],
+  ];
+  const svg = document.getElementById('erd');
+  let s = '<defs>' + ['475569', 'dc2836', 'd97706'].map((c) => '<marker id="m' + c + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#' + c + '"/></marker>').join('') + '</defs>';
+  BANDS.forEach(([t, x, y, w, h, fill, stroke]) => {
+    s += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + fill + '" stroke="' + stroke + '" stroke-dasharray="4 4"/>' +
+      '<text x="' + (x + 14) + '" y="' + (y + 22) + '" font-size="11.5" font-weight="700" letter-spacing=".06em" fill="#64748b">' + t.toUpperCase() + '</text>';
+  });
+  const size = (k) => N[k][2] === 'small' ? [120, H] : [W, H];
+  const box = (k) => { const [x, y] = N[k]; const [w, h] = size(k); return { x, y, w, h, cx: x + w / 2, cy: y + h / 2 }; };
+  const edgeColor = { red: 'dc2836', dashA: 'd97706' };
+  E.forEach(([a, b, st, lbl, lx0, ly0]) => {
+    const A1 = box(a), B1 = box(b);
+    let x1, y1, x2, y2, d;
+    if (st === 'arcTop') { // accounts → tickets, over the top
+      x1 = A1.x + A1.w; y1 = A1.cy - 8; x2 = B1.x; y2 = B1.cy - 8;
+      d = 'M' + x1 + ' ' + y1 + ' C ' + (x1 + 120) + ' ' + (y1 - 30) + ', ' + (x2 - 140) + ' ' + (y2 - 30) + ', ' + x2 + ' ' + y2;
+    } else if (Math.abs(A1.cx - B1.cx) > (A1.w + B1.w) / 2 - 10) {
+      const right = B1.cx > A1.cx;
+      x1 = right ? A1.x + A1.w : A1.x; y1 = A1.cy; x2 = right ? B1.x : B1.x + B1.w; y2 = B1.cy;
+      const mx = (x1 + x2) / 2;
+      d = 'M' + x1 + ' ' + y1 + ' C ' + mx + ' ' + y1 + ', ' + mx + ' ' + y2 + ', ' + x2 + ' ' + y2;
+    } else {
+      const down = B1.cy > A1.cy;
+      x1 = A1.cx; y1 = down ? A1.y + A1.h : A1.y; x2 = B1.cx; y2 = down ? B1.y : B1.y + B1.h;
+      const my = (y1 + y2) / 2;
+      d = 'M' + x1 + ' ' + y1 + ' C ' + x1 + ' ' + my + ', ' + x2 + ' ' + my + ', ' + x2 + ' ' + y2;
+    }
+    const col = edgeColor[st] || '475569';
+    const dash = (st === 'dash' || st === 'dashA') ? ' stroke-dasharray="5 4"' : '';
+    s += '<path d="' + d + '" fill="none" stroke="#' + col + '" stroke-width="' + (st === 'red' ? 1.9 : 1.5) + '"' + dash + ' marker-end="url(#m' + col + ')"/>';
+    if (lbl) {
+      const lx = lx0 || (x1 + x2) / 2, ly = ly0 || (y1 + y2) / 2 - 6;
+      s += '<text x="' + lx + '" y="' + ly + '" text-anchor="middle" font-size="11" font-weight="600" fill="#' + (col === '475569' ? '334155' : col) + '" paint-order="stroke" stroke="#fff" stroke-width="4">' + lbl + '</text>';
+    }
+  });
+  Object.keys(N).forEach((k) => {
+    const b = box(k), kind = N[k][2];
+    const fill = kind === 'lead' ? '#fdecee' : kind === 'muted' ? '#f8fafc' : '#fff';
+    const stroke = kind === 'lead' ? '#dc2836' : names.has(k) ? '#457b9d' : '#cbd5e1';
+    s += '<a href="#' + id(k) + '"><rect x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '" rx="8" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (kind === 'lead' ? 1.8 : 1.2) + '"/>' +
+      '<text x="' + b.cx + '" y="' + (b.cy + 4.5) + '" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a" font-family="ui-monospace, Consolas, monospace">' + k + '</text></a>';
+  });
+  svg.innerHTML = s;
+})();
+</script>
+</body>
+</html>

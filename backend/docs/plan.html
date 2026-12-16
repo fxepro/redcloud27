@@ -549,30 +549,30 @@ external services — the module tracks them; it can't perform them.</p>
 <p>The marketing site (Netlify) stays separate. It posts forms to the API and gets a
 "Client login" link to <code>app.redcloudsystems.com/portal</code>.</p>
 <hr />
-<h2 id="5-data-model-core-tables">5. Data model (core tables)</h2>
-<pre><code>users (type: staff|client)        roles, permissions (spatie)
-accounts                          account_user (role: owner|member)
-contacts                          leads (source, form_key, campaign_id, payload json, utm json)
-pipelines, pipeline_stages        opportunities (account, contact, stage, amount, campaign_id)
-activities (polymorphic: call|meeting|email|note|task)
-tags, taggables
-scraper_runs (query, schedule)    import_batches, import_rows (match, decision)
-audiences (filter json)           email_templates
-campaigns, campaign_steps         campaign_sends, email_events
-suppressions
-products                          quotes, quote_items
-contracts
-projects, project_user            milestones, tasks, time_entries
-files (polymorphic, R2)           tickets, ticket_messages
-invoices, invoice_items           payments, credit_notes
-subscriptions (Cashier)           tax_rates, number_sequences
-frameworks, requirements          controls, control_requirement
-compliance_assessments (subject: redcloud|vendor|account)
-evidence (R2, expires_at)         vendors
-policies, policy_acknowledgements risks, risk_control
-settings                          activity_log (spatie)
-notifications
-</code></pre>
+<h2 id="5-data-model">5. Data model</h2>
+<p>The full design — 62 tables in 7 areas, every column, keys, links and an overview diagram — is in
+<strong><code>docs/schema.html</code></strong> (data in <code>docs/schema-data.js</code>). Summary:</p>
+<ul>
+<li><strong>Identity:</strong> <code>users</code> (staff | client), roles/permissions, <code>account_user</code> (owner | member | billing),
+  <code>account_invitations</code>, <code>account_join_requests</code>, <code>login_events</code>, API tokens with named abilities.</li>
+<li><strong>Sales:</strong> <code>forms</code>, <code>leads</code>, <code>accounts</code>, <code>contacts</code>, <code>pipelines</code>, <code>pipeline_stages</code>, <code>opportunities</code>,
+  <code>activities</code> (on any record), <code>tags</code>.</li>
+<li><strong>Growth:</strong> <code>scraper_runs</code>, <code>auto_approve_rules</code>, <code>import_batches</code>, <code>import_rows</code>, <code>audiences</code>,
+  <code>email_templates</code>, <code>campaigns</code>, <code>campaign_steps</code>, <code>campaign_sends</code>, <code>email_events</code>, <code>suppressions</code>.</li>
+<li><strong>Delivery:</strong> <code>products</code>, <code>quotes</code>, <code>quote_items</code>, <code>contracts</code>, <code>projects</code>, <code>project_user</code>,
+  <code>milestones</code>, <code>tasks</code>, <code>time_entries</code>, <code>files</code> (R2), <code>tickets</code>, <code>ticket_messages</code>.</li>
+<li><strong>Finance:</strong> <code>tax_rates</code>, <code>number_sequences</code>, <code>invoices</code>, <code>invoice_items</code>, <code>payments</code>, <code>credit_notes</code>,
+  <code>subscriptions</code> (Cashier).</li>
+<li><strong>Compliance:</strong> <code>frameworks</code>, <code>requirements</code>, <code>controls</code>, <code>control_requirement</code>, <code>vendors</code>,
+  <code>compliance_assessments</code>, <code>assessment_results</code>, <code>evidence</code>, <code>policies</code>, <code>policy_acknowledgements</code>,
+  <code>risks</code>, <code>risk_control</code>.</li>
+<li><strong>System:</strong> <code>settings</code>, <code>notifications</code>, <code>activity_log</code>.</li>
+</ul>
+<p>Conventions: ULID primary keys (not guessable in the portal); <code>timestamptz</code> in UTC; soft deletes on
+business records; <code>created_by</code> / <code>updated_by</code>; money as whole cents + currency; statuses as checked
+strings driven by model-states; quotes, invoices and credit notes frozen once issued; logs, events and
+payments append-only; gap-free numbers from <code>number_sequences</code>. Leads, contacts and accounts carry the
+<strong>provenance tag</strong> (rule 7) as columns; leads and contacts carry <strong>email consent</strong>.</p>
 <hr />
 <h2 id="6-phases">6. Phases</h2>
 <p>Each phase ends deployed and usable. Rough effort assumes focused work with me building.</p>

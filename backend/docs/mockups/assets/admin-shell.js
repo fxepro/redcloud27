@@ -57,7 +57,12 @@
     ]],
   ];
   const LINKS = { dashboard: 'admin-dashboard.html', leads: 'admin-leads.html' };
-  const linkFor = (k) => LINKS[k] || ('admin-modules.html#' + k);
+  // Layout option B ("areas"): ?nav=areas swaps the long sidebar for an area rail + page bar under the top bar.
+  const AREAS = new URLSearchParams(location.search).get('nav') === 'areas';
+  const Q = AREAS ? '?nav=areas' : '';
+  const linkFor = (k) => LINKS[k] ? LINKS[k] + Q : 'admin-modules.html' + Q + '#' + k;
+  const AREA_META = { '': ['Home', 'home'], Sales: ['Sales', 'target'], Growth: ['Growth', 'send'], Governance: ['Compliance', 'shield'],
+    Delivery: ['Delivery', 'folder'], Finance: ['Finance', 'receipt'], System: ['Admin', 'cog'] };
   window.rcNav = NAV;
 
   const host = document.getElementById('shell');
@@ -74,6 +79,7 @@
   });
 
   const content = document.getElementById('content');
+  if (AREAS) { buildAreas(); return; }
   const app = document.createElement('div'); app.className = 'app';
   app.innerHTML =
     '<aside class="side"><div class="logo"><img src="assets/logo-white.png" alt="Redcloud Systems"><small>Back office</small></div>' +
@@ -87,6 +93,48 @@
     '</header></div>';
   host.replaceWith(app);
   app.querySelector('.main').appendChild(content);
+  app.querySelector('.top .crumbs').insertAdjacentHTML('afterend', layoutSwitch());
+
+  // Mockup-only toggle between the two navigation layouts, keeping the current page.
+  function layoutSwitch() {
+    const here = location.pathname.split('/').pop() + location.hash;
+    const off = here.replace(/\?.*?(?=#|$)/, '');
+    const on = location.pathname.split('/').pop() + '?nav=areas' + location.hash;
+    return '<div class="lay-switch" title="Mockup only: compare navigation layouts"><span>Layout</span>' +
+      '<a href="' + off + '" class="' + (AREAS ? '' : 'on') + '">Sidebar</a><a href="' + on + '" class="' + (AREAS ? 'on' : '') + '">Areas</a></div>';
+  }
+
+  function buildAreas() {
+    const sum = (items) => items.reduce((t, it) => t + (+it[3] || 0), 0);
+    const cur = NAV.find(([, items]) => items.some((it) => it[0] === active)) || NAV[0];
+    let rail = '';
+    NAV.forEach(([sec, items]) => {
+      const [label, icon] = AREA_META[sec];
+      const n = sum(items);
+      rail += '<a class="' + (cur[0] === sec ? 'on' : '') + '" href="' + linkFor(items[0][0]) + '">' + svg(icon) +
+        '<span>' + label + '</span>' + (n ? '<b class="n">' + n + '</b>' : '') + '</a>';
+    });
+    const pages = cur[1].length > 1 ? cur[1] : [];
+    const sub = pages.map(([k, label, icon, badge, phase]) =>
+      '<a class="' + (k === active ? 'on' : '') + '" href="' + linkFor(k) + '">' + svg(icon) + label +
+      (badge ? '<span class="n">' + badge + '</span>' : '') + (phase ? '<em>' + phase + '</em>' : '') + '</a>').join('');
+    const area = AREA_META[cur[0]][0];
+    const app = document.createElement('div'); app.className = 'app areas';
+    document.body.classList.add('nav-areas');
+    app.innerHTML =
+      '<aside class="rail"><div class="logo"><img src="assets/logo-white.png" alt="Redcloud Systems"></div>' +
+      '<nav>' + rail + '</nav>' +
+      '<div class="me" title="Redcloud Admin · Owner · 2FA on"><div class="avatar">RA</div></div></aside>' +
+      '<div class="main"><div class="top-wrap"><header class="top"><div class="crumbs">Back office <span>/</span> ' +
+      (area !== 'Home' ? area + ' <span>/</span> ' : '') + '<b>' + crumb + '</b></div>' +
+      layoutSwitch() +
+      '<div class="search">' + svg('search') + '<input placeholder="Search leads, emails, companies…"><kbd>Ctrl K</kbd></div>' +
+      '<button class="icon-btn" title="Help">' + svg('help') + '</button>' +
+      '<button class="icon-btn" title="Notifications">' + svg('bell') + '<span class="dot"></span></button>' +
+      '</header>' + (sub ? '<nav class="subnav">' + sub + '</nav>' : '') + '</div></div>';
+    host.replaceWith(app);
+    app.querySelector('.main').appendChild(content);
+  }
 })();
 
 // Mockup-only: state switcher. Buttons carry data-go; body gets data-show.

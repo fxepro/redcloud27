@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mockup · Back office · Redcloud Platform</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/admin.css">
+<link rel="stylesheet" href="assets/admin.css?v=4">
 <style>
   /* Page building blocks used by admin-modules.js */
   .kpis { display:grid; grid-template-columns:repeat(var(--n,4), minmax(0,1fr)); gap:14px; margin-bottom:16px; }
@@ -152,7 +152,7 @@
   sh.dataset.crumb = def.title;
   document.title = 'Mockup · ' + def.title + ' · Redcloud Platform';
 </script>
-<script src="assets/admin-shell.js"></script>
+<script src="assets/admin-shell.js?v=4"></script>
 <script>
   document.getElementById('content').innerHTML = def.render();
   if (def.after) def.after();

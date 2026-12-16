@@ -1,4 +1,4 @@
-// Client portal shell: top bar with navigation. Needs admin-shell-free icons, so it defines its own.
+// Client portal shell: logo bar on top, section navigation in its own bar below. Needs admin-shell-free icons, so it defines its own.
 // Usage: <div id="pshell" data-active="overview"></div> then <main id="content" class="p-main">.
 (function () {
   const I = {
@@ -31,10 +31,10 @@
   const active = host.dataset.active;
   const top = document.createElement('header'); top.className = 'p-top';
   top.innerHTML = '<div class="in"><a class="logo" href="portal.html#overview"><img src="assets/logo-web.png" alt="Redcloud Systems"><small>Client portal</small></a>' +
-    '<nav class="p-nav">' + NAV.map(([k, t, ic, n]) => '<a href="portal.html#' + k + '" class="' + (k === active ? 'on' : '') + '">' + pIcon(ic) + t + (n ? '<span class="n">' + n + '</span>' : '') + '</a>').join('') + '</nav>' +
     '<div class="p-right"><a class="btn primary sm" href="portal.html#new">' + pIcon('plus') + 'Start a project</a>' +
     '<button class="icon-btn" title="Notifications">' + pIcon('bell') + '<span class="dot"></span></button>' +
-    '<a class="p-who" href="portal.html#profile" style="color:inherit"><div class="avatar">AP</div><div><b>Aisha Patel</b><small>Bright Path Nonprofit</small></div></a></div></div>';
+    '<a class="p-who" href="portal.html#profile" style="color:inherit"><div class="avatar">AP</div><div><b>Aisha Patel</b><small>Bright Path Nonprofit</small></div></a></div></div>' +
+    '<div class="p-sub"><nav class="p-nav">' + NAV.map(([k, t, ic, n]) => '<a href="portal.html#' + k + '" class="' + (k === active ? 'on' : '') + '">' + pIcon(ic) + t + (n ? '<span class="n">' + n + '</span>' : '') + '</a>').join('') + '</nav></div>';
   host.replaceWith(top);
   const foot = document.createElement('footer'); foot.className = 'p-foot';
   foot.innerHTML = '<span>© Redcloud Systems · Colorado Springs & Denver</span><a href="#">Privacy</a><a href="#">Terms</a><a href="#">hello@redcloudsystems.com</a><span style="margin-left:auto">Signed in with 2FA · sessions end after 8 h</span>';
