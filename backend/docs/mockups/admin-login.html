@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup · Admin login · Redcloud Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand:#dc2836; --brand-600:#c41f2c; --brand-50:#fdecee;
+    --navy:#1d3557; --navy-950:#142540; --accent:#457b9d; --accent-200:#a8dadc;
+    --ink:#0f172a; --ink-600:#475569; --ink-500:#64748b; --ink-300:#cbd5e1; --ink-200:#e2e8f0; --ink-100:#f1f5f9;
+    --ok:#15803d; --ok-bg:#ecfdf3;
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; }
+  body { font:15px/1.55 Inter, system-ui, sans-serif; color:var(--ink); background:#fff; }
+  h1, h2 { font-family:Sora, Inter, sans-serif; letter-spacing:-0.03em; margin:0; }
+
+  /* Mockup-only state switcher */
+  .mock-bar { position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:10; display:flex; gap:4px; padding:4px;
+    background:rgba(15,23,42,.88); border-radius:999px; box-shadow:0 6px 24px rgba(0,0,0,.25); font-size:12px; }
+  .mock-bar span { color:#94a3b8; padding:6px 8px 6px 12px; }
+  .mock-bar button { border:0; background:none; color:#e2e8f0; font:inherit; padding:6px 12px; border-radius:999px; cursor:pointer; }
+  .mock-bar button.on { background:#fff; color:var(--ink); font-weight:600; }
+
+  .wrap { display:grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); min-height:100%; }
+
+  /* Left: brand panel */
+  .brand { position:relative; overflow:hidden; color:#fff; padding:48px 56px; display:flex; flex-direction:column;
+    background:radial-gradient(1200px 600px at 10% 0%, #284259 0%, var(--navy) 45%, var(--navy-950) 100%); }
+  .brand::before { content:""; position:absolute; inset:0; opacity:.16;
+    background-image:
+      linear-gradient(rgba(168,218,220,.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(168,218,220,.5) 1px, transparent 1px);
+    background-size:44px 44px; mask-image:radial-gradient(ellipse at 70% 60%, #000 10%, transparent 70%); }
+  .brand::after { content:""; position:absolute; width:520px; height:520px; right:-160px; bottom:-200px; border-radius:50%;
+    background:radial-gradient(circle, rgba(220,40,54,.35), transparent 65%); }
+  .brand > * { position:relative; z-index:1; }
+  .brand img { width:170px; height:auto; }
+  .tag { display:inline-flex; align-items:center; gap:8px; margin-top:56px; padding:5px 12px; border:1px solid rgba(168,218,220,.35);
+    border-radius:999px; font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-200); width:max-content; }
+  .tag i { width:7px; height:7px; border-radius:50%; background:#4ade80; box-shadow:0 0 0 3px rgba(74,222,128,.2); }
+  .brand h1 { font-size:42px; line-height:1.1; margin-top:20px; max-width:15ch; }
+  .brand h1 em { font-style:normal; color:#ff8a93; }
+  .brand .lede { color:#c7d6e6; max-width:44ch; margin:16px 0 0; }
+  .modules { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; margin-top:36px; max-width:520px; }
+  .mod { display:flex; gap:12px; align-items:flex-start; padding:12px 14px; border-radius:12px; background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.09); backdrop-filter:blur(2px); }
+  .mod svg { flex:none; width:20px; height:20px; color:var(--accent-200); margin-top:1px; }
+  .mod b { display:block; font-size:14px; font-weight:600; }
+  .mod small { display:block; color:#9fb3c8; font-size:12.5px; line-height:1.4; }
+  .brand footer { margin-top:auto; padding-top:40px; display:flex; gap:18px; flex-wrap:wrap; color:#8ea5bd; font-size:12.5px; }
+  .brand footer span { display:inline-flex; align-items:center; gap:6px; }
+  .brand footer svg { width:14px; height:14px; }
+
+  /* Right: form */
+  .panel { display:flex; flex-direction:column; justify-content:center; padding:48px clamp(24px, 6vw, 96px); background:#fff; }
+  .card { width:100%; max-width:400px; margin:0 auto; }
+  .eyebrow { font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--brand); }
+  .card h2 { font-size:28px; margin-top:8px; }
+  .card .sub { color:var(--ink-500); margin:6px 0 28px; }
+  label { display:block; font-size:13.5px; font-weight:600; margin:0 0 6px; }
+  .row { display:flex; justify-content:space-between; align-items:baseline; }
+  .row a { font-size:13px; }
+  .field { position:relative; margin-bottom:18px; }
+  .field svg { position:absolute; left:12px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--ink-500); pointer-events:none; }
+  input[type=email], input[type=password], input[type=text] { width:100%; height:46px; padding:0 14px 0 40px; font:inherit; color:var(--ink);
+    border:1px solid var(--ink-300); border-radius:10px; background:#fff; outline:none; transition:border-color .15s, box-shadow .15s; }
+  input:focus { border-color:var(--accent); box-shadow:0 0 0 4px rgba(69,123,157,.15); }
+  .invalid input { border-color:var(--brand); box-shadow:0 0 0 4px rgba(220,40,54,.1); }
+  .show-pw { position:absolute; right:8px; top:50%; transform:translateY(-50%); border:0; background:none; color:var(--ink-500); font:inherit; font-size:13px; font-weight:600; cursor:pointer; padding:6px 8px; }
+  .check { display:flex; align-items:center; gap:10px; font-size:14px; color:var(--ink-600); margin:4px 0 22px; }
+  .check input { width:16px; height:16px; accent-color:var(--navy); margin:0; }
+  .btn { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; height:48px; border:0; border-radius:10px;
+    background:var(--brand); color:#fff; font:600 15px Inter, sans-serif; cursor:pointer; box-shadow:0 1px 0 rgba(255,255,255,.2) inset, 0 6px 16px rgba(220,40,54,.25); }
+  .btn:hover { background:var(--brand-600); }
+  .btn svg { width:18px; height:18px; }
+  .btn.ghost { background:#fff; color:var(--ink); border:1px solid var(--ink-300); box-shadow:none; margin-top:10px; }
+  a { color:var(--accent); text-decoration:none; font-weight:500; }
+  a:hover { text-decoration:underline; }
+  .alert { display:flex; gap:10px; padding:12px 14px; border-radius:10px; font-size:14px; margin-bottom:20px; }
+  .alert svg { flex:none; width:18px; height:18px; margin-top:1px; }
+  .alert.err { background:var(--brand-50); color:#851720; border:1px solid #f4a8b0; }
+  .alert.ok { background:var(--ok-bg); color:var(--ok); border:1px solid #bbf7d0; }
+  .err-text { color:var(--brand-600); font-size:13px; margin-top:6px; }
+  .otp { display:flex; gap:10px; margin:4px 0 8px; }
+  .otp input { width:100%; height:56px; padding:0; text-align:center; font:600 22px Sora, sans-serif; border:1px solid var(--ink-300); border-radius:10px; }
+  .hint { font-size:13px; color:var(--ink-500); margin-bottom:22px; }
+  .divider { display:flex; align-items:center; gap:12px; margin:28px 0 18px; color:var(--ink-500); font-size:12.5px; }
+  .divider::before, .divider::after { content:""; flex:1; height:1px; background:var(--ink-200); }
+  .portal-link { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border-radius:12px; background:var(--ink-100); color:var(--ink); font-size:14px; }
+  .portal-link:hover { text-decoration:none; background:#e8eef5; }
+  .portal-link small { display:block; color:var(--ink-500); font-size:12.5px; font-weight:400; }
+  .portal-link svg { width:18px; height:18px; color:var(--ink-500); }
+  .legal { margin-top:28px; font-size:12px; color:var(--ink-500); line-height:1.5; display:flex; gap:8px; }
+  .legal svg { flex:none; width:14px; height:14px; margin-top:2px; }
+  .lock-ico { width:56px; height:56px; border-radius:14px; display:grid; place-items:center; background:var(--brand-50); color:var(--brand); margin-bottom:18px; }
+  .lock-ico svg { width:26px; height:26px; }
+  [data-state] { display:none; }
+  body[data-show="signin"] [data-state~="signin"],
+  body[data-show="error"] [data-state~="error"],
+  body[data-show="twofa"] [data-state~="twofa"],
+  body[data-show="locked"] [data-state~="locked"],
+  body[data-show="reset"] [data-state~="reset"] { display:block; }
+
+  @media (max-width:900px) {
+    .wrap { grid-template-columns:1fr; }
+    .brand { padding:32px 24px 28px; }
+    .brand h1 { font-size:28px; }
+    .tag { margin-top:28px; }
+    .modules, .brand .lede, .brand footer { display:none; }
+    .mock-bar { top:auto; bottom:12px; }
+  }
+</style>
+</head>
+<body data-show="signin">
+
+<div class="mock-bar" role="toolbar" aria-label="Mockup states">
+  <span>Mockup state</span>
+  <button data-go="signin" class="on">Sign in</button>
+  <button data-go="error">Wrong password</button>
+  <button data-go="twofa">2FA code</button>
+  <button data-go="locked">Locked</button>
+  <button data-go="reset">Reset sent</button>
+</div>
+
+<div class="wrap">
+  <!-- Brand panel -->
+  <section class="brand">
+    <img src="assets/logo-white.png" alt="Redcloud Systems">
+    <div class="tag"><i></i>Back office · Staff only</div>
+    <h1>Run the whole business from <em>one place</em>.</h1>
+    <p class="lede">Leads, pipeline, prospecting, campaigns, projects, billing and compliance — every record linked, from first contact to paid invoice.</p>
+
+    <div class="modules">
+      <div class="mod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><div><b>CRM</b><small>Accounts, contacts, pipeline</small></div></div>
+      <div class="mod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><div><b>Prospecting</b><small>Find and enrich targets</small></div></div>
+      <div class="mod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-8-8 18-2-8-8-2z"/></svg><div><b>Campaigns</b><small>Audiences and sequences</small></div></div>
+      <div class="mod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Compliance</b><small>Controls, vendors, evidence</small></div></div>
+      <div class="mod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><div><b>Projects</b><small>Milestones, tasks, files</small></div></div>
+      <div class="mod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><div><b>Financials</b><small>Quotes, invoices, payments</small></div></div>
+    </div>
+
+    <footer>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Two-factor required</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>All activity is logged</span>
+      <span>app.redcloudsystems.com/admin</span>
+    </footer>
+  </section>
+
+  <!-- Form panel -->
+  <section class="panel">
+    <div class="card">
+
+      <!-- Sign in + wrong password -->
+      <div data-state="signin error">
+        <div class="eyebrow">Redcloud Platform</div>
+        <h2>Sign in to the back office</h2>
+        <p class="sub">Staff accounts only. Access is by invitation.</p>
+
+        <div data-state="error">
+          <div class="alert err" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+            <div>That email and password don't match. <b>3 attempts left</b> before the account locks for 15 minutes.</div></div>
+        </div>
+
+        <form onsubmit="event.preventDefault(); go('twofa')">
+          <label for="email">Work email</label>
+          <div class="field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <input id="email" type="email" autocomplete="username" placeholder="you@redcloudsystems.com" value="hello@redcloudsystems.com">
+          </div>
+
+          <div class="row"><label for="pw">Password</label><a href="#" onclick="go('reset');return false">Forgot password?</a></div>
+          <div class="field" id="pwfield">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <input id="pw" type="password" autocomplete="current-password" placeholder="••••••••••••" value="placeholder-pw">
+            <button type="button" class="show-pw" onclick="const i=document.getElementById('pw');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'Show':'Hide'">Show</button>
+          </div>
+
+          <label class="check"><input type="checkbox" checked> Keep me signed in on this device for 30 days</label>
+          <button class="btn" type="submit">Continue
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+      </div>
+
+      <!-- 2FA -->
+      <div data-state="twofa">
+        <div class="eyebrow">Step 2 of 2</div>
+        <h2>Enter your 6-digit code</h2>
+        <p class="sub">Open your authenticator app for <b>Redcloud Platform</b> · hello@redcloudsystems.com</p>
+        <form onsubmit="event.preventDefault()">
+          <div class="otp" aria-label="Authentication code">
+            <input inputmode="numeric" maxlength="1" value="4"><input inputmode="numeric" maxlength="1" value="8"><input inputmode="numeric" maxlength="1" value="2">
+            <input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1">
+          </div>
+          <div class="hint">Lost your device? <a href="#">Use a recovery code</a></div>
+          <label class="check"><input type="checkbox"> Trust this device for 30 days</label>
+          <button class="btn" type="submit">Verify and sign in</button>
+          <button class="btn ghost" type="button" onclick="go('signin')">Back</button>
+        </form>
+      </div>
+
+      <!-- Locked -->
+      <div data-state="locked">
+        <div class="lock-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <div class="eyebrow">Account temporarily locked</div>
+        <h2>Too many sign-in attempts</h2>
+        <p class="sub">For your security, sign-in is paused for <b>15 minutes</b>. We've emailed the account owner about this attempt.</p>
+        <button class="btn ghost" type="button" onclick="go('reset')">Reset password instead</button>
+      </div>
+
+      <!-- Reset sent -->
+      <div data-state="reset">
+        <div class="eyebrow">Password reset</div>
+        <h2>Check your inbox</h2>
+        <p class="sub">If <b>hello@redcloudsystems.com</b> has a staff account, a reset link is on its way. The link expires in 60 minutes.</p>
+        <div class="alert ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><div>You'll still need your 2FA code after resetting.</div></div>
+        <button class="btn ghost" type="button" onclick="go('signin')">Back to sign in</button>
+      </div>
+
+      <div class="divider">Not staff?</div>
+      <a class="portal-link" href="#"><div><b>Client portal</b><small>Projects, invoices and support for Redcloud clients</small></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+
+      <div class="legal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Authorized Redcloud Systems personnel only. Sign-ins, IP addresses and actions are recorded in the audit log.</span></div>
+    </div>
+  </section>
+</div>
+
+<script>
+  function go(s) {
+    document.body.dataset.show = s;
+    document.querySelectorAll('.mock-bar button').forEach(b => b.classList.toggle('on', b.dataset.go === s));
+    document.getElementById('pwfield').classList.toggle('invalid', s === 'error');
+  }
+  document.querySelectorAll('.mock-bar button').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+</script>
+</body>
+</html>

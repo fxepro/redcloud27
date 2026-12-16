@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redcloud Platform docs</title>
+<style>
+  :root { --text:#0f172a; --line:#e2e8f0; --bg:#f1f5f9; --side:#142540; --accent:#a8dadc; --on:#dc2836; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; margin:0; }
+  body { display:flex; background:var(--bg); color:var(--text); font:14px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  aside { width:320px; flex:none; background:var(--side); display:flex; flex-direction:column; }
+  aside h1 { color:#fff; font-size:15px; margin:0; padding:18px 18px 4px; letter-spacing:-0.01em; }
+  aside p { margin:0; padding:0 18px 14px; font-size:12px; color:#9fb9cf; border-bottom:1px solid rgba(255,255,255,.12); }
+  nav { overflow-y:auto; padding:10px 8px; }
+  nav a { display:block; padding:7px 10px; margin:1px 0; border-radius:8px; color:#d3e0ec; text-decoration:none; }
+  nav a:hover { background:rgba(255,255,255,.08); color:#fff; }
+  nav a b { display:inline-block; width:22px; font-weight:600; color:var(--accent); font-variant-numeric:tabular-nums; }
+  nav a.on { background:var(--on); color:#fff; font-weight:600; }
+  nav a.on b { color:#fff; }
+  nav a em { float:right; font-style:normal; font-size:11px; color:#7f9ab3; }
+  nav a.on em { color:#ffd5d9; }
+  nav .grp { display:flex; align-items:center; gap:8px; width:100%; margin:10px 0 2px; padding:6px 10px; border:0; border-radius:8px; background:none; color:#9fb9cf; font:inherit; font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; text-align:left; }
+  nav .grp:first-child { margin-top:0; }
+  nav .grp:hover { background:rgba(255,255,255,.06); color:#fff; }
+  nav .grp i { display:inline-grid; place-items:center; width:16px; height:16px; border:1px solid currentColor; border-radius:4px; font-style:normal; font-size:12px; line-height:1; flex:none; }
+  nav .grp span { margin-left:auto; font-weight:500; color:#6f8ca6; letter-spacing:0; }
+  nav .items[hidden] { display:none; }
+  .open { margin-top:auto; padding:12px 18px; border-top:1px solid rgba(255,255,255,.12); font-size:12px; }
+  .open a { color:var(--accent); text-decoration:none; }
+  main { flex:1; min-width:0; display:flex; }
+  iframe { flex:1; border:0; width:100%; height:100%; background:#fff; }
+  select { display:none; }
+  @media (max-width:760px) {
+    body { flex-direction:column; }
+    aside { width:auto; }
+    aside p, nav, .open { display:none; }
+    aside h1 { padding:12px 16px 6px; }
+    select { display:block; margin:0 16px 12px; padding:8px 10px; font:inherit; color:var(--text); background:#fff; border:1px solid var(--line); border-radius:8px; }
+  }
+</style>
+</head>
+<body>
+<aside>
+  <h1>Redcloud Platform docs</h1>
+  <p>Backend plans, mockups and specs</p>
+  <select id="pick" aria-label="Choose a page"></select>
+  <nav id="nav"></nav>
+  <div class="open"><a id="newtab" href="#" target="_blank" rel="noopener">Open this page in a new tab ↗</a></div>
+</aside>
+<main><iframe id="view" title="Page"></iframe></main>
+<script>
+  // Pages by category, numbered in this order. Add new pages under their category here.
+  // Markdown docs are rendered to HTML by build.py; the third value is an optional tag.
+  const GROUPS = [
+    ['Planning', [
+      ['Platform plan', 'plan.html', 'PLAN.md'],
+      ['Data flow: Sales & Growth', 'diagrams/sales-growth-flow.html', 'Diagram'],
+    ]],
+    ['Back office mockups', [
+      ['Admin login', 'mockups/admin-login.html', 'Phase 1'],
+      ['Admin dashboard', 'mockups/admin-dashboard.html', 'Phase 1'],
+      ['Leads list & detail', 'mockups/admin-leads.html', 'Phase 1'],
+      ['Accounts', 'mockups/admin-modules.html#accounts', 'Phase 2'],
+      ['Contacts', 'mockups/admin-modules.html#contacts', 'Phase 2'],
+      ['Opportunities', 'mockups/admin-modules.html#opps', 'Phase 2'],
+      ['Activities', 'mockups/admin-modules.html#activities', 'Phase 2'],
+      ['Prospecting', 'mockups/admin-modules.html#prospecting', 'Phase 3'],
+      ['Imports (staging)', 'mockups/admin-modules.html#imports', 'Phase 3'],
+      ['Compliance', 'mockups/admin-modules.html#compliance', 'Phase 4'],
+      ['Campaigns', 'mockups/admin-modules.html#campaigns', 'Phase 5'],
+      ['Projects', 'mockups/admin-modules.html#projects', 'Phase 6'],
+      ['Tickets', 'mockups/admin-modules.html#tickets', 'Phase 6'],
+      ['Quotes', 'mockups/admin-modules.html#quotes', 'Phase 7'],
+      ['Invoices', 'mockups/admin-modules.html#invoices', 'Phase 7'],
+      ['Users & roles', 'mockups/admin-modules.html#users', 'Phase 1'],
+      ['Audit log', 'mockups/admin-modules.html#audit', 'Phase 1'],
+      ['Settings', 'mockups/admin-modules.html#settings', 'Phase 1'],
+    ]],
+    ['Client portal mockups', [
+      ['Client sign-in & sign-up', 'mockups/portal-login.html', 'Phase 6'],
+      ['Overview', 'mockups/portal.html#overview', 'Phase 6'],
+      ['Projects', 'mockups/portal.html#projects', 'Phase 6'],
+      ['Start a project', 'mockups/portal.html#new', 'Phase 6'],
+      ['Requests', 'mockups/portal.html#requests', 'Phase 6'],
+      ['Quotes', 'mockups/portal.html#quotes', 'Phase 7'],
+      ['Billing', 'mockups/portal.html#billing', 'Phase 7'],
+      ['Company & team', 'mockups/portal.html#company', 'Phase 6'],
+      ['My profile', 'mockups/portal.html#profile', 'Phase 6'],
+    ]],
+  ];
+  const PAGES = GROUPS.flatMap(([, pages]) => pages);
+  const FIRST = PAGES[0][1];
+  const nav = document.getElementById('nav'), pick = document.getElementById('pick'),
+        view = document.getElementById('view'), newtab = document.getElementById('newtab');
+  let closed = [];
+  try { closed = JSON.parse(localStorage.getItem('rc-docs-closed') || '[]'); } catch (e) {}
+  function setOpen(g, open) {
+    g.items.hidden = !open; g.btn.setAttribute('aria-expanded', open); g.btn.querySelector('i').textContent = open ? '−' : '+';
+    closed = closed.filter((x) => x !== g.name).concat(open ? [] : [g.name]);
+    try { localStorage.setItem('rc-docs-closed', JSON.stringify(closed)); } catch (e) {}
+  }
+  let n = 0;
+  const groups = GROUPS.map(([name, pages]) => {
+    const btn = document.createElement('button'); btn.className = 'grp'; btn.type = 'button';
+    btn.innerHTML = '<i>−</i>' + name + '<span>' + pages.length + '</span>';
+    const items = document.createElement('div'); items.className = 'items';
+    const og = document.createElement('optgroup'); og.label = name;
+    pages.forEach(([t, f, tag]) => {
+      n++;
+      const a = document.createElement('a'); a.href = '#' + f; a.dataset.f = f;
+      a.innerHTML = '<b>' + n + '.</b> ' + t + (tag ? '<em>' + tag + '</em>' : '');
+      items.appendChild(a);
+      const o = document.createElement('option'); o.value = f; o.textContent = n + '. ' + t; og.appendChild(o);
+    });
+    nav.appendChild(btn); nav.appendChild(items); pick.appendChild(og);
+    const g = { name, btn, items, files: pages.map((p) => p[1]) };
+    btn.addEventListener('click', () => setOpen(g, items.hidden));
+    setOpen(g, !closed.includes(name));
+    return g;
+  });
+  function show(f) {
+    if (!PAGES.some((p) => p[1] === f)) f = FIRST;
+    if (view.getAttribute('src') !== f) view.setAttribute('src', f);
+    newtab.href = f; pick.value = f;
+    const g = groups.find((x) => x.files.includes(f)); if (g && g.items.hidden) setOpen(g, true);
+    nav.querySelectorAll('a').forEach((a) => a.classList.toggle('on', a.dataset.f === f));
+    document.title = PAGES.find((p) => p[1] === f)[0] + ' · Redcloud Platform docs';
+    try { localStorage.setItem('rc-docs-last', f); } catch (e) {}
+  }
+  window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+  pick.addEventListener('change', () => { location.hash = pick.value; });
+  let start = location.hash.slice(1);
+  if (!start) { try { start = localStorage.getItem('rc-docs-last') || ''; } catch (e) {} }
+  show(start || FIRST);
+</script>
+</body>
+</html>

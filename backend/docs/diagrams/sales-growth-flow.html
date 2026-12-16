@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data flow · Sales & Growth · Redcloud Platform</title>
+<style>
+  :root { --navy:#1d3557; --brand:#dc2836; --accent:#457b9d; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --soft:#f1f5f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font:15px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  article { max-width:1340px; margin:0 auto; padding:32px 28px 72px; }
+  h1, h2 { color:var(--navy); letter-spacing:-0.02em; line-height:1.25; }
+  h1 { font-size:28px; margin:0 0 6px; }
+  h2 { font-size:20px; margin:36px 0 10px; }
+  .lede { color:var(--muted); margin:0 0 20px; max-width:80ch; }
+  .fig { border:1px solid var(--line); border-radius:14px; padding:14px; overflow-x:auto; background:#fcfdfe; }
+  svg { display:block; min-width:1100px; width:100%; height:auto; }
+  svg text { font-family:Inter, system-ui, sans-serif; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  ol, ul { padding-left:22px; } li { margin:6px 0; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; vertical-align:top; padding:9px 12px; border-bottom:1px solid var(--line); }
+  th { background:var(--soft); color:var(--navy); }
+  code { font:13px ui-monospace, Consolas, monospace; background:var(--soft); padding:1px 5px; border-radius:4px; }
+  .tag { display:inline-block; font-size:12px; font-weight:600; padding:1px 8px; border-radius:999px; background:#fdecee; color:#a11a25; }
+  @media (max-width:900px) { .cols { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<article>
+  <h1>Sales &amp; Growth — data flow</h1>
+  <p class="lede">Where people and companies enter the system, and how they move between Prospecting, Leads, the CRM and Campaigns. The rule: <b>one front door</b> — every new person becomes a <b>Lead</b> first, and only qualified leads become Accounts, Contacts and Opportunities.</p>
+
+  <div class="fig">
+  <svg viewBox="0 0 1300 770" role="img" aria-label="Data flow between entry points, intake, leads, CRM records and the campaign loop">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker>
+      <marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#dc2836"/></marker>
+      <marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d97706"/></marker>
+      <style>
+        .h { font-size:12px; font-weight:700; letter-spacing:.06em; fill:#64748b; text-transform:uppercase; }
+        .t { font-size:14px; font-weight:700; fill:#0f172a; }
+        .s { font-size:12px; fill:#475569; }
+        .w { fill:#fff; }
+        .lbl { font-size:11.5px; fill:#334155; font-weight:600; }
+        .box { fill:#fff; stroke:#cbd5e1; stroke-width:1.2; }
+        .src { fill:#f2f8f9; stroke:#a8dadc; stroke-width:1.2; }
+        .stage { fill:#fffbeb; stroke:#f59e0b; stroke-width:1.4; stroke-dasharray:5 4; }
+        .later { fill:#f8fafc; stroke:#94a3b8; stroke-width:1.2; stroke-dasharray:5 4; }
+        .gate { fill:#1d3557; }
+        .lead { fill:#fdecee; stroke:#dc2836; stroke-width:1.6; }
+        .crm { fill:#fff; stroke:#457b9d; stroke-width:1.4; }
+        .camp { fill:#fff7ed; stroke:#f59e0b; stroke-width:1.2; }
+        .sup { fill:#fff; stroke:#dc2836; stroke-width:1.2; }
+        .a { stroke:#475569; stroke-width:1.6; fill:none; marker-end:url(#ar); }
+        .aR { stroke:#dc2836; stroke-width:1.8; fill:none; marker-end:url(#arR); }
+        .aA { stroke:#d97706; stroke-width:1.6; fill:none; marker-end:url(#arA); }
+        .dash { stroke-dasharray:5 4; }
+        .chip { fill:#fff; stroke:#f4a8b0; }
+      </style>
+    </defs>
+
+    <!-- Column headings -->
+    <text class="h" x="30" y="32">1 · Entry points</text>
+    <text class="h" x="300" y="32">2 · Intake checks</text>
+    <text class="h" x="540" y="32">3 · Leads</text>
+    <text class="h" x="780" y="32">4 · Qualify</text>
+    <text class="h" x="1000" y="32">5 · CRM records</text>
+
+    <!-- 1 · Entry points -->
+    <rect class="src" x="30" y="50" width="210" height="52" rx="10"/>
+    <text class="t" x="44" y="72">Website forms</text><text class="s" x="44" y="90">28 forms · page · UTM tags</text>
+    <rect class="src" x="30" y="115" width="210" height="52" rx="10"/>
+    <text class="t" x="44" y="137">Chat assistant</text><text class="s" x="44" y="155">contact card + transcript</text>
+    <rect class="stage" x="30" y="183" width="210" height="84" rx="10"/>
+    <text class="t" x="44" y="205">Scraper runs + CSV</text><text class="s" x="44" y="223">searches, schedules, uploads</text>
+    <text class="s" x="44" y="241" style="fill:#92400e;font-weight:600">staged in Imports —</text><text class="s" x="44" y="257" style="fill:#92400e;font-weight:600">only approved rows load</text>
+    <rect class="src" x="30" y="282" width="210" height="52" rx="10"/>
+    <text class="t" x="44" y="304">Campaign responses</text><text class="s" x="44" y="322">replies · form fills (see loop)</text>
+    <rect class="src" x="30" y="347" width="210" height="52" rx="10"/>
+    <text class="t" x="44" y="369">Manual entry</text><text class="s" x="44" y="387">“+ Add lead” by staff</text>
+    <rect class="later" x="30" y="420" width="210" height="62" rx="10"/>
+    <text class="t" x="44" y="442">Client portal sign-up</text><text class="s" x="44" y="460">Phase 6 · creates Account +</text><text class="s" x="44" y="475">Contact directly (known client)</text>
+
+    <!-- arrows to gate -->
+    <path class="a" d="M240 76 H298"/>
+    <path class="a" d="M240 141 H298"/>
+    <path class="aA" d="M240 225 H298"/><text class="lbl" x="244" y="217" style="fill:#92400e">load</text>
+    <path class="a" d="M240 308 H298"/>
+    <path class="a" d="M240 373 H298"/>
+
+    <!-- 2 · Intake gate -->
+    <rect class="gate" x="300" y="50" width="180" height="349" rx="12"/>
+    <text class="t w" x="316" y="78" style="fill:#fff">One front door</text>
+    <text class="s" x="316" y="98" style="fill:#a8dadc">every entry passes here</text>
+    <g style="font-size:12.5px;fill:#e2e8f0">
+      <text x="316" y="132">① Validate fields</text>
+      <text x="316" y="152">   + spam / bot filter</text>
+      <text x="316" y="184">② Dedupe: same email</text>
+      <text x="316" y="204">   or company domain?</text>
+      <text x="316" y="224" style="fill:#fbbf24">   → attach to the existing</text>
+      <text x="316" y="244" style="fill:#fbbf24">     lead / contact instead</text>
+      <text x="316" y="276">③ Tag the source</text>
+      <text x="316" y="296">   form · search · file · user</text>
+      <text x="316" y="328">④ Record email consent</text>
+      <text x="316" y="348">   opted in · none · opted out</text>
+      <text x="316" y="380">⑤ Notify hello@ (inbound)</text>
+    </g>
+
+    <!-- gate → leads -->
+    <path class="aR" d="M480 225 H538"/>
+
+    <!-- 3 · Leads -->
+    <rect class="lead" x="540" y="130" width="200" height="190" rx="12"/>
+    <text class="t" x="556" y="156">Leads</text>
+    <text class="s" x="556" y="174">one inbox for every new person</text>
+    <rect class="chip" x="556" y="188" width="88" height="22" rx="11"/><text class="lbl" x="568" y="203">New</text>
+    <rect class="chip" x="556" y="216" width="88" height="22" rx="11"/><text class="lbl" x="568" y="231">Contacted</text>
+    <rect class="chip" x="556" y="244" width="88" height="22" rx="11"/><text class="lbl" x="568" y="259">Qualified</text>
+    <text class="s" x="556" y="290">or: Disqualified · Spam</text>
+    <text class="s" x="556" y="308">score = fit + engagement</text>
+
+    <!-- 4 · Qualify -->
+    <path class="aR" d="M740 225 H788"/>
+    <polygon points="835,180 880,225 835,270 790,225" fill="#fff" stroke="#dc2836" stroke-width="1.6"/>
+    <text class="lbl" x="835" y="221" text-anchor="middle">Convert</text>
+    <text class="s" x="835" y="236" text-anchor="middle">qualified</text>
+
+    <!-- 5 · CRM records -->
+    <rect class="crm" x="1000" y="50" width="260" height="60" rx="10"/>
+    <text class="t" x="1016" y="74">Account</text><text class="s" x="1016" y="93">the company (new or matched)</text>
+    <rect class="crm" x="1000" y="130" width="260" height="60" rx="10"/>
+    <text class="t" x="1016" y="154">Contact</text><text class="s" x="1016" y="173">the person + consent status</text>
+    <rect class="crm" x="1000" y="210" width="260" height="60" rx="10"/>
+    <text class="t" x="1016" y="234">Opportunity</text><text class="s" x="1016" y="253">the deal · pipeline stages</text>
+    <path class="aR" d="M880 225 C 930 225, 940 80, 998 80"/>
+    <path class="aR" d="M880 225 C 940 225, 950 160, 998 160"/>
+    <path class="aR" d="M880 225 C 940 225, 950 240, 998 240"/>
+    <path class="a" d="M1130 270 V298"/><text class="lbl" x="1138" y="289">Won</text>
+    <rect class="later" x="1000" y="300" width="260" height="52" rx="10"/>
+    <text class="t" x="1016" y="322">Quote → Project → Invoice</text><text class="s" x="1016" y="340">Phases 6–7</text>
+    <text class="s" x="1000" y="380">Activities (calls, meetings, notes,</text>
+    <text class="s" x="1000" y="396">emails) attach to any record above.</text>
+
+    <!-- 6 · Campaign loop -->
+    <text class="h" x="820" y="522">6 · Campaign loop</text>
+    <path class="a" d="M640 320 V528"/><text class="lbl" x="648" y="430">leads</text>
+    <path class="a" d="M1260 160 H1288 V500 H700 V528"/><text class="lbl" x="1040" y="494">contacts</text>
+
+    <rect class="camp" x="560" y="530" width="180" height="84" rx="10"/>
+    <text class="t" x="576" y="554">Audience</text><text class="s" x="576" y="572">filter on Leads + Contacts</text><text class="s" x="576" y="589">(industry, area, tags, score)</text><text class="s" x="576" y="605" style="fill:#a11a25">minus suppression list</text>
+    <path class="aA" d="M740 572 H818"/>
+    <rect class="camp" x="820" y="530" width="180" height="84" rx="10"/>
+    <text class="t" x="836" y="554">Campaign send</text><text class="s" x="836" y="572">broadcast or sequence</text><text class="s" x="836" y="589">bulk provider (TBD)</text><text class="s" x="836" y="605">separate sending domain</text>
+    <path class="aA" d="M1000 572 H1058"/>
+    <rect class="camp" x="1060" y="530" width="220" height="170" rx="10"/>
+    <text class="t" x="1076" y="554">Responses</text>
+    <g class="s"><text x="1076" y="578">Reply → lead set to Contacted,</text><text x="1076" y="594">  logged as an activity</text>
+    <text x="1076" y="618">Open / click → engagement score</text>
+    <text x="1076" y="642">Fills a form → enters as a lead,</text><text x="1076" y="658">  tagged with the campaign</text>
+    <text x="1076" y="682" style="fill:#a11a25">Unsubscribe / bounce → suppress</text></g>
+
+    <rect class="sup" x="560" y="650" width="180" height="56" rx="10"/>
+    <text class="t" x="576" y="673">Suppression list</text><text class="s" x="576" y="692">never emailed again</text>
+    <path class="aR dash" d="M1060 678 H742"/>
+    <path class="aR dash" d="M650 650 V616"/><text class="lbl" x="658" y="638" style="fill:#a11a25">excluded</text>
+    <path class="a" d="M1170 700 V740 H515 V300 H538"/><text class="lbl" x="760" y="734">replies &amp; campaign form fills come back in through the front door</text>
+
+    <!-- Legend -->
+    <g transform="translate(30,540)">
+      <text class="h" x="0" y="0">Legend</text>
+      <rect class="src" x="0" y="14" width="34" height="18" rx="5"/><text class="s" x="44" y="28">entry point</text>
+      <rect class="stage" x="0" y="42" width="34" height="18" rx="5"/><text class="s" x="44" y="56">staging — not yet a record</text>
+      <rect class="later" x="0" y="70" width="34" height="18" rx="5"/><text class="s" x="44" y="84">later phase</text>
+      <rect class="lead" x="0" y="98" width="34" height="18" rx="5"/><text class="s" x="44" y="112">the single lead inbox</text>
+      <rect class="crm" x="0" y="126" width="34" height="18" rx="5"/><text class="s" x="44" y="140">CRM record</text>
+      <line x1="0" y1="168" x2="34" y2="168" stroke="#dc2836" stroke-width="1.8" marker-end="url(#arR)"/><text class="s" x="44" y="172">main path</text>
+      <line x1="0" y1="192" x2="34" y2="192" stroke="#dc2836" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arR)"/><text class="s" x="44" y="196">blocks future email</text>
+    </g>
+  </svg>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h2>Entry rules</h2>
+      <ol>
+        <li><b>Every new person enters as a Lead.</b> Forms, chat, prospecting, CSV and manual entry all land in the same inbox. Nothing goes straight into Accounts, Contacts or Campaigns.</li>
+        <li><b>Bulk sources are staged in Imports</b> — its own page under Growth. Scraper runs (one-off or scheduled), searches and CSV uploads arrive as batches; each row is matched against the CRM (new, possible duplicate, already in CRM, no email, blocked). Only approved rows load, as leads. Auto-approve for scheduled runs is optional and off by default. Unreviewed batches expire after 30 days.</li>
+        <li><b>Accounts, Contacts and Opportunities are created by converting a qualified lead</b> — one click creates all three, or links to an existing account if the company is already known.</li>
+        <li><b>Two exceptions:</b> staff can add an account/contact by hand for an existing client, and (Phase 6) a client signing up in the portal creates their own account + contact.</li>
+        <li><b>Campaigns only send to records in the CRM</b> — leads and contacts — never to raw search results or uploaded files. The suppression list is always subtracted.</li>
+        <li><b>Dedupe at the door:</b> a known email or company domain is attached to the existing record, so one person never exists twice.</li>
+        <li><b>Every record keeps its source:</b> form key, search job, file name, campaign or staff user — so revenue traces back to where the lead came from.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Fixed in the mockups</h2>
+      <table>
+        <tr><th>Mockup</th><th>Problem</th><th>Fix</th></tr>
+        <tr><td>Prospecting</td><td>“Add to campaign audience” let search results skip the CRM.</td><td>Remove it; the only action is <b>Import as leads</b>.</td></tr>
+        <tr><td>Accounts</td><td>“Prospects 97 · 41 from prospecting” implied searches create accounts.</td><td>Searches create leads; accounts come from conversion. Show “from converted leads”.</td></tr>
+        <tr><td>Campaigns</td><td>Audience “Dental · CO · speed &lt; 50” looked like it was built from search results.</td><td>Audience = saved filter on leads + contacts (e.g. source = prospecting, tag = dental).</td></tr>
+        <tr><td>Leads</td><td>Described as “website form and chat” only.</td><td>Add a <b>Source</b> column and filter: form, chat, prospecting, CSV, manual, campaign.</td></tr>
+        <tr><td>Leads / Contacts</td><td>Consent only shown on contacts.</td><td>Consent lives on leads too (scraped leads start as <i>none</i>) and carries over on conversion.</td></tr>
+      </table>
+      <p style="color:var(--muted);font-size:13.5px">Applied to the mockups and PLAN.md (section 3.0) on 15 Dec 2026.</p>
+    </div>
+  </div>
+</article>
+</body>
+</html>

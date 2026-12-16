@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup · Leads · Redcloud Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/admin.css">
+<style>
+  .tabs { display:flex; gap:2px; border-bottom:1px solid var(--ink-200); margin-bottom:14px; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; }
+  .tabs button { border:0; background:none; padding:10px 14px; color:var(--ink-500); font-weight:600; font-size:13.5px; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; white-space:nowrap; }
+  .tabs button.on { color:var(--ink); border-bottom-color:var(--brand); }
+  .tabs button span { margin-left:6px; font-size:12px; padding:1px 7px; border-radius:999px; background:var(--ink-100); color:var(--ink-600); }
+  .tabs button.on span { background:var(--brand-50); color:var(--brand-600); }
+
+  .filters { display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding:12px 14px; border-bottom:1px solid var(--ink-200); }
+  .fsearch { position:relative; flex:1; min-width:220px; max-width:340px; }
+  .fsearch svg { position:absolute; left:10px; top:9px; color:var(--ink-400); width:16px; height:16px; }
+  .fsearch input { width:100%; height:34px; border:1px solid var(--ink-200); border-radius:8px; padding:0 10px 0 32px; font:inherit; outline:none; }
+  .fsearch input:focus { border-color:var(--accent); }
+  .pill { display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 11px; border:1px dashed var(--ink-300); border-radius:8px; background:#fff; color:var(--ink-600); font-size:13px; font-weight:500; cursor:pointer; }
+  .pill.set { border-style:solid; border-color:var(--accent-200); background:var(--accent-50); color:var(--navy); }
+  .pill.set b { font-weight:600; }
+  .pill x { color:var(--ink-400); margin-left:2px; }
+  .filters .right { margin-left:auto; display:flex; gap:8px; align-items:center; }
+
+  .bulk { display:none; align-items:center; gap:10px; padding:10px 14px; background:var(--navy); color:#fff; font-size:13.5px; }
+  .bulk .btn { height:30px; background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.18); color:#fff; font-size:12.5px; }
+  .bulk .btn.danger { background:var(--brand); border-color:var(--brand); }
+  body[data-show="bulk"] .bulk { display:flex; }
+  body[data-show="bulk"] .filters { display:none; }
+
+  table.grid td.cb, table.grid th.cb { width:40px; padding-right:0; }
+  input[type=checkbox] { width:16px; height:16px; accent-color:var(--navy); margin:0; vertical-align:middle; }
+  .received b { display:block; font-weight:500; }
+  .received small { color:var(--ink-500); font-size:12px; }
+  .owner { display:flex; align-items:center; gap:8px; }
+  .owner .avatar { width:24px; height:24px; font-size:10px; }
+  .unassigned { width:24px; height:24px; border-radius:50%; border:1px dashed var(--ink-300); }
+  .dup { font-size:11px; font-weight:600; color:var(--warn); background:var(--warn-bg); border-radius:5px; padding:1px 6px; margin-left:6px; }
+  .new-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--info); margin-right:6px; vertical-align:2px; }
+  .foot { display:flex; align-items:center; gap:10px; padding:12px 14px; border-top:1px solid var(--ink-200); color:var(--ink-500); font-size:13px; }
+  .foot .pg { margin-left:auto; display:flex; gap:4px; }
+  .foot .pg button { min-width:32px; height:30px; border:1px solid var(--ink-200); background:#fff; border-radius:7px; font-size:13px; cursor:pointer; }
+  .foot .pg button.on { background:var(--navy); border-color:var(--navy); color:#fff; }
+
+  .no-results { display:none; text-align:center; padding:60px 20px; color:var(--ink-500); }
+  .no-results b { display:block; color:var(--ink); font-size:16px; margin-bottom:6px; font-family:Sora, sans-serif; }
+  body[data-show="empty"] .no-results { display:block; }
+  body[data-show="empty"] table.grid tbody, body[data-show="empty"] .foot { display:none; }
+
+  /* Drawer */
+  .scrim { position:fixed; inset:0; background:rgba(15,23,42,.35); z-index:20; display:none; }
+  .drawer { position:fixed; top:0; right:0; bottom:0; width:min(600px, 100%); background:#fff; z-index:21; display:none; flex-direction:column; box-shadow:-20px 0 50px rgba(15,23,42,.18); }
+  body[data-show="detail"] .scrim, body[data-show="chat"] .scrim { display:block; }
+  body[data-show="detail"] .drawer, body[data-show="chat"] .drawer { display:flex; }
+  .dh { padding:20px 24px 0; border-bottom:1px solid var(--ink-200); }
+  .dh .top-row { display:flex; gap:12px; align-items:flex-start; }
+  .dh .avatar { width:44px; height:44px; font-size:15px; }
+  .dh h2 { font-size:20px; }
+  .dh .sub { color:var(--ink-500); font-size:13px; margin-top:2px; }
+  .dh .x { margin-left:auto; border:0; background:var(--ink-100); width:32px; height:32px; border-radius:8px; cursor:pointer; color:var(--ink-600); font-size:18px; }
+  .dh .acts { display:flex; gap:8px; flex-wrap:wrap; margin:16px 0; }
+  .dh select { height:32px; border:1px solid var(--ink-200); border-radius:8px; padding:0 8px; font:inherit; font-size:13px; font-weight:600; background:#fff; }
+  .dtabs { display:flex; gap:2px; }
+  .dtabs button { border:0; background:none; padding:9px 12px; color:var(--ink-500); font-weight:600; font-size:13px; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; }
+  .dtabs button.on { color:var(--ink); border-bottom-color:var(--brand); }
+  .db { flex:1; overflow-y:auto; padding:20px 24px 28px; }
+  .warnbox { display:flex; gap:10px; padding:10px 12px; border-radius:9px; background:var(--warn-bg); color:#92400e; border:1px solid #fde68a; font-size:13px; margin-bottom:18px; }
+  dl.kv { display:grid; grid-template-columns:150px minmax(0,1fr); gap:0; margin:0 0 20px; border:1px solid var(--ink-200); border-radius:10px; overflow:hidden; }
+  dl.kv dt, dl.kv dd { margin:0; padding:9px 12px; border-bottom:1px solid var(--ink-100); font-size:13.5px; }
+  dl.kv dt { color:var(--ink-500); background:var(--ink-50); }
+  dl.kv dt:nth-last-child(2), dl.kv dd:last-child { border-bottom:0; }
+  .msg { white-space:pre-wrap; }
+  h3.sec { font-size:13px; font-family:Inter, sans-serif; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-500); margin:0 0 10px; }
+  .conv { display:flex; flex-direction:column; gap:10px; margin-bottom:20px; }
+  .bub { max-width:85%; padding:10px 13px; border-radius:14px; font-size:13.5px; }
+  .bub.v { align-self:flex-end; background:var(--navy); color:#fff; border-bottom-right-radius:4px; }
+  .bub.a { align-self:flex-start; background:var(--ink-100); border-bottom-left-radius:4px; }
+  .bub small { display:block; font-size:11px; opacity:.65; margin-bottom:2px; }
+  .tl { position:relative; padding-left:22px; display:flex; flex-direction:column; gap:14px; }
+  .tl::before { content:""; position:absolute; left:6px; top:4px; bottom:4px; width:2px; background:var(--ink-200); }
+  .tl div { position:relative; font-size:13.5px; }
+  .tl div::before { content:""; position:absolute; left:-21px; top:5px; width:10px; height:10px; border-radius:50%; background:#fff; border:2px solid var(--accent); }
+  .tl small { display:block; color:var(--ink-500); font-size:12px; }
+  .note { width:100%; min-height:70px; border:1px solid var(--ink-200); border-radius:9px; padding:10px 12px; font:inherit; resize:vertical; outline:none; }
+  .df { padding:14px 24px; border-top:1px solid var(--ink-200); display:flex; gap:8px; }
+  [data-only] { display:none; }
+  body[data-show="detail"] [data-only~="detail"], body[data-show="chat"] [data-only~="chat"] { display:block; }
+  @media (max-width:1000px) { .hide-sm { display:none; } dl.kv { grid-template-columns:110px minmax(0,1fr); } }
+</style>
+</head>
+<body data-show="list">
+<div id="shell" data-active="leads" data-crumb="Leads"></div>
+
+<main id="content" class="page">
+  <div class="page-head">
+    <div><h1>Leads</h1><p>The one inbox for every new person — website forms, chat, prospecting imports, CSV files and manual entries.</p></div>
+    <div class="actions">
+      <button class="btn" id="exp"></button>
+      <button class="btn primary">+ Add lead</button>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="card" style="overflow:hidden">
+    <div class="filters">
+      <div class="fsearch"><span id="fs"></span><input placeholder="Search name, email, company, message…"></div>
+      <span class="pill set">Source: <b>All</b> <x>✕</x></span>
+      <span class="pill">+ Form</span>
+      <span class="pill">+ Consent</span>
+      <span class="pill">+ Load method</span>
+      <span class="pill">+ Data quality</span>
+      <span class="pill">+ Received</span>
+      <span class="pill">+ Page</span>
+      <span class="pill">+ Owner</span>
+      <div class="right"><span class="muted" style="font-size:13px">Sort</span><div class="seg"><button class="on">Newest</button><button>Oldest</button></div></div>
+    </div>
+    <div class="bulk"><b>3 selected</b><button class="btn">Assign owner</button><button class="btn">Set status</button><button class="btn">Export</button><button class="btn danger">Mark as spam</button><span style="margin-left:auto;opacity:.7;cursor:pointer">Clear</span></div>
+
+    <div style="overflow-x:auto">
+    <table class="grid">
+      <thead><tr><th class="cb"><input type="checkbox" aria-label="Select all"></th><th>Name</th><th>Source</th><th class="hide-sm">Page</th><th>Received</th><th>Status</th><th class="hide-sm">Owner</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    </div>
+    <div class="no-results"><b>No leads match these filters</b>Try a different form, date range or search term. <a href="#">Clear all filters</a></div>
+    <div class="foot"><span>Showing 1–15 of 47</span><div class="pg"><button>‹</button><button class="on">1</button><button>2</button><button>3</button><button>4</button><button>›</button></div></div>
+  </div>
+</main>
+
+<!-- Detail drawer -->
+<div class="scrim"></div>
+<aside class="drawer" aria-label="Lead detail">
+  <div class="dh">
+    <div class="top-row">
+      <div class="avatar" id="d-av">MT</div>
+      <div><h2 id="d-name">Maya Thornton</h2><div class="sub" id="d-sub">Summit Family Dental · maya@summitfamilydental.example</div></div>
+      <button class="x" aria-label="Close" onclick="mock('list')">×</button>
+    </div>
+    <div class="acts">
+      <select aria-label="Status"><option>● New</option><option>Contacted</option><option>Qualified</option><option>Converted</option><option>Closed</option><option>Spam</option></select>
+      <a class="btn sm primary" href="#">Reply by email</a>
+      <button class="btn sm">Assign to me</button>
+      <button class="btn sm" disabled title="Arrives in phase 2 (CRM)">Convert → account, contact, deal · P2</button>
+      <button class="btn sm" style="margin-left:auto">Spam</button>
+    </div>
+    <div class="dtabs"><button class="on">Details</button><button>Timeline</button><button>Notes</button></div>
+  </div>
+
+  <div class="db">
+    <!-- Form lead -->
+    <div data-only="detail">
+      <div class="warnbox">⚠ <span>Same email sent the <b>quote</b> form on 2 Dec. <a href="#">View earlier lead</a></span></div>
+      <h3 class="sec">Submitted fields</h3>
+      <dl class="kv">
+        <dt>Form</dt><dd><code>contact</code></dd>
+        <dt>Name</dt><dd>Maya Thornton</dd>
+        <dt>Email</dt><dd><a href="#">maya@summitfamilydental.example</a></dd>
+        <dt>Phone</dt><dd>(719) 555-0142</dd>
+        <dt>Company</dt><dd>Summit Family Dental</dd>
+        <dt>Interested in</dt><dd>HIPAA compliance, new website</dd>
+        <dt>Message</dt><dd class="msg">We have 3 locations in Colorado Springs and our site is on old WordPress. Need a HIPAA-safe patient intake form and a faster site. Can someone call me this week?</dd>
+      </dl>
+    </div>
+
+    <!-- Chat lead -->
+    <div data-only="chat">
+      <h3 class="sec">Contact card</h3>
+      <dl class="kv">
+        <dt>Form</dt><dd><span class="chip chat">chat-lead</span></dd>
+        <dt>Name</dt><dd>Priya Raman</dd>
+        <dt>Email</dt><dd><a href="#">priya@ramanclinic.example</a></dd>
+        <dt>Phone</dt><dd class="muted">Not given</dd>
+      </dl>
+      <h3 class="sec">Chat conversation</h3>
+      <div class="conv">
+        <div class="bub v"><small>Visitor · 10:02</small>Do you help small clinics with HIPAA?</div>
+        <div class="bub a"><small>Assistant · 10:02</small>Yes — Redcloud runs HIPAA compliance programs for healthcare practices: risk assessment, policies, staff training and technical safeguards. See /compliance/hipaa.</div>
+        <div class="bub v"><small>Visitor · 10:04</small>How much does it cost for a 2-doctor practice?</div>
+        <div class="bub a"><small>Assistant · 10:04</small>Pricing depends on scope, so the team quotes it after a short call. If you share your name and email in the contact card, they'll follow up.</div>
+        <div class="bub v"><small>Visitor · 10:05</small>Sent my details. Thanks!</div>
+      </div>
+    </div>
+
+    <h3 class="sec">Source</h3>
+    <dl class="kv">
+      <dt>Source</dt><dd id="d-src">Website form · <code>contact</code></dd>
+      <dt>Load method</dt><dd><span class="badge b-new">Submitted</span> <span class="muted" style="font-size:12.5px">person sent the form themselves</span></dd>
+      <dt>Data quality</dt><dd><span class="badge b-converted">Verified</span> <span class="muted" style="font-size:12.5px">replied from this address</span></dd>
+      <dt>Email consent</dt><dd id="d-consent"><span class="badge b-converted">Opted in</span> <span class="muted" style="font-size:12.5px">ticked on the form · carries over on conversion</span></dd>
+      <dt>Page</dt><dd><code id="d-page">/contact</code></dd>
+      <dt>Campaign (UTM)</dt><dd>google / cpc / hipaa-co-dec</dd>
+      <dt>Location</dt><dd>Colorado Springs, CO (from IP)</dd>
+      <dt>Device</dt><dd>Chrome on Windows</dd>
+      <dt>Received</dt><dd>14 Dec 2026, 11:40 MT</dd>
+    </dl>
+
+    <h3 class="sec">Timeline</h3>
+    <div class="tl">
+      <div>Received from <b id="d-tlform">contact</b> form<small>14 Dec, 11:40</small></div>
+      <div>Notification emailed to hello@redcloudsystems.com<small>14 Dec, 11:40 · delivered</small></div>
+      <div>Viewed by Redcloud Admin<small>15 Dec, 09:12</small></div>
+    </div>
+
+    <h3 class="sec" style="margin-top:22px">Add a note</h3>
+    <textarea class="note" placeholder="Internal note — only staff can see this"></textarea>
+  </div>
+  <div class="df"><button class="btn sm">‹ Previous</button><button class="btn sm">Next ›</button><span class="muted" style="margin-left:auto;font-size:12.5px;align-self:center">Lead #1047</span></div>
+</aside>
+
+<div class="mock-bar"><span>Mockup state</span>
+  <button data-go="list">List</button><button data-go="detail">Form lead</button><button data-go="chat">Chat lead</button><button data-go="bulk">Bulk select</button><button data-go="empty">No results</button>
+</div>
+
+<script src="assets/admin-shell.js"></script>
+<script>
+  document.getElementById('exp').innerHTML = rcIcon('file') + 'Export CSV';
+  document.getElementById('fs').innerHTML = rcIcon('search');
+
+  const TABS = [['All',47],['New',6],['Contacted',15],['Qualified',8],['Converted',12],['Closed',6],['Spam',23]];
+  document.getElementById('tabs').innerHTML = TABS.map(([t,n],i) => '<button class="' + (i === 0 ? 'on' : '') + '">' + t + '<span>' + n + '</span></button>').join('');
+
+  // Sample data (fictional people and companies)
+  const L = [
+    ['Maya Thornton','Summit Family Dental','maya@summitfamilydental.example','contact','/contact','Yesterday','11:40','new','', 'dup'],
+    ['Daniel Ortiz','Ortiz Logistics','dan@ortizlogistics.example','quote','/quote','Yesterday','10:55','new',''],
+    ['Priya Raman','Raman Clinic','priya@ramanclinic.example','chat-lead','/compliance/hipaa','Today','10:05','new',''],
+    ['Lena Fischer','Front Range Realty','lena@frontrangerealty.example','free-website','/landing/free-website','Today','12:21','new',''],
+    ['Chris Walker','—','chris.walker@mail.example','appointment','/appointment','Today','14:32','new',''],
+    ['Sam Okafor','Peak Pediatrics','sam@peakpeds.example','chat-lead','/solutions/healthcare','Today','08:17','new',''],
+    ['Jordan Ellis','Ellis & Co. CPAs','jordan@elliscpa.example','cloud-cost-audit','/landing/cloud-cost-audit','12 Dec','16:02','converted','RA'],
+    ['Rosa Martinez','Mile High Bakery','rosa@milehighbakery.example','contact','/contact','11 Dec','09:44','contacted','RA'],
+    ['Tom Becker','Becker Machining','tom@beckermachining.example','legacy-assessment','/landing/legacy-assessment','10 Dec','15:10','qualified','RA'],
+    ['Aisha Patel','Bright Path Nonprofit','aisha@brightpath.example','chat-lead','/industries/nonprofit','9 Dec','19:48','contacted','RA'],
+    ['Kevin Liu','Liu Dental Lab','kevin@liudentallab.example','quote','/quote','8 Dec','13:03','closed','RA'],
+    ['Hannah Brooks','Brooks Law','hannah@brookslaw.example','compliance-assessment','/compliance','7 Dec','10:30','qualified','RA'],
+    ['Info','Pikes Peak Smiles','info@pikespeaksmiles.example','prospecting:dental · Colorado Springs · approved','—','6 Dec','09:00','new',''],
+    ['Info','Briargate Orthodontics','hello@briargateortho.example','prospecting:law firm · Denver · auto-approved','—','6 Dec','09:00','new',''],
+    ['Greg Nolan','Nolan HVAC','greg@nolanhvac.example','csv:expo-contacts-2026.csv · approved','—','5 Dec','16:45','contacted','RA'],
+  ];
+  const LABEL = { new:'New', contacted:'Contacted', qualified:'Qualified', converted:'Converted', closed:'Closed', spam:'Spam' };
+  // Source shown as "Type · detail". Form leads keep their form key.
+  function srcChip(f) {
+    if (f === 'chat-lead') return '<span class="chip chat">Chat</span>';
+    if (f.startsWith('prospecting:')) return '<span class="chip" style="background:#fffbeb;border-color:#fde68a;color:#92400e">Prospecting</span><div class="muted" style="font-size:12px;margin-top:3px">' + f.slice(12) + '</div>';
+    if (f.startsWith('csv:')) return '<span class="chip" style="background:#f5f3ff;border-color:#ddd6fe;color:#6d28d9">CSV</span><div class="muted" style="font-size:12px;margin-top:3px">' + f.slice(4) + '</div>';
+    if (f === 'manual') return '<span class="chip">Manual</span>';
+    return '<span class="chip">Form</span><div class="muted" style="font-size:12px;margin-top:3px">' + f + '</div>';
+  }
+  const ini = (n) => n.split(' ').map((p) => p[0]).join('').slice(0, 2);
+  document.getElementById('rows').innerHTML = L.map((r, i) => {
+    const [n, co, em, form, page, day, time, st, own, dup] = r;
+    return '<tr data-i="' + i + '"><td class="cb"><input type="checkbox" class="rowcb" aria-label="Select"></td>' +
+      '<td><div class="who"><b>' + (st === 'new' ? '<span class="new-dot"></span>' : '') + n + (dup ? '<span class="dup">2nd lead</span>' : '') + '</b><small>' + (co !== '—' ? co + ' · ' : '') + em + '</small></div></td>' +
+      '<td>' + srcChip(form) + '</td>' +
+      '<td class="hide-sm"><code style="font-size:12.5px;color:var(--ink-600)">' + page + '</code></td>' +
+      '<td class="received"><b>' + day + '</b><small>' + time + '</small></td>' +
+      '<td><span class="badge b-' + st + '">' + LABEL[st] + '</span></td>' +
+      '<td class="hide-sm"><div class="owner">' + (own ? '<div class="avatar">' + own + '</div>' : '<span class="unassigned" title="Unassigned"></span>') + '</div></td></tr>';
+  }).join('');
+
+  const mock = rcMockStates((s) => {
+    document.querySelectorAll('.rowcb').forEach((c, i) => { c.checked = s === 'bulk' && i < 3; c.closest('tr').classList.toggle('sel', c.checked); });
+    const chat = s === 'chat';
+    document.getElementById('d-name').textContent = chat ? 'Priya Raman' : 'Maya Thornton';
+    document.getElementById('d-av').textContent = chat ? 'PR' : 'MT';
+    document.getElementById('d-sub').textContent = chat ? 'Raman Clinic · priya@ramanclinic.example' : 'Summit Family Dental · maya@summitfamilydental.example';
+    document.getElementById('d-page').textContent = chat ? '/compliance/hipaa' : '/contact';
+    document.getElementById('d-tlform').textContent = chat ? 'chat assistant' : 'contact';
+    document.getElementById('d-src').innerHTML = chat ? 'Chat assistant' : 'Website form · <code>contact</code>';
+    document.getElementById('d-consent').innerHTML = chat
+      ? '<span class="badge b-closed">None</span> <span class="muted" style="font-size:12.5px">asked for a follow-up only — not added to marketing email</span>'
+      : '<span class="badge b-converted">Opted in</span> <span class="muted" style="font-size:12.5px">ticked on the form · carries over on conversion</span>';
+  });
+  window.mock = mock;
+  document.getElementById('rows').addEventListener('click', (e) => {
+    if (e.target.type === 'checkbox') return;
+    const tr = e.target.closest('tr'); if (!tr) return;
+    mock(L[tr.dataset.i][3] === 'chat-lead' ? 'chat' : 'detail');
+  });
+  document.querySelector('.scrim').addEventListener('click', () => mock('list'));
+</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup · Admin dashboard · Redcloud Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/admin.css">
+<style>
+  .kpis { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:14px; margin-bottom:16px; }
+  .kpi { padding:16px 18px; }
+  .kpi .lbl { display:flex; align-items:center; gap:8px; color:var(--ink-500); font-size:12.5px; font-weight:500; }
+  .kpi .lbl svg { width:16px; height:16px; }
+  .kpi .val { font:700 28px/1.2 Sora, sans-serif; letter-spacing:-0.03em; margin-top:8px; }
+  .kpi .val small { font:500 14px Inter, sans-serif; color:var(--ink-500); letter-spacing:0; }
+  .kpi .delta { font-size:12.5px; margin-top:4px; color:var(--ink-500); }
+  .up { color:var(--ok); font-weight:600; } .down { color:var(--brand-600); font-weight:600; }
+  .kpi.alert { border-color:#f4a8b0; background:linear-gradient(180deg,#fff, #fff7f8); }
+  .kpi.alert .val { color:var(--brand-600); }
+
+  .row2 { display:grid; grid-template-columns:minmax(0,1.75fr) minmax(0,1fr); gap:16px; margin-bottom:16px; }
+  .legend { display:flex; gap:14px; font-size:12.5px; color:var(--ink-500); margin-left:12px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+  #chart { width:100%; height:240px; display:block; }
+  .bars { display:flex; flex-direction:column; gap:11px; }
+  .bar-row { display:grid; grid-template-columns:150px minmax(0,1fr) 34px; gap:10px; align-items:center; font-size:13px; }
+  .bar-row .track { height:8px; border-radius:99px; background:var(--ink-100); overflow:hidden; }
+  .bar-row .fill { height:100%; border-radius:99px; background:var(--accent); }
+  .bar-row .fill.chat { background:#f59e0b; }
+  .bar-row b { text-align:right; font-variant-numeric:tabular-nums; }
+
+  .reply-list { display:flex; flex-direction:column; }
+  .reply { display:flex; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid var(--ink-100); }
+  .reply:last-child { border-bottom:0; }
+  .reply .who { min-width:0; flex:1; }
+  .reply .who b, .reply .who small { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .age { font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--ink-100); color:var(--ink-600); white-space:nowrap; }
+  .age.late { background:var(--brand-50); color:var(--brand-600); }
+
+  .row3 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); gap:16px; }
+  .status { display:flex; flex-direction:column; gap:12px; }
+  .st { display:flex; align-items:center; gap:10px; font-size:13.5px; }
+  .st .led { width:9px; height:9px; border-radius:50%; background:#22c55e; box-shadow:0 0 0 3px #dcfce7; flex:none; }
+  .st .led.warn { background:#f59e0b; box-shadow:0 0 0 3px #fef3c7; }
+  .st span { margin-left:auto; color:var(--ink-500); font-size:12.5px; }
+  .feed { display:flex; flex-direction:column; gap:14px; }
+  .ev { display:flex; gap:10px; font-size:13.5px; }
+  .ev .avatar { width:26px; height:26px; font-size:10.5px; }
+  .ev .avatar.sys { background:var(--ink-200); color:var(--ink-600); }
+  .ev small { display:block; color:var(--ink-500); font-size:12px; }
+  .pages td { padding:9px 0; border-bottom:1px solid var(--ink-100); font-size:13px; }
+  .pages tr:last-child td { border-bottom:0; }
+  .pages td:last-child { text-align:right; font-weight:600; font-variant-numeric:tabular-nums; }
+  .pages code { font:12.5px ui-monospace, Consolas, monospace; color:var(--navy); }
+
+  .empty { text-align:center; padding:70px 20px; }
+  .empty .ico { width:64px; height:64px; border-radius:16px; margin:0 auto 16px; display:grid; place-items:center; background:var(--accent-50); color:var(--accent); }
+  .empty .ico svg { width:30px; height:30px; }
+  .empty h2 { font-size:20px; }
+  .empty p { color:var(--ink-500); max-width:52ch; margin:8px auto 20px; }
+  .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; max-width:820px; margin:26px auto 0; text-align:left; }
+  .step { padding:16px; }
+  .step b { display:flex; gap:8px; align-items:center; }
+  .step b i { font-style:normal; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font-size:12px; background:var(--ok-bg); color:var(--ok); }
+  .step b i.todo { background:var(--ink-100); color:var(--ink-500); }
+  .step p { margin:6px 0 0; color:var(--ink-500); font-size:13px; }
+
+  [data-state] { display:none; }
+  body[data-show="normal"] [data-state~="normal"], body[data-show="empty"] [data-state~="empty"] { display:block; }
+  @media (max-width:1200px) { .kpis { grid-template-columns:repeat(3,minmax(0,1fr)); } .row3 { grid-template-columns:1fr 1fr; } }
+  @media (max-width:1000px) { .row2, .row3, .steps { grid-template-columns:1fr; } .kpis { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body data-show="normal">
+<div id="shell" data-active="dashboard" data-crumb="Dashboard"></div>
+
+<main id="content" class="page">
+  <div class="page-head">
+    <div><h1>Good afternoon</h1><p>Tuesday, 15 December · Here's how leads are coming in.</p></div>
+    <div class="actions" data-state="normal" style="display:flex">
+      <div class="seg"><button>7 days</button><button class="on">30 days</button><button>90 days</button></div>
+      <a class="btn primary" href="admin-leads.html">Open leads</a>
+    </div>
+  </div>
+
+  <!-- ===== Normal ===== -->
+  <div data-state="normal">
+    <div class="kpis">
+      <div class="card kpi"><div class="lbl" id="k1"></div><div class="val">47</div><div class="delta"><span class="up">▲ 18%</span> vs previous 30 days</div></div>
+      <div class="card kpi alert"><div class="lbl" id="k2"></div><div class="val">6</div><div class="delta">2 waiting over 24 h</div></div>
+      <div class="card kpi"><div class="lbl" id="k3"></div><div class="val">3 h 12 <small>min</small></div><div class="delta"><span class="up">▼ 41 min</span> faster</div></div>
+      <div class="card kpi"><div class="lbl" id="k4"></div><div class="val">12 <small>/ 47</small></div><div class="delta">26% marked converted</div></div>
+      <div class="card kpi"><div class="lbl" id="k5"></div><div class="val">23</div><div class="delta">Honeypot + rate limit</div></div>
+    </div>
+
+    <div class="row2">
+      <div class="card">
+        <div class="card-h"><h2>Leads per day</h2>
+          <div class="legend"><span><i style="background:var(--accent)"></i>Website forms</span><span><i style="background:#f59e0b"></i>Chat assistant</span></div>
+          <a class="more" href="admin-leads.html">View all →</a></div>
+        <div class="card-b"><svg id="chart" viewBox="0 0 720 240" preserveAspectRatio="none" role="img" aria-label="Leads per day, last 30 days"></svg></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>Needs a first reply</h2><a class="more" href="admin-leads.html">6 new →</a></div>
+        <div class="card-b"><div class="reply-list" id="replies"></div></div>
+      </div>
+    </div>
+
+    <div class="row3">
+      <div class="card">
+        <div class="card-h"><h2>Leads by form</h2></div>
+        <div class="card-b"><div class="bars" id="byform"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>Top pages</h2><span class="muted" style="margin-left:auto;font-size:12.5px">where the form was sent</span></div>
+        <div class="card-b"><table class="pages" style="width:100%;border-collapse:collapse" id="pages"></table></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>System status</h2></div>
+        <div class="card-b">
+          <div class="status">
+            <div class="st"><i class="led"></i>Form API<span>99.98% · 30 d</span></div>
+            <div class="st"><i class="led"></i>Email via Purelymail<span>last sent 4 min ago</span></div>
+            <div class="st"><i class="led"></i>Queue<span>0 waiting · 0 failed</span></div>
+            <div class="st"><i class="led"></i>Nightly backup<span>02:00 · 14 MB</span></div>
+            <div class="st"><i class="led warn"></i>Staff with 2FA<span>1 of 1 · invite pending</span></div>
+          </div>
+          <div style="border-top:1px solid var(--ink-100);margin:16px 0 12px"></div>
+          <div class="feed" id="feed"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Empty (first day) ===== -->
+  <div data-state="empty">
+    <div class="card empty">
+      <div class="ico" id="emptyico"></div>
+      <h2>No leads yet — you're all set up</h2>
+      <p>When someone sends any of the 28 website forms or leaves their details in the chat assistant, it lands here and a copy goes to hello@redcloudsystems.com.</p>
+      <a class="btn primary" href="#">Send a test lead</a>
+      <div class="steps">
+        <div class="card step"><b><i>✓</i>Back office live</b><p>app.redcloudsystems.com/admin with 2FA</p></div>
+        <div class="card step"><b><i>✓</i>Email connected</b><p>Notifications send through Purelymail</p></div>
+        <div class="card step"><b><i class="todo">3</i>Switch the website</b><p>Set <code>NEXT_PUBLIC_API_URL</code> on Netlify and redeploy</p></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="mock-bar"><span>Mockup state</span><button data-go="normal">With data</button><button data-go="empty">First day</button></div>
+
+<script src="assets/admin-shell.js"></script>
+<script>
+  // Labels with icons
+  [['k1','inbox','New leads · 30 days'],['k2','bell','Awaiting first reply'],['k3','clock','Median first response'],['k4','check','Converted'],['k5','shield','Spam blocked']]
+    .forEach(([id, ic, t]) => document.getElementById(id).innerHTML = rcIcon(ic) + t);
+  document.getElementById('emptyico').innerHTML = rcIcon('inbox');
+
+  // Chart: 30 days stacked bars (sample data)
+  const forms = [1,0,2,1,3,1,0,0,2,1,2,3,1,0,1,2,1,2,0,1,3,2,1,1,0,2,1,3,2,1];
+  const chat  = [0,0,1,0,0,1,0,0,0,1,0,1,0,0,1,0,0,1,0,0,1,0,1,0,0,1,0,2,1,1];
+  const W = 720, H = 240, pad = 26, max = 5, bw = (W - pad) / 30;
+  let s = '';
+  for (let y = 0; y <= max; y++) {
+    const yy = H - 22 - (H - 40) * y / max;
+    s += '<line x1="' + pad + '" x2="' + W + '" y1="' + yy + '" y2="' + yy + '" stroke="#eef2f6"/>' +
+         '<text x="0" y="' + (yy + 4) + '" font-size="11" fill="#94a3b8">' + y + '</text>';
+  }
+  forms.forEach((f, i) => {
+    const x = pad + i * bw + 3, w = bw - 6, u = (H - 40) / max;
+    const hf = f * u, hc = chat[i] * u, base = H - 22;
+    if (f) s += '<rect x="' + x + '" y="' + (base - hf) + '" width="' + w + '" height="' + hf + '" rx="2" fill="#457b9d"/>';
+    if (chat[i]) s += '<rect x="' + x + '" y="' + (base - hf - hc) + '" width="' + w + '" height="' + hc + '" rx="2" fill="#f59e0b"/>';
+    if (i % 5 === 0) s += '<text x="' + (x + w / 2) + '" y="' + (H - 4) + '" font-size="11" fill="#94a3b8" text-anchor="middle">' + ['16 Nov','21 Nov','26 Nov','1 Dec','6 Dec','11 Dec'][i / 5] + '</text>';
+  });
+  document.getElementById('chart').innerHTML = s;
+
+  // Needs reply
+  const R = [
+    ['Maya Thornton','Summit Family Dental · contact','26 h',true,'MT'],
+    ['Daniel Ortiz','Ortiz Logistics · quote','25 h',true,'DO'],
+    ['Priya Raman','Chat assistant · HIPAA question','5 h',false,'PR'],
+    ['Lena Fischer','Front Range Realty · free-website','3 h',false,'LF'],
+    ['Chris Walker','appointment','48 min',false,'CW'],
+  ];
+  document.getElementById('replies').innerHTML = R.map(([n,d,a,late,ini]) =>
+    '<a class="reply" href="admin-leads.html" style="color:inherit"><div class="avatar" style="background:' + (late ? '#c41f2c' : '#457b9d') + '">' + ini + '</div>' +
+    '<div class="who"><b>' + n + '</b><small>' + d + '</small></div><span class="age' + (late ? ' late' : '') + '">' + a + '</span></a>').join('');
+
+  // By form
+  const F = [['contact',11],['chat-lead',14,'chat'],['quote',7],['appointment',5],['free-website',4],['cloud-cost-audit',3],['Other 22 forms',3]];
+  document.getElementById('byform').innerHTML = F.map(([k,v,c]) =>
+    '<div class="bar-row"><span class="chip' + (c ? ' chat' : '') + '" style="justify-self:start">' + k + '</span><div class="track"><div class="fill' + (c ? ' chat' : '') + '" style="width:' + (v / 14 * 100) + '%"></div></div><b>' + v + '</b></div>').join('');
+
+  // Pages
+  const P = [['/contact',11],['/quote',7],['/landing/free-website',4],['/solutions/healthcare',4],['/appointment',5],['/ai-solutions/customer-service',3]];
+  document.getElementById('pages').innerHTML = P.map(([p,v]) => '<tr><td><code>' + p + '</code></td><td>' + v + '</td></tr>').join('');
+
+  // Feed
+  const E = [['RA','You marked <b>Jordan Ellis</b> as Converted','12 min ago'],['sys','Lead from <b>chat assistant</b> — Priya Raman','5 h ago'],['RA','You exported 47 leads to CSV','Yesterday'],['sys','Blocked 4 spam submissions on /quote','Yesterday']];
+  document.getElementById('feed').innerHTML = E.map(([w,t,d]) => '<div class="ev"><div class="avatar' + (w === 'sys' ? ' sys' : '') + '">' + (w === 'sys' ? '⚙' : w) + '</div><div>' + t + '<small>' + d + '</small></div></div>').join('');
+
+  rcMockStates(() => { document.querySelector('.page-head .actions').style.display = document.body.dataset.show === 'normal' ? 'flex' : 'none'; });
+</script>
+</body>
+</html>
