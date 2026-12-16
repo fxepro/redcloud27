@@ -289,6 +289,64 @@ const RC_PAGES = {
       ['<code>INV-2027-0055</code>', 'Becker Machining', '1 Sep', '1 Oct', usd(2100), usd(2100), badge('b-red', 'Overdue 75 d')],
     ]), 'Showing 1–6 of 64 · Payments by Stripe (card, ACH) or recorded manually') },
 
+  automation: { title: 'AI & automation', render: () => {
+    const auto = (t) => badge(t === 'Draft for approval' ? 'b-amber' : t === 'Suggest' ? 'b-blue' : 'b-violet', t);
+    const ap = (icon, t, sub, agent, when, on) =>
+      '<div class="apv' + (on ? ' on' : '') + '">' + '<span class="apv-i">' + ic(icon) + '</span><div class="apv-t"><b>' + t + '</b><small>' + sub + '</small>' +
+      '<em>' + ic('spark') + agent + ' · ' + when + '</em></div></div>';
+    return head('AI & automation', 'Every task the system runs on its own: AI agents and scheduled jobs. Agents propose; people approve.',
+        btn('Pause everything', false, 'clock') + btn('+ New agent', true)) +
+      kpis([['Waiting for approval', '5', 'oldest 3 h ago', true], ['Runs today', '148', 'agents 61 · jobs 87'],
+        ['AI spend · December', '$38.40', 'of $150 budget · 26%'], ['Auto-actions this week', '12', 'spam marked by Lead triage']]) +
+      '<div class="banner info" style="margin-bottom:16px">' + ic('shield') + '<span>Outside text is treated as data. <b>1 run this week</b> found an instruction inside a scraped web page ("ignore previous rules and…") — it was ignored and flagged for you.</span></div>' +
+      '<div class="grid2 apv-grid"><div class="card" style="overflow:hidden"><div class="card-h"><h2>Approvals</h2><span class="muted" style="margin-left:auto;font-size:12.5px">5 waiting</span></div><div class="card-b apv-list">' +
+        ap('inbox', 'Reply to Maya Thornton', 'Summit Family Dental · contact form', 'Reply drafter', '3 h ago', true) +
+        ap('file', 'Weekly update · Donor portal', 'Bright Path Nonprofit · goes to the portal', 'Project update writer', '1 h ago') +
+        ap('shield', 'Evidence expires in 9 days', 'Cloudflare SOC 2 report · request a new copy', 'Compliance watcher', 'today') +
+        ap('layers', '6 rows look like duplicates', 'dental clinic · Colorado Springs batch', 'Import reviewer', '06:10') +
+        ap('receipt', 'Reminder · INV-2027-0061', 'Ellis & Co. CPAs · 14 days overdue', 'Payment chaser', '08:00') +
+      '</div></div>' +
+      '<div class="card apv-detail"><div class="card-h"><h2>Reply to Maya Thornton</h2>' + badge('b-amber', 'Draft for approval') + '</div><div class="card-b">' +
+        '<div class="kv"><span>To</span><b>maya@summitfamilydental.example</b><span>From</span><b>hello@redcloudsystems.com</b><span>Subject</span><b>Re: New patient booking on your website</b></div>' +
+        '<div class="draft">Hi Maya,<br><br>Thanks for reaching out about online booking for Summit Family Dental. From your site, patients currently call to book, and the mobile page takes about 6 seconds to load — both fixable.<br><br>Could we do a 20-minute call this week? I can show you two booking setups we\'ve built for practices your size.<br><br>Best,<br>Redcloud Systems</div>' +
+        '<div class="why"><b>' + ic('spark') + 'Why this draft</b><ul><li>Lead triage: fit 82 · intent high · not spam</li><li>Used: her message, the page she came from (/solutions/healthcare), her site\'s speed check</li><li>Claude Opus 5.5 effort medium · 3,140 tokens · $0.02</li></ul></div>' +
+        '<div class="btns">' + btn('Approve & send', true, 'send') + btn('Edit') + btn('Reject') + '<span class="muted" style="margin-left:auto;font-size:12.5px">Sends from Purelymail · logged on the lead</span></div>' +
+      '</div></div></div>' +
+      '<div class="card" style="overflow:hidden;margin-top:16px"><div class="card-h" style="padding-bottom:12px"><h2>Agents</h2><span class="muted" style="margin-left:auto;font-size:12.5px">Each starts at Suggest or Draft for approval</span></div>' +
+        table(['Agent', 'Trigger', 'Autonomy', 'Model', ['Runs · 30 d', 'r'], ['Approved', 'r'], ['Cost · 30 d', 'r'], 'On'], [
+          [who('Lead triage', 'Spam, fit score, intent, summary · P2'), 'Every new lead', auto('Suggest'), 'Opus 5.5 low', '412', '—', '$9.80', '<span class="sw on"></span>'],
+          [who('Reply drafter', 'First reply in your voice · P2'), 'New qualified lead', auto('Draft for approval'), 'Opus 5.5 medium', '38', '84%', '$3.10', '<span class="sw on"></span>'],
+          [who('Website chat assistant', 'Answers visitors, captures contact · P1–2'), 'Visitor chat', auto('Auto · answers only'), 'Opus 5.5 low', '1,206', '—', '$14.60', '<span class="sw on"></span>'],
+          [who('Import reviewer', 'Second opinion on staged rows · P3'), 'Nightly · batch API', auto('Suggest'), 'Opus 5.5 low', '31', '—', '$2.20', '<span class="sw on"></span>'],
+          [who('Account researcher', 'Reads the public website, talking points · P3'), 'On request', auto('Suggest'), 'Opus 5.5 high', '22', '—', '$6.90', '<span class="sw on"></span>'],
+          [who('Compliance watcher', 'Expiring evidence, overdue reviews · P4'), 'Weekly · Mon 07:00', auto('Draft for approval'), 'Opus 5.5 medium', '4', '100%', '$0.40', '<span class="sw on"></span>'],
+          [who('Campaign copywriter', 'Sequence drafts from a brief · P5'), 'On request', auto('Draft for approval'), 'Opus 5.5 high', '2', '50%', '$0.70', '<span class="sw"></span>'],
+          [who('Ticket triage', 'Category, priority, suggested answer · P6'), 'New ticket', auto('Suggest'), 'Opus 5.5 low', '—', '—', '—', '<span class="sw"></span>'],
+          [who('Project update writer', 'Weekly client update · P6'), 'Weekly · Fri 15:00', auto('Draft for approval'), 'Opus 5.5 medium', '3', '100%', '$0.30', '<span class="sw on"></span>'],
+          [who('Payment chaser', 'Overdue invoice reminders · P7'), 'Daily · 08:00', auto('Draft for approval'), 'Opus 5.5 low', '9', '89%', '$0.40', '<span class="sw on"></span>'],
+        ]) + '</div>' +
+      '<div class="grid2" style="margin-top:16px"><div class="card" style="overflow:hidden"><div class="card-h" style="padding-bottom:12px"><h2>Scheduled jobs</h2><span class="muted" style="margin-left:auto;font-size:12.5px">No AI</span></div>' +
+        table(['Job', 'Schedule', 'Last run', 'Next', 'Result'], [
+          ['Scraper: dental · Colorado Springs', 'Mon 06:00', '9 Dec', '16 Dec', badge('b-green', '42 rows → Imports')],
+          ['Imports auto-approve', 'After each run', '9 Dec', '—', badge('b-grey', 'Off')],
+          ['Expire unreviewed batches', 'Daily 02:00', 'Today', 'Tomorrow', badge('b-green', '1 expired')],
+          ['Campaign sends', 'Every 5 min', '10:35', '10:40', badge('b-green', '0 queued')],
+          ['Email events sync', 'Every 5 min', '10:35', '10:40', badge('b-green', 'OK')],
+          ['Mark overdue invoices', 'Daily 01:00', 'Today', 'Tomorrow', badge('b-amber', '1 overdue')],
+          ['Nightly backup → R2', 'Daily 03:00', 'Today', 'Tomorrow', badge('b-green', '212 MB')],
+        ]) + '</div>' +
+      '<div class="card" style="overflow:hidden"><div class="card-h" style="padding-bottom:12px"><h2>Run log</h2><a class="more" href="#">All runs</a></div>' +
+        table(['Agent', 'On', 'Result'], [
+          [who('Lead triage', '10:32'), 'Daniel Ortiz · quote', badge('b-green', 'Scored 74')],
+          [who('Lead triage', '10:05'), 'Priya Raman · chat', badge('b-green', 'Scored 61')],
+          [who('Reply drafter', '09:41'), 'Maya Thornton', badge('b-amber', 'Waiting approval')],
+          [who('Lead triage', '09:12'), '"Win a free iPhone"', badge('b-red', 'Marked spam')],
+          [who('Payment chaser', '08:00'), 'INV-2027-0061', badge('b-amber', 'Waiting approval')],
+          [who('Import reviewer', '06:10'), 'dental clinic batch', badge('b-blue', 'Flagged 6 rows')],
+          [who('Account researcher', 'Yesterday'), 'Becker Machining', badge('b-grey', 'Stopped · budget cap')],
+        ]) + '</div></div>';
+  }},
+
   users: { title: 'Users & roles', render: () =>
     head('Users & roles', 'Who can sign in to the back office and the client portal.', btn('Roles', false, 'key') + btn('+ Invite user', true)) +
     tabs([['Staff', 2], ['Client users', 31], ['Invites', 1]]) +

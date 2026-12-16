@@ -54,6 +54,7 @@ window.SCHEMA_AREAS = [
   ['delivery', 'Delivery', 'From an accepted quote to a project, its milestones, files and support tickets.'],
   ['finance', 'Finance', 'Invoices, payments and plans. Issued documents are never edited — corrections are credit notes.'],
   ['compliance', 'Compliance', 'Frameworks, controls, assessments of Redcloud / vendors / clients, evidence, policies, risks.'],
+  ['automation', 'AI & automation', 'Every automatic task: AI agents, their runs and proposals, and scheduled jobs. Agents propose; people approve.'],
   ['system', 'System', 'Settings, notifications and the audit trail.'],
 ];
 
@@ -342,6 +343,58 @@ window.SCHEMA = [
   ]},
   { t: 'risk_control', a: 'compliance', d: 'Which controls reduce which risks.', c: [
     ['risk_id', '→risks', ''], ['control_id', '→controls', 'unique with risk_id'],
+  ]},
+
+  // ───────── AI & automation ─────────
+  { t: 'automations', a: 'automation', f: ['by'], d: 'Everything that runs on its own — AI agents and plain scheduled jobs — with its trigger and a pause switch.', c: [
+    ['key', 'str', 'unique, e.g. lead_triage, nightly_backup'], ['name', 'str', ''], ['kind', 'enum', 'agent | job'],
+    ['agent_id', '→agents?', 'when kind = agent'], ['job_class', 'str?', 'Laravel job, when kind = job'],
+    ['trigger', 'enum', 'schedule | event | manual'], ['cron', 'str?', 'e.g. 0 7 * * 1'], ['event', 'str?', 'e.g. lead.created, ticket.created'],
+    ['active', 'bool', 'the pause switch'], ['last_run_at', 'ts?', ''], ['next_run_at', 'ts?', ''], ['last_result', 'str?', ''],
+  ]},
+  { t: 'agents', a: 'automation', f: ['sd', 'by'], d: 'One AI agent: what it does, which model, which tools, how much it may do alone, and its budget.', c: [
+    ['key', 'str', 'unique'], ['name', 'str', ''], ['purpose', 'text', ''],
+    ['model', 'str', 'default claude-opus-5-5'], ['effort', 'enum', 'low | medium | high | xhigh | max'],
+    ['runner', 'enum', 'single_call | workflow | tool_loop | managed_agent | batch'],
+    ['autonomy', 'enum', 'suggest | draft_for_approval | auto_within_limits'],
+    ['auto_actions', 'json', 'the narrow actions allowed without approval, e.g. ["lead.mark_spam"]'],
+    ['tools', 'json', 'names of platform actions it may call'], ['output_schema', 'json?', 'structured output it must return'],
+    ['prompt_version_id', '→agent_prompt_versions?', 'the live prompt'],
+    ['monthly_budget_cents', 'cents', ''], ['run_token_cap', 'int', 'per-run ceiling'], ['managed_agent_id', 'str?', 'if run on Claude Managed Agents'],
+    ['active', 'bool', ''],
+  ]},
+  { t: 'agent_prompt_versions', a: 'automation', f: ['by', 'app'], d: 'Every version of an agent\'s instructions, so a change can be compared and rolled back.', c: [
+    ['agent_id', '→agents', ''], ['version', 'int', 'unique with agent_id'], ['system_prompt', 'text', 'kept byte-identical between runs so it caches'],
+    ['notes', 'text?', 'why it changed'],
+  ]},
+  { t: 'agent_runs', a: 'automation', d: 'One run of one agent: trigger, subject, outcome, tokens and cost.', c: [
+    ['agent_id', '→agents', ''], ['automation_id', '→automations?', ''], ['prompt_version_id', '→agent_prompt_versions', ''],
+    ['trigger', 'enum', 'schedule | event | manual'], ['triggered_by', '→users?', 'for manual runs'],
+    ['subject_type', 'str?', 'polymorphic: lead, import_batch, ticket, project, invoice …'], ['subject_id', 'ulid?', ''],
+    ['status', 'enum', 'queued | running | waiting_approval | done | failed | stopped_budget | cancelled'],
+    ['model', 'str', 'the model actually used (a fallback can differ)'], ['effort', 'str', ''],
+    ['input_tokens', 'int', ''], ['output_tokens', 'int', ''], ['cache_read_tokens', 'int', ''], ['cache_write_tokens', 'int', ''],
+    ['cost_micros', 'bigint', 'millionths of a dollar — runs cost fractions of a cent'],
+    ['stop_reason', 'str?', 'end_turn | refusal | max_tokens …'], ['flags', 'json', 'e.g. instruction found in outside text'],
+    ['batch_id', 'str?', 'Message Batches id'], ['session_id', 'str?', 'Managed Agents session id'],
+    ['started_at', 'ts?', ''], ['finished_at', 'ts?', ''], ['error', 'text?', ''],
+  ]},
+  { t: 'agent_run_steps', a: 'automation', f: ['app'], d: 'The trace of a run: each model call, tool call and result, in order.', c: [
+    ['run_id', '→agent_runs', ''], ['seq', 'int', ''], ['type', 'enum', 'model_call | tool_call | tool_result | note'],
+    ['tool_name', 'str?', ''], ['input', 'json?', 'redacted of personal data beyond what the tool needs'], ['output', 'json?', ''],
+    ['tokens', 'int?', ''], ['duration_ms', 'int?', ''],
+  ]},
+  { t: 'agent_proposals', a: 'automation', f: ['by'], d: 'The Approvals queue: an action an agent wants to take, waiting for a person.', c: [
+    ['run_id', '→agent_runs', ''], ['agent_id', '→agents', ''],
+    ['action', 'str', 'e.g. email.send, lead.update, portal.post_update, import_row.decide, invoice.remind'],
+    ['target_type', 'str?', 'polymorphic'], ['target_id', 'ulid?', ''], ['payload', 'json', 'the draft: email body, field changes …'],
+    ['rationale', 'text?', 'the agent\'s short "why this"'], ['status', 'enum', 'pending | approved | edited_approved | rejected | expired | applied | failed'],
+    ['decided_by', '→users?', ''], ['decided_at', 'ts?', ''], ['edited_payload', 'json?', 'what the person changed'],
+    ['applied_at', 'ts?', ''], ['expires_at', 'ts?', ''],
+  ]},
+  { t: 'chat_conversations', a: 'automation', d: 'Website chat assistant transcripts, linked to the lead when the visitor leaves contact details.', c: [
+    ['agent_id', '→agents', ''], ['lead_id', '→leads?', ''], ['visitor_id', 'str', 'anonymous cookie id'], ['page_url', 'str?', ''],
+    ['messages', 'json', 'the transcript'], ['message_count', 'int', ''], ['cost_micros', 'bigint', ''], ['ended_at', 'ts?', ''],
   ]},
 
   // ───────── System ─────────

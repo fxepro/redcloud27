@@ -21,6 +21,7 @@
     bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/>',
     help: '<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',
     layers: '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+    spark: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
     logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
   };
   const svg = (k) => '<svg class="i" viewBox="0 0 24 24">' + I[k] + '</svg>';
@@ -50,6 +51,7 @@
       ['quotes', 'Quotes', 'file', null, 'P7'],
       ['invoices', 'Invoices', 'receipt', null, 'P7'],
     ]],
+    ['Automation', [['automation', 'AI & automation', 'spark', '5', 'P2']]],
     ['System', [
       ['users', 'Users & roles', 'key', null, null],
       ['audit', 'Audit log', 'clock', null, null],
@@ -62,7 +64,7 @@
   const Q = AREAS ? '?nav=areas' : '';
   const linkFor = (k) => LINKS[k] ? LINKS[k] + Q : 'admin-modules.html' + Q + '#' + k;
   const AREA_META = { '': ['Home', 'home'], Sales: ['Sales', 'target'], Growth: ['Growth', 'send'], Governance: ['Compliance', 'shield'],
-    Delivery: ['Delivery', 'folder'], Finance: ['Finance', 'receipt'], System: ['Admin', 'cog'] };
+    Delivery: ['Delivery', 'folder'], Finance: ['Finance', 'receipt'], Automation: ['AI', 'spark'], System: ['Admin', 'cog'] };
   window.rcNav = NAV;
 
   const host = document.getElementById('shell');

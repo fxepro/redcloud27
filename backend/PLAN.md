@@ -238,9 +238,78 @@ external services — the module tracks them; it can't perform them.
 - Roles & permissions, audit log, notifications (email + database), global search, tags,
   custom fields (later), dashboard per role.
 - Settings: company info, tax rates, numbering formats, email templates, pipeline stages.
+- Automation rules and AI agents: see 3.9.
 - Public API for the marketing site: `POST /api/forms/{formKey}` (all 28 forms incl. `chat-lead`),
   later the content API.
 - Backups (nightly database dump to R2), error tracking, uptime monitoring.
+
+### 3.9 AI agents & automation (one place for every automatic task)
+
+Its own sidebar link, **AI & automation** (mockup: `docs/mockups/admin-modules.html#automation`). Every
+task the system does on its own is listed, scheduled, paused, budgeted and audited here — AI agents and
+plain scheduled jobs alike.
+
+**Rules**
+
+1. **Agents propose, people approve.** Each agent has an autonomy level:
+    - *Suggest* — writes a note or score on the record; changes nothing else.
+    - *Draft for approval* — prepares an action (an email, a record change, a reply) that waits in the
+      **Approvals** queue. Approve, edit then approve, or reject.
+    - *Auto within limits* — acts on its own only for narrow, reversible actions named in its settings
+      (e.g. "mark obvious spam", "tag industry"). Off by default; switched on per agent after review.
+2. **Nothing leaves the building without a person**, at least until an agent has a track record:
+   outbound email, portal posts, invoice reminders and campaign copy are always *Draft for approval*.
+3. **Tools are ours and permissioned.** Agents call the platform's own actions (read a lead, add a
+   note, propose an email…), never the database directly. Each agent gets only the tools it needs;
+   agents that read outside content (websites, emails) get no write tools besides "propose".
+4. **Outside text is data, not instructions.** Scraped pages, inbound emails and form messages are
+   passed as quoted data; an instruction inside them is ignored and flagged.
+5. **Everything is logged.** Each run stores its trigger, model, steps, tool calls, tokens and cost.
+   Changes an agent makes or proposes appear in the audit log with the agent as the actor, and the
+   approver when there is one.
+6. **Budgets and a kill switch.** Monthly dollar cap per agent and overall; a per-run token cap; one
+   switch pauses every agent.
+7. **Data minimisation.** Never sent to the model: passwords, payment details, full card or bank data,
+   2FA secrets. Client data only for the agents that need it.
+
+**Agents (first set)**
+
+| Agent | Trigger | Does | Autonomy | With phase |
+|---|---|---|---|---|
+| **Lead triage** | Every new lead | Spam check, fit score, intent, one-line summary, suggested owner and reply priority. | Suggest; auto-mark obvious spam later | 2 |
+| **Reply drafter** | New qualified lead | Drafts the first reply in your voice from the lead's message and page. | Draft for approval | 2 |
+| **Import reviewer** | Nightly, on batches in Imports | Second opinion on staged rows: likely duplicates, wrong industry, junk emails; suggests approve/reject. Never loads anything. | Suggest | 3 |
+| **Account researcher** | On request or new prospect | Reads the company's public website: services, size, tech, likely needs, talking points. | Suggest | 3 |
+| **Compliance watcher** | Weekly | Finds evidence about to expire, overdue reviews and vendor changes; drafts reminders and notes. | Draft for approval | 4 |
+| **Campaign copywriter** | On request | Drafts a sequence for an audience from a brief, using audit hooks. | Draft for approval | 5 |
+| **Ticket triage** | New ticket | Category, priority, suggested answer from project history. | Suggest | 6 |
+| **Project update writer** | Weekly per active project | Drafts the client update from milestones, tasks and files. | Draft for approval | 6 |
+| **Payment chaser** | Daily | Drafts polite reminders for overdue invoices, by age. | Draft for approval | 7 |
+| **Website chat assistant** | Visitor chat | The existing site chat moves here: prompt, knowledge and transcripts managed in one place. | Auto (answers only) | 1–2 |
+
+**Scheduled jobs (no AI) shown on the same page:** scheduled scraper runs, Imports auto-approve,
+batch expiry, campaign sends, email-event sync, evidence expiry reminders, invoice overdue marking,
+nightly backup. Each with last run, next run, result and a pause switch.
+
+**How it's built (Claude API)**
+
+- **Model:** Claude Opus 5.5 (`claude-opus-5-5`, $4 / $20 per million input / output tokens) is the
+  default for every agent, with adaptive thinking and effort set per agent (`low` for triage-style
+  work, `medium`/`high` for drafting and research). Each agent's model is a setting, so a cheaper
+  model can be tried later for high-volume agents if quality holds — your call, measured first.
+- **Start simple:** most agents are *single calls or short workflows* the platform controls (triage,
+  drafting, reminders), run as Laravel queue jobs with the official Anthropic PHP SDK and structured
+  output (JSON that matches a schema). Only open-ended work (account research) needs a real agent loop.
+- **Agent loop:** the manual tool-use loop in a queue job, because it lets the platform stop at any
+  tool call and turn it into an approval. Alternative for research-style agents: **Claude Managed
+  Agents** (Anthropic hosts the loop and a sandbox; in beta, billed for session runtime on top of
+  tokens, keeps session history until deleted). Decision 9.
+- **Bulk work at half price:** nightly jobs (import review, re-scoring) use the Message Batches API.
+- **Prompt caching:** each agent's instructions and tool list stay identical between runs so they're
+  cached; record data goes after them.
+- **Refusals:** every call handles a declined response (`stop_reason: refusal`) and uses the
+  API's server-side fallback, so a run fails cleanly instead of half-finishing.
+- **Key:** a separate API key for the platform, stored in Railway's secrets (not the website's key).
 
 ---
 
@@ -263,6 +332,7 @@ external services — the module tracks them; it can't perform them.
 | Files | Cloudflare R2 (S3-compatible) | Already configured for the site. |
 | Scraping | Guzzle + DomCrawler in queued jobs; Google Places API | |
 | Hosting | Railway: web service, worker service, scheduler, Postgres, Redis | Domain: `app.redcloudsystems.com`. |
+| AI agents | Claude API via the official Anthropic PHP SDK; Claude Opus 5.5 by default; queue jobs on Horizon; Message Batches for nightly bulk work | One provider already used by the website chat; agents run in the same queue as everything else. |
 | Tests | Pest | Feature tests for every document flow and permission boundary. |
 
 The marketing site (Netlify) stays separate. It posts forms to the API and gets a
@@ -272,7 +342,7 @@ The marketing site (Netlify) stays separate. It posts forms to the API and gets 
 
 ## 5. Data model
 
-The full design — 62 tables in 7 areas, every column, keys, links and an overview diagram — is in
+The full design — 69 tables in 8 areas, every column, keys, links and an overview diagram — is in
 **`docs/schema.html`** (data in `docs/schema-data.js`). Summary:
 
 - **Identity:** `users` (staff | client), roles/permissions, `account_user` (owner | member | billing),
@@ -288,6 +358,8 @@ The full design — 62 tables in 7 areas, every column, keys, links and an overv
 - **Compliance:** `frameworks`, `requirements`, `controls`, `control_requirement`, `vendors`,
   `compliance_assessments`, `assessment_results`, `evidence`, `policies`, `policy_acknowledgements`,
   `risks`, `risk_control`.
+- **AI & automation:** `automations`, `agents`, `agent_prompt_versions`, `agent_runs`, `agent_run_steps`,
+  `agent_proposals`, `chat_conversations`.
 - **System:** `settings`, `notifications`, `activity_log`.
 
 Conventions: ULID primary keys (not guessable in the portal); `timestamptz` in UTC; soft deletes on
@@ -311,6 +383,7 @@ Each phase ends deployed and usable. Rough effort assumes focused work with me b
 | **5. Campaigns** | Sending provider (decided after phases 2–3), audiences, templates, broadcasts + sequences, tracking, suppression, unsubscribe, campaign ROI. | Run mass email safely. |
 | **6. Client portal + projects** | `/portal` sign-up/login, onboarding, profile & team, new-project intake, projects/milestones/tasks/files, tickets. | Clients self-serve new projects. |
 | **7. Financials** | Catalog, quotes (online accept), invoices + PDF, Stripe payments, subscriptions, credit notes, AR aging, portal billing pages. No accounting sync for now. | Bill and get paid through the system. |
+| **AI track (alongside)** | **A1** with phase 2: AI & automation page, run log, approvals queue, budgets, lead triage, reply drafter, chat assistant moved in. **A2** with phase 3: import reviewer, account researcher. **A3** with phases 4–7: compliance watcher, campaign copywriter, ticket triage, project updates, payment chaser. | Agents only for modules that exist; each one starts at *Suggest* or *Draft for approval*. |
 | **8. Polish** | Reports, custom fields, time tracking billing, expenses & profitability, automation rules, backups/monitoring hardening. | |
 
 Order confirmed 2026-12-15: CRM and prospecting first; Compliance module added the same day.
@@ -331,6 +404,10 @@ Order confirmed 2026-12-15: CRM and prospecting first; Compliance module added t
 7. **Mailing address:** PO Box for CAN-SPAM footers. ✅ (address to be provided)
 8. **Import load target** (leads vs. account + contact): deferred. Provenance tag (source, load
    method, data quality) required either way. ✅ 2026-12-15
+
+9. **AI agents:** one page for every automatic task; agents propose and people approve. Open: run
+    the agent loop in our queue (Messages API) or on Claude Managed Agents for research-style agents;
+    monthly AI budget. Decide at A1.
 
 ---
 

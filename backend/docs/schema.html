@@ -67,7 +67,7 @@
   <div class="stats" id="stats"></div>
 
   <h2 id="overview">Overview — how the main records connect</h2>
-  <p class="area-d">Core tables only (support tables such as tags, tasks or tax rates are in the lists below). An arrow reads <b>"one … has many …"</b>; red arrows are the lead conversion; dashed lines are rules, not foreign keys.</p>
+  <p class="area-d">Core tables only (support tables such as tags, tasks or tax rates, and the AI &amp; automation area, are in the lists below). An arrow reads <b>"one … has many …"</b>; red arrows are the lead conversion; dashed lines are rules, not foreign keys.</p>
   <div class="fig"><svg id="erd" viewBox="0 0 1300 640" role="img" aria-label="Overview of how the main tables connect"></svg></div>
 
   <h2 id="conventions">Conventions (apply to every table)</h2>
@@ -99,6 +99,7 @@
     <tr><td>API permission controls</td><td><a href="#t-personal_access_tokens">personal_access_tokens</a> with named abilities.</td></tr>
     <tr><td>"Start a project" in the portal</td><td>Creates an <a href="#t-opportunities">opportunity</a> with origin = portal_request.</td></tr>
     <tr><td>Quote e-signature</td><td><a href="#t-quotes">quotes</a> store who accepted, typed name, IP, time and a hash of the PDF.</td></tr>
+    <tr><td>AI agents and every automatic task</td><td>New area: <a href="#t-automations">automations</a>, <a href="#t-agents">agents</a>, <a href="#t-agent_runs">agent_runs</a> (tokens and cost), <a href="#t-agent_proposals">agent_proposals</a> (the Approvals queue) and <a href="#t-chat_conversations">chat_conversations</a>.</td></tr>
     <tr><td>Assessment outcomes per requirement</td><td>New <a href="#t-assessment_results">assessment_results</a>.</td></tr>
   </table>
 
