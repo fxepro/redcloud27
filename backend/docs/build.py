@@ -16,6 +16,7 @@ BACKEND = DOCS.parent
 
 # (source markdown, output html, page title)
 SOURCES = [
+    (BACKEND / "DEVELOPMENT.md", DOCS / "development.html", "Development"),
     (BACKEND / "PLAN.md", DOCS / "plan.html", "Platform plan"),
     (DOCS / "business-development" / "business-development.md", DOCS / "business-development.html", "Business development"),
     (DOCS / "agentic-development" / "agentic-development.md", DOCS / "agentic-development.html", "Agentic development"),
@@ -58,6 +59,11 @@ TEMPLATE = """<!doctype html>
   .example table {{ background:#fff; }}
   .example h4 {{ color:var(--navy); margin:20px 0 6px; }}
   .example-tag {{ position:absolute; top:-11px; left:16px; background:var(--link); color:#fff; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:2px 9px; border-radius:999px; }}
+  article.wide {{ max-width:1500px; }}
+  td.prog {{ white-space:nowrap; width:190px; }}
+  .pct {{ font-size:13px; font-weight:600; color:var(--navy); }}
+  .bar {{ display:inline-block; width:120px; height:8px; border-radius:4px; background:var(--soft); vertical-align:middle; margin-right:8px; overflow:hidden; }}
+  .bar i {{ display:block; height:100%; background:#16a34a; }}
   figcaption {{ font-size:13px; color:var(--muted); margin-top:8px; }}
 </style>
 </head>
@@ -71,14 +77,60 @@ TEMPLATE = """<!doctype html>
 """
 
 
+SUMMARY_MARKER = "<!-- status-summary -->"
+PCT = re.compile(r"^(\d{1,3})%$")
+
+
+def bar(pct: int) -> str:
+    return f'<span class="bar"><i style="width:{pct}%"></i></span><b class="pct">{pct}%</b>'
+
+
+def status_summary(text: str) -> str:
+    """Average the Progress column (last cell, e.g. 40%) of the features under each Phase / Later heading."""
+    rows, section = [], None
+    for line in text.splitlines():
+        if line.startswith("## "):
+            name = line[3:].strip()
+            section = name if name.startswith(("Phase", "Later")) else None
+            if section:
+                rows.append([section, []])
+        elif section and line.startswith("|"):
+            m = PCT.match(line.strip().strip("|").split("|")[-1].strip())
+            if m:
+                rows[-1][1].append(int(m.group(1)))
+    out = ["| Phase | Features | Progress |", "|---|---|---|"]
+    every = []
+    for name, vals in rows:
+        every += vals
+        pct = round(sum(vals) / len(vals)) if vals else 0
+        anchor = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+        out.append(f"| [{name}](#{anchor}) | {len(vals)} | {bar(pct)} |")
+    total = round(sum(every) / len(every)) if every else 0
+    out.append(f"| **Overall** | **{len(every)}** | {bar(total)} |")
+    return "\n".join(out)
+
+
+def progress_bars(html: str) -> str:
+    return re.sub(r"<td>(\d{1,3})%</td>", lambda m: f'<td class="prog">{bar(int(m.group(1)))}</td>', html)
+
+
 def main() -> None:
     for src, out, title in SOURCES:
+        text = src.read_text(encoding="utf-8")
+        if SUMMARY_MARKER in text:
+            text = text.replace(SUMMARY_MARKER, status_summary(text))
         html = markdown.markdown(
-            src.read_text(encoding="utf-8"),
+            text,
             extensions=["tables", "fenced_code", "sane_lists", "toc", "md_in_html"],
         )
+        tracker = SUMMARY_MARKER in src.read_text(encoding="utf-8")
+        if tracker:
+            html = progress_bars(html)
         rel = src.relative_to(BACKEND.parent).as_posix()
-        out.write_text(TEMPLATE.format(title=title, src=rel, body=html), encoding="utf-8")
+        page = TEMPLATE.format(title=title, src=rel, body=html)
+        if tracker:
+            page = page.replace("<article>", '<article class="wide">', 1)
+        out.write_text(page, encoding="utf-8")
         print(f"wrote {out.relative_to(BACKEND.parent).as_posix()}")
 
 

@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Development · Redcloud Platform docs</title>
+<style>
+  :root { --text:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#fff; --soft:#f1f5f9; --navy:#1d3557; --brand:#dc2836; --link:#457b9d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  article { max-width:960px; margin:0 auto; padding:40px 32px 80px; }
+  .src { font-size:12px; color:var(--muted); margin-bottom:24px; }
+  h1, h2, h3 { color:var(--navy); letter-spacing:-0.02em; line-height:1.25; }
+  h1 { font-size:32px; margin:0 0 12px; }
+  h2 { font-size:23px; margin:44px 0 12px; padding-top:20px; border-top:1px solid var(--line); }
+  h3 { font-size:18px; margin:30px 0 8px; }
+  a { color:var(--link); }
+  code { font:13px/1.4 ui-monospace, "Cascadia Code", Consolas, monospace; background:var(--soft); padding:2px 5px; border-radius:4px; }
+  pre { background:#0f172a; color:#e2e8f0; padding:16px 18px; border-radius:10px; overflow-x:auto; }
+  pre code { background:none; padding:0; color:inherit; }
+  table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:14px; }
+  th, td { text-align:left; vertical-align:top; padding:9px 12px; border-bottom:1px solid var(--line); }
+  th { background:var(--soft); color:var(--navy); font-weight:600; }
+  blockquote { margin:16px 0; padding:8px 16px; border-left:3px solid var(--brand); background:#fdecee; }
+  hr { border:0; border-top:1px solid var(--line); margin:32px 0; }
+  li { margin:3px 0; }
+  figure.fig { margin:18px 0 26px; border:1px solid var(--line); border-radius:12px; padding:12px; background:#fcfdfe; overflow-x:auto; }
+  figure.fig svg { display:block; width:100%; min-width:760px; height:auto; }
+  figure.fig img { display:block; max-width:100%; max-height:1100px; margin:0 auto; }
+  figure.ref img { max-height:460px; }
+  figure.wide img { max-width:none; max-height:none; height:420px; width:auto; margin:0; }
+  .example { position:relative; margin:22px 0 26px; padding:22px 22px 8px; border:1px solid #bcd3e0; border-left:4px solid var(--link); border-radius:12px; background:#f5f9fc; }
+  .example table { background:#fff; }
+  .example h4 { color:var(--navy); margin:20px 0 6px; }
+  .example-tag { position:absolute; top:-11px; left:16px; background:var(--link); color:#fff; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:2px 9px; border-radius:999px; }
+  article.wide { max-width:1500px; }
+  td.prog { white-space:nowrap; width:190px; }
+  .pct { font-size:13px; font-weight:600; color:var(--navy); }
+  .bar { display:inline-block; width:120px; height:8px; border-radius:4px; background:var(--soft); vertical-align:middle; margin-right:8px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:#16a34a; }
+  figcaption { font-size:13px; color:var(--muted); margin-top:8px; }
+</style>
+</head>
+<body>
+<article class="wide">
+<div class="src">Generated from <code>backend/DEVELOPMENT.md</code> — edit the Markdown, then run <code>python backend/docs/build.py</code>.</div>
+<h1 id="development">Development</h1>
+<p>The build tracker for the Redcloud platform, arranged by phase. This is the working project doc
+from here on: when a piece of work starts or finishes, change its status here.</p>
+<ul>
+<li><strong>What and why:</strong> <a href="plan.html">Platform plan</a> (PLAN.md) holds the design. This doc holds the build
+  order and where each piece stands.</li>
+<li><strong>Where features came from:</strong> the plan, plus the phase tables at the end of
+  <a href="business-development.html">Business development</a> and <a href="agentic-development.html">Agentic development</a>.
+  Items marked <strong>New</strong> came from those docs or later decisions and are not in PLAN.md yet.</li>
+<li><strong>Rule from the plan:</strong> each phase ends deployed and usable. Don't start phase N+1 before phase N
+  is in daily use.</li>
+</ul>
+<p><strong>Progress:</strong> each feature has a percentage from 0% to 100%. A phase's progress is the average of
+its features, and the overall figure is the average of every feature. Open decisions are listed at
+the end with the phase that needs them.</p>
+<p><strong>To update:</strong> edit <code>backend/DEVELOPMENT.md</code>, then run <code>python backend/docs/build.py</code>.</p>
+<hr />
+<h2 id="progress-at-a-glance">Progress at a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Features</th>
+<th>Progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#phase-0-planning-and-design">Phase 0 — Planning and design</a></td>
+<td>13</td>
+<td><span class="bar"><i style="width:77%"></i></span><b class="pct">77%</b></td>
+</tr>
+<tr>
+<td><a href="#phase-1-foundation-leads">Phase 1 — Foundation + leads</a></td>
+<td>16</td>
+<td><span class="bar"><i style="width:12%"></i></span><b class="pct">12%</b></td>
+</tr>
+<tr>
+<td><a href="#phase-2-crm-core-ai-track-a1">Phase 2 — CRM core (+ AI track A1)</a></td>
+<td>15</td>
+<td><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td><a href="#phase-3-prospecting-ai-track-a2">Phase 3 — Prospecting (+ AI track A2)</a></td>
+<td>12</td>
+<td><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td><a href="#phase-4-compliance-ai-track-a3">Phase 4 — Compliance (+ AI track A3)</a></td>
+<td>10</td>
+<td><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td><a href="#phase-5-campaigns-ai-track-a3">Phase 5 — Campaigns (+ AI track A3)</a></td>
+<td>9</td>
+<td><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td><a href="#phase-5b-content-seo-new">Phase 5b — Content &amp; SEO (New)</a></td>
+<td>8</td>
+<td><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td><a href="#phase-6-client-portal-projects-ai-track-a3">Phase 6 — Client portal + projects (+ AI track A3)</a></td>
+<td>11</td>
+<td><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td><a href="#phase-7-financials-ai-track-a3">Phase 7 — Financials (+ AI track A3)</a></td>
+<td>15</td>
+<td><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td><a href="#phase-8-polish">Phase 8 — Polish</a></td>
+<td>8</td>
+<td><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td><a href="#later-after-phase-8">Later (after Phase 8)</a></td>
+<td>9</td>
+<td><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td><strong>Overall</strong></td>
+<td><strong>126</strong></td>
+<td><span class="bar"><i style="width:10%"></i></span><b class="pct">10%</b></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="phase-0-planning-and-design">Phase 0 — Planning and design</h2>
+<p>Goal: agree what to build, in what order, before writing code.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Notes</th>
+<th>Progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Platform plan (modules, phases, decisions 1–9)</td>
+<td>PLAN.md</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>Data flow: one front door for every lead</td>
+<td>Diagram</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>Database schema, 69 tables in 8 areas</td>
+<td>schema.html</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>Admin mockups, sidebar layout</td>
+<td>Login, dashboard, leads, all modules</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>Admin mockups, areas + sub-menu layout</td>
+<td><code>?nav=areas</code></td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>Client portal mockups</td>
+<td>Sign-in, overview, projects, requests, quotes, billing, team</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>AI &amp; automation plan and mockup</td>
+<td>PLAN.md 3.9</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>Strategy docs in the index</td>
+<td>Business development, agentic development, recurring revenue</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>Strategy features tagged by phase</td>
+<td>Tables at the end of both docs</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>Workspace menu: areas and sub-menus for the multi-company version</td>
+<td>Full list drafted; waiting for approval</td>
+<td class="prog"><span class="bar"><i style="width:75%"></i></span><b class="pct">75%</b></td>
+</tr>
+<tr>
+<td>Tools &amp; connectors (MCP) page under AI &amp; automation</td>
+<td>Outline proposed; not in the plan or mockups yet</td>
+<td class="prog"><span class="bar"><i style="width:25%"></i></span><b class="pct">25%</b></td>
+</tr>
+<tr>
+<td>Update PLAN.md and schema for workspaces, roles, catalog, Content &amp; SEO, waitlists, MCP</td>
+<td>After the menu is approved</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Workspace admin mockup (new file; old mockups kept)</td>
+<td>After the menu is approved</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+</tbody>
+</table>
+<h3 id="at-the-end-of-phase-0">At the end of Phase 0</h3>
+<table>
+<thead>
+<tr>
+<th>What should be working</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An approved menu (areas and sub-menus) for the workspace version</td>
+<td>Every later screen hangs off it; changing navigation after building costs rework in every module.</td>
+</tr>
+<tr>
+<td>PLAN.md and the schema include the workspace layer</td>
+<td>The company ID column and roles must be in the first migration. Adding tenancy later means rewriting every table and query.</td>
+</tr>
+<tr>
+<td>A clickable workspace mockup</td>
+<td>Cheap place to find missing screens before they become code.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="phase-1-foundation-leads">Phase 1 — Foundation + leads</h2>
+<p>Goal: the platform is live at <code>app.redcloudsystems.com</code> and every website lead lands in it.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Notes</th>
+<th>Progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Laravel + Filament scaffold, <code>/admin</code> panel</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>PostgreSQL + Redis on Railway</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Deploy to <code>app.redcloudsystems.com</code>, Cloudflare in front</td>
+<td>DNS, TLS, DDoS protection</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Workspace layer: company ID on every table, row-level security, company settings</td>
+<td><strong>New</strong>, from the multi-company decision; Redcloud is the only workspace for now</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Staff login with two-factor authentication</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Roles and permissions</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Audit log</td>
+<td>Every change, with the actor</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Encryption of sensitive fields, secrets in Railway</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Purelymail for transactional mail</td>
+<td>Already set up for hello@</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>Cloudflare R2 for files</td>
+<td>Already used by the website</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>Forms API <code>POST /api/forms/{formKey}</code> for all 28 forms + chat lead</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Intake checks: validate, spam filter, dedupe, source tag, consent, provenance tag</td>
+<td>PLAN.md 3.0</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Email hello@ on every inbound lead</td>
+<td>Through Purelymail</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Leads list and detail in <code>/admin</code></td>
+<td>Mockup done</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Switch the website off Web3Forms</td>
+<td>Last step, once the API is proven</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Nightly database backup to R2, error tracking, uptime monitoring</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+</tbody>
+</table>
+<h3 id="at-the-end-of-phase-1">At the end of Phase 1</h3>
+<table>
+<thead>
+<tr>
+<th>What should be working</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every website form and chat lead is saved as a Lead and emailed to hello@</td>
+<td>One inbox replaces Web3Forms and lost emails; nothing a visitor sends can go missing.</td>
+</tr>
+<tr>
+<td>Duplicates attach to the existing lead, and each lead shows where it came from</td>
+<td>Clean data from day one. Every later report, campaign and agent depends on it.</td>
+</tr>
+<tr>
+<td>Staff sign in with 2FA; roles limit what each person can do; every change is in the audit log</td>
+<td>The platform will hold client and payment data. Security that is added later tends to have gaps.</td>
+</tr>
+<tr>
+<td>Every record belongs to the Redcloud workspace</td>
+<td>Lets other companies be added later without rebuilding.</td>
+</tr>
+<tr>
+<td>Nightly backups run and one restore has been tested</td>
+<td>A backup that has never been restored isn't proven.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="phase-2-crm-core-ai-track-a1">Phase 2 — CRM core (+ AI track A1)</h2>
+<p>Goal: run the whole sales pipeline here instead of in your head or a spreadsheet.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Notes</th>
+<th>Progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accounts, with roles (customer, provider, partner, subscriber, sponsor, investor)</td>
+<td>Roles are <strong>New</strong>, from the multi-company design</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Contacts</td>
+<td>Consent carried over from the lead</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Lead conversion to account + contact + opportunity</td>
+<td>One click, or link to an existing account</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Opportunities + kanban pipeline, configurable stages and lost reasons</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Activities and tasks: calls, meetings, emails, notes, reminders</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Meetings and requirements on opportunities</td>
+<td><strong>New</strong>, from Business development module 7</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Duplicate detection, lead assignment</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Saved views, filters, global search</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>CSV import / export</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td>Basic; executive reporting is Phase 8</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>A1: AI &amp; automation page, run log, approvals queue</td>
+<td>PLAN.md 3.9</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>A1: budgets per agent and overall, kill switch</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>A1: lead triage agent</td>
+<td>Suggest only</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>A1: reply drafter agent</td>
+<td>Draft for approval</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>A1: website chat assistant moved into the platform</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+</tbody>
+</table>
+<h3 id="at-the-end-of-phase-2">At the end of Phase 2</h3>
+<table>
+<thead>
+<tr>
+<th>What should be working</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A qualified lead converts to account, contact and opportunity in one click</td>
+<td>This is the point where a lead becomes revenue being tracked; every later module hangs off these records.</td>
+</tr>
+<tr>
+<td>The pipeline shows every open deal by stage and value</td>
+<td>You can see what's likely to close and what's stalled.</td>
+</tr>
+<tr>
+<td>Every call, meeting and task is logged on the record</td>
+<td>Nothing depends on memory, and the history is there for whoever picks it up.</td>
+</tr>
+<tr>
+<td>New leads arrive already triaged, with a drafted reply waiting for approval</td>
+<td>Faster first replies win more work; approval keeps you in control while agents earn trust.</td>
+</tr>
+<tr>
+<td>Every agent run is logged with its cost, under a budget cap</td>
+<td>AI spend and behaviour are visible before more agents are added.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="phase-3-prospecting-ai-track-a2">Phase 3 — Prospecting (+ AI track A2)</h2>
+<p>Goal: build targeted prospect lists safely, with every row reviewed before it becomes a lead.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Notes</th>
+<th>Progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Places scrape jobs by area and keyword</td>
+<td>API key exists</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Source registry: each source's access method, frequency, limits, last run, errors</td>
+<td><strong>New</strong>, from Business development 1.3</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Website enrichment: email, social links, tech stack, page speed</td>
+<td>Honours <code>robots.txt</code>, rate-limited</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Imports: batches, rows, match results, approve / reject / update, load</td>
+<td>PLAN.md 3.2</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>CSV mapping into Imports</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Scheduled runs that send only new rows</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Auto-approve rules (off by default), batch expiry after 30 days</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Lead scoring rules (fit + engagement)</td>
+<td><strong>New</strong>, from Business development module 4</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Lead acquisition dashboard</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>A2: import reviewer agent</td>
+<td>Suggest only; never loads</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>A2: account researcher agent</td>
+<td>Reads public websites</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Our own MCP server: platform tools with scopes, access keys and a call log</td>
+<td><strong>New</strong>, from the MCP discussion</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+</tbody>
+</table>
+<h3 id="at-the-end-of-phase-3">At the end of Phase 3</h3>
+<table>
+<thead>
+<tr>
+<th>What should be working</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A search like "dental clinics in Colorado" produces a batch to review in Imports</td>
+<td>Lists are built on purpose, not by hand, and nothing unreviewed reaches the CRM.</td>
+</tr>
+<tr>
+<td>Approved rows load as leads with their source, method and data quality</td>
+<td>You can compare the quality of scraped, bought and inbound data, and filter out the weak ones.</td>
+</tr>
+<tr>
+<td>Leads carry a score and audit hooks ("mobile speed 34", "WordPress 5.x")</td>
+<td>Outreach starts from a real, specific reason to talk.</td>
+</tr>
+<tr>
+<td>Agents give a second opinion on imports and research accounts</td>
+<td>Saves review time while people still make the call.</td>
+</tr>
+<tr>
+<td>Outside AI clients can use platform tools through our MCP server, with scopes</td>
+<td>Same tools and permissions for every agent; nothing reaches the database directly.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="phase-4-compliance-ai-track-a3">Phase 4 — Compliance (+ AI track A3)</h2>
+<p>Goal: track Redcloud's, vendors' and clients' compliance in one place.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Notes</th>
+<th>Progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frameworks and controls library, seeded (SOC 2, GDPR, HIPAA, PCI DSS, ISO 27001, CCPA)</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Assessments for Redcloud, vendors and client accounts</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Evidence with expiry dates</td>
+<td>Files on R2</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Vendor register with security checklist</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Policies with versions and staff acknowledgement</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Risk register</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Scheduled reviews and reminders</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Dashboards and exportable client status report</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Record Redcloud's own Phase 1 controls as implemented, with evidence</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>A3: compliance watcher agent</td>
+<td>Draft for approval</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+</tbody>
+</table>
+<h3 id="at-the-end-of-phase-4">At the end of Phase 4</h3>
+<table>
+<thead>
+<tr>
+<th>What should be working</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Redcloud's own controls show as implemented, with evidence</td>
+<td>Proof for clients and prospects who ask about security.</td>
+</tr>
+<tr>
+<td>Vendors are compared on one checklist, and the bulk-mail provider is chosen</td>
+<td>Campaigns (Phase 5) need a provider that allows your kind of email.</td>
+</tr>
+<tr>
+<td>Expiring evidence and overdue reviews raise reminders</td>
+<td>Compliance slips quietly unless something watches the dates.</td>
+</tr>
+<tr>
+<td>A client's compliance status exports as a report</td>
+<td>Supports the compliance programs sold on the website.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="phase-5-campaigns-ai-track-a3">Phase 5 — Campaigns (+ AI track A3)</h2>
+<p>Goal: run mass email safely, without risking the main domain.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Notes</th>
+<th>Progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sending provider and separate sending domain with SPF, DKIM, DMARC; warm-up</td>
+<td>Not from redcloudsystems.com / Purelymail</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Audiences: saved filters over leads and contacts, minus suppression</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Templates with merge fields and audit hooks</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Broadcasts and sequences (stop on reply)</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Tracking: sent, delivered, opened, clicked, replied, bounced, unsubscribed</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Suppression list across all campaigns, one-click unsubscribe</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>CAN-SPAM footer with the PO Box address, daily send caps</td>
+<td>Address to be provided</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>UTM capture from website forms, campaign ROI</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>A3: campaign copywriter agent</td>
+<td>Draft for approval</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+</tbody>
+</table>
+<h3 id="at-the-end-of-phase-5">At the end of Phase 5</h3>
+<table>
+<thead>
+<tr>
+<th>What should be working</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sequences send from a separate warmed-up domain</td>
+<td>One wave of spam complaints can't block your everyday email.</td>
+</tr>
+<tr>
+<td>Unsubscribes, bounces and complaints are never emailed again</td>
+<td>Required by law, and it protects deliverability.</td>
+</tr>
+<tr>
+<td>Replies and form fills come back in as leads tagged with the campaign</td>
+<td>Each campaign is judged by the opportunities and revenue it produced, not opens.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="phase-5b-content-seo-new">Phase 5b — Content &amp; SEO (New)</h2>
+<p>Goal: bring in inbound leads through content and search. Not in PLAN.md yet; placed alongside
+Campaigns because they share audiences, templates and attribution.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Notes</th>
+<th>Progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Content strategy and calendar</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Content library and generation (articles, case studies, newsletters)</td>
+<td>Content creation agent, draft for approval</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>SEO keywords from Google Search Console</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Site audit with PageSpeed</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Local SEO (Google Business Profile)</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Landing pages</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Newsletter and social publishing</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Content intelligence and SEO agents</td>
+<td>Suggest</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+</tbody>
+</table>
+<h3 id="at-the-end-of-phase-5b">At the end of Phase 5b</h3>
+<table>
+<thead>
+<tr>
+<th>What should be working</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A content calendar with drafts generated and approved in the platform</td>
+<td>Steady publishing without starting from a blank page each time.</td>
+</tr>
+<tr>
+<td>Search Console and PageSpeed data show which pages and keywords bring leads</td>
+<td>Effort goes to what actually brings in work.</td>
+</tr>
+<tr>
+<td>Leads from content are attributed to the page that produced them</td>
+<td>Inbound and outbound can be compared on the same terms.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="phase-6-client-portal-projects-ai-track-a3">Phase 6 — Client portal + projects (+ AI track A3)</h2>
+<p>Goal: clients sign up, start projects and follow them without emailing you.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Notes</th>
+<th>Progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/portal</code> sign-up, login, email verification, password reset, optional 2FA</td>
+<td>Mockup done</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Onboarding: company details become an account (staff confirms matches)</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Profile and team: owner, member and billing roles; join requests</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Start a project: intake form creates an opportunity</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Projects, milestones, tasks (client-visible or internal), files</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Project templates</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Change orders and client sign-off</td>
+<td><strong>New</strong>, from Business development module 10</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Requests and support tickets with message threads</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Notifications, email and in-portal</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>A3: ticket triage agent</td>
+<td>Suggest</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>A3: project update writer agent</td>
+<td>Draft for approval</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+</tbody>
+</table>
+<h3 id="at-the-end-of-phase-6">At the end of Phase 6</h3>
+<table>
+<thead>
+<tr>
+<th>What should be working</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A client signs up, joins or creates their company, and starts a project request</td>
+<td>New work arrives in a structured form, ready to quote.</td>
+</tr>
+<tr>
+<td>Clients see project status, milestones, files and tickets</td>
+<td>Fewer "where are we?" emails; a professional experience.</td>
+</tr>
+<tr>
+<td>Extra requests become change orders that the client signs off</td>
+<td>Scope creep is priced instead of absorbed.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="phase-7-financials-ai-track-a3">Phase 7 — Financials (+ AI track A3)</h2>
+<p>Goal: quote, contract, bill and get paid through the system.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Notes</th>
+<th>Progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Catalog → plan → price, with fulfilment handlers</td>
+<td>Reusable across companies</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Estimation engine: requirements, effort, cost, margin</td>
+<td><strong>New</strong>, from Business development module 8</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Quotes with versions, online accept (signature + timestamp)</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Contracts: MSA, SOW, NDA; e-signature; renewal reminders</td>
+<td><strong>New</strong>, from Business development module 9</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Invoices + PDF, from quotes, milestones, time or subscriptions</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Stripe payments (card, ACH), manual payments, partial payments</td>
+<td>Keys encrypted per workspace</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Subscriptions</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Waitlists: signup form, referrals, batch invites, early-bird to subscription</td>
+<td><strong>New</strong>, from the multi-company decision; signups enter as leads</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Credit notes and refunds</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>AR aging and collections</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Reconcile Stripe payouts</td>
+<td>Bank deposit matching is Later</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Separation of finance duties (prepare vs approve vs reconcile)</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Portal billing pages</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>A3: payment chaser agent</td>
+<td>Draft for approval</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Proposal and pricing agents</td>
+<td>Draft for approval</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+</tbody>
+</table>
+<h3 id="at-the-end-of-phase-7">At the end of Phase 7</h3>
+<table>
+<thead>
+<tr>
+<th>What should be working</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An accepted quote becomes a contract, a project and invoices without retyping</td>
+<td>One flow from deal to cash, with the numbers matching at each step.</td>
+</tr>
+<tr>
+<td>Clients pay online; payments and Stripe payouts reconcile</td>
+<td>You know what has actually been paid, not just invoiced.</td>
+</tr>
+<tr>
+<td>Overdue invoices get drafted reminders by age</td>
+<td>Cash comes in sooner with less awkward chasing.</td>
+</tr>
+<tr>
+<td>Waitlists collect signups for new products and convert them to subscriptions</td>
+<td>Demand is tested before a product is built.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="phase-8-polish">Phase 8 — Polish</h2>
+<p>Goal: measure, tune and harden.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Notes</th>
+<th>Progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reports and executive dashboard</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Custom fields</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Time tracking billing</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Expenses and project profitability, delivery margin</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Account health score</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Sales forecasting, performance analytics</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Automation rules</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Backups, monitoring and restore-test hardening</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+</tbody>
+</table>
+<h3 id="at-the-end-of-phase-8">At the end of Phase 8</h3>
+<table>
+<thead>
+<tr>
+<th>What should be working</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue, pipeline, margin and AI cost on one dashboard</td>
+<td>Decisions are based on numbers, not impressions.</td>
+</tr>
+<tr>
+<td>Project profitability is visible while work is underway</td>
+<td>Projects that look profitable but lose money in delivery are caught early.</td>
+</tr>
+<tr>
+<td>Monitoring and tested restores</td>
+<td>The business runs on this system; it has to recover from failure.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="later-after-phase-8">Later (after Phase 8)</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Notes</th>
+<th>Progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Move to <code>app.businesssystems.com</code> and onboard the other companies</td>
+<td>Group view for the owner; no shared customer data</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>More lead sources: directories, procurement (SAM.gov), news, job boards</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Contact data providers (Apollo, Hunter)</td>
+<td>Off by default</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>LinkedIn, phone and SMS channels</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Bank feeds (Plaid) and bank deposit reconciliation</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>External MCP connectors, one at a time</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Client expansion, retention and relationship agents</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Market, competitor and opportunity-discovery agents</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Resource allocation</td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="open-decisions">Open decisions</h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Needed by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Approve the workspace menu (areas and sub-menus)</td>
+<td>Phase 0</td>
+</tr>
+<tr>
+<td>Agent loop in our queue or on Claude Managed Agents; monthly AI budget (decision 9)</td>
+<td>A1, Phase 2</td>
+</tr>
+<tr>
+<td>Bulk-mail provider and sending domain (decisions 4 and 6)</td>
+<td>Phase 4</td>
+</tr>
+<tr>
+<td>Imports load as leads or as account + contact (decision 8)</td>
+<td>Phase 3 (deferred)</td>
+</tr>
+<tr>
+<td>PO Box address for CAN-SPAM footers (decision 7)</td>
+<td>Phase 5</td>
+</tr>
+<tr>
+<td>Free accounting tool, if any (decision 5)</td>
+<td>After Phase 7 (deferred)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="change-log">Change log</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-16</td>
+<td>Doc created from PLAN.md phases and the strategy doc phase tables.</td>
+</tr>
+<tr>
+<td>2026-12-16</td>
+<td>Status words replaced by a progress percentage per feature; page widened.</td>
+</tr>
+</tbody>
+</table>
+</article>
+</body>
+</html>
