@@ -40,6 +40,8 @@ Here is where I would expand.
 
 **High priority**
 
+<figure class="fig ref"><a href="recurring-revenue/images/Managed%20Cybersecurity.jfif" target="_blank"><img src="recurring-revenue/images/Managed%20Cybersecurity.jfif" alt="Security operations centre."></a><figcaption>Security operations centre.</figcaption></figure>
+
 You mention security assessments and compliance, but I would distinguish ongoing cybersecurity operations as a separate service.
 
 - Managed detection and response (MDR).
@@ -53,6 +55,8 @@ You mention security assessments and compliance, but I would distinguish ongoing
 
 **High priority**
 
+<figure class="fig ref"><a href="recurring-revenue/images/Backup.jfif" target="_blank"><img src="recurring-revenue/images/Backup.jfif" alt="Business continuity and disaster recovery."></a><figcaption>Business continuity and disaster recovery.</figcaption></figure>
+
 This is a natural extension of your cloud and infrastructure services.
 
 - Automated cloud backups.
@@ -64,6 +68,8 @@ This is a natural extension of your cloud and infrastructure services.
 
 #### 3. Managed IT and End-User Support
 
+<figure class="fig ref"><a href="recurring-revenue/images/Managed-IT.jfif" target="_blank"><img src="recurring-revenue/images/Managed-IT.jfif" alt="Reference: IT service desk dashboard."></a><figcaption>Reference: IT service desk dashboard.</figcaption></figure>
+
 Your managed services currently emphasize application and website maintenance. Expand into a broader managed IT offering.
 
 - Remote IT support.
@@ -74,6 +80,8 @@ Your managed services currently emphasize application and website maintenance. E
 - Network and endpoint monitoring.
 
 #### 4. FinOps and Cloud Financial Management
+
+<figure class="fig ref"><a href="recurring-revenue/images/FinOps.jfif" target="_blank"><img src="recurring-revenue/images/FinOps.jfif" alt="Reference: FinOps dashboard."></a><figcaption>Reference: FinOps dashboard.</figcaption></figure>
 
 You already offer cloud cost reduction, but there is an opportunity to turn it into a continuous service.
 
@@ -87,6 +95,8 @@ You already offer cloud cost reduction, but there is an opportunity to turn it i
 
 #### 5. API Management and Integration Operations
 
+<figure class="fig ref"><a href="recurring-revenue/images/API-Management.jfif" target="_blank"><img src="recurring-revenue/images/API-Management.jfif" alt="API gateway and integration layer."></a><figcaption>API gateway and integration layer.</figcaption></figure>
+
 Many businesses have software that doesn't communicate properly.
 
 - API development and gateways.
@@ -99,6 +109,8 @@ Many businesses have software that doesn't communicate properly.
 
 #### 6. Data Engineering and Business Intelligence
 
+<figure class="fig ref"><a href="recurring-revenue/images/Data%20Engineering.jfif" target="_blank"><img src="recurring-revenue/images/Data%20Engineering.jfif" alt="Reference: warehouse analytics dashboard."></a><figcaption>Reference: warehouse analytics dashboard.</figcaption></figure>
+
 RedCloud offers executive intelligence, but I would separate organizational data infrastructure from market and executive intelligence.
 
 - Data warehouses.
@@ -110,6 +122,8 @@ RedCloud offers executive intelligence, but I would separate organizational data
 
 #### 7. Identity, Access and Authentication Services
 
+<figure class="fig ref"><a href="recurring-revenue/images/Identity.jfif" target="_blank"><img src="recurring-revenue/images/Identity.jfif" alt="Reference: identity inventory and security findings."></a><figcaption>Reference: identity inventory and security findings.</figcaption></figure>
+
 - Single sign-on.
 - Multi-factor authentication.
 - Privileged access management.
@@ -118,6 +132,8 @@ RedCloud offers executive intelligence, but I would separate organizational data
 - Zero-trust architecture.
 
 #### 8. Digital Accessibility and Website Compliance
+
+<figure class="fig ref"><a href="recurring-revenue/images/Digital%20Accessibility.jfif" target="_blank"><img src="recurring-revenue/images/Digital%20Accessibility.jfif" alt="Accessibility audit dashboard (WCAG 2.2)."></a><figcaption>Accessibility audit dashboard (WCAG 2.2).</figcaption></figure>
 
 - WCAG accessibility audits.
 - Automated accessibility monitoring.
@@ -130,6 +146,8 @@ This is particularly interesting because it can be delivered as a recurring moni
 
 #### 9. Quality Engineering and DevSecOps
 
+<figure class="fig ref"><a href="recurring-revenue/images/Quality%20Engineering.jfif" target="_blank"><img src="recurring-revenue/images/Quality%20Engineering.jfif" alt="Continuous testing and delivery."></a><figcaption>Continuous testing and delivery.</figcaption></figure>
+
 - Automated software testing.
 - Continuous integration and delivery.
 - Release management.
@@ -139,6 +157,8 @@ This is particularly interesting because it can be delivered as a recurring moni
 - Performance testing.
 
 #### 10. IoT, Industrial Systems and Operational Technology
+
+<figure class="fig ref"><a href="recurring-revenue/images/IoT.jfif" target="_blank"><img src="recurring-revenue/images/IoT.jfif" alt="Industrial operations control room."></a><figcaption>Industrial operations control room.</figcaption></figure>
 
 You already have manufacturing, automotive, and logistics industry pages. This is a logical technical expansion.
 
@@ -151,6 +171,8 @@ You already have manufacturing, automotive, and logistics industry pages. This i
 
 #### 11. AI Governance and Model Operations
 
+<figure class="fig ref"><a href="recurring-revenue/images/AI%20Governance.jfif" target="_blank"><img src="recurring-revenue/images/AI%20Governance.jfif" alt="Reference: ModelOp governance dashboard."></a><figcaption>Reference: ModelOp governance dashboard.</figcaption></figure>
+
 You already sell AI transformation. Extend that into the ongoing management of AI systems.
 
 - Model performance monitoring.
@@ -162,6 +184,8 @@ You already sell AI transformation. Extend that into the ongoing management of A
 - Governance and audit trails.
 
 #### 12. Communications Infrastructure and VoIP
+
+<figure class="fig ref"><a href="recurring-revenue/images/Communications.jfif" target="_blank"><img src="recurring-revenue/images/Communications.jfif" alt="Reference: ALLOcloud business VoIP."></a><figcaption>Reference: ALLOcloud business VoIP.</figcaption></figure>
 
 - Hosted PBX.
 - Business VoIP.
@@ -257,6 +281,8 @@ These would be my first commercial priorities.
 
 **Very high priority · $29–$199/mo**
 
+<figure class="fig ref"><a href="recurring-revenue/images/Website%20Care.jfif" target="_blank"><img src="recurring-revenue/images/Website%20Care.jfif" alt="Reference: Webtotem website monitoring report."></a><figcaption>Reference: Webtotem website monitoring report.</figcaption></figure>
+
 Every business with a website is a potential customer.
 
 - Hosting and uptime monitoring.
@@ -270,6 +296,8 @@ Every business with a website is a potential customer.
 #### 2. AI Receptionist and Voice Agent
 
 **Very high priority · $49–$399/mo**
+
+<figure class="fig ref"><a href="recurring-revenue/images/AI%20Receptionist.jfif" target="_blank"><img src="recurring-revenue/images/AI%20Receptionist.jfif" alt="Reference: AI receptionist call and booking screen."></a><figcaption>Reference: AI receptionist call and booking screen.</figcaption></figure>
 
 This has potential across almost every service-oriented business.
 
@@ -287,6 +315,8 @@ Usage-based voice charges can be billed separately.
 
 **Very high priority · $19–$199/mo**
 
+<figure class="fig ref"><a href="recurring-revenue/images/Business%20Backup.jfif" target="_blank"><img src="recurring-revenue/images/Business%20Backup.jfif" alt="Reference: Acronis backup dashboard."></a><figcaption>Reference: Acronis backup dashboard.</figcaption></figure>
+
 - Website backups.
 - Database backups.
 - Microsoft 365 / Google Workspace backup.
@@ -299,6 +329,8 @@ Price according to users, devices, storage and recovery requirements.
 #### 4. Cybersecurity Subscription
 
 **Very high priority · $49–$499/mo**
+
+<figure class="fig ref"><a href="recurring-revenue/images/Cybersecurity.jfif" target="_blank"><img src="recurring-revenue/images/Cybersecurity.jfif" alt="Reference: Defense.com security dashboard."></a><figcaption>Reference: Defense.com security dashboard.</figcaption></figure>
 
 - Endpoint protection.
 - Vulnerability monitoring.
@@ -313,6 +345,8 @@ Higher tiers can include managed detection and response through qualified securi
 #### 5. Online Reputation and Business Presence
 
 **$29–$149/mo**
+
+<figure class="fig ref"><a href="recurring-revenue/images/Reputation.jfif" target="_blank"><img src="recurring-revenue/images/Reputation.jfif" alt="Reference: reputation manager."></a><figcaption>Reference: reputation manager.</figcaption></figure>
 
 - Review monitoring.
 - Review response assistance.
@@ -340,6 +374,8 @@ Important: automated scanning is not certification or a guarantee of legal compl
 
 **$99–$499/mo**
 
+<figure class="fig ref"><a href="recurring-revenue/images/SEO.jfif" target="_blank"><img src="recurring-revenue/images/SEO.jfif" alt="Reference: keyword ranking dashboard."></a><figcaption>Reference: keyword ranking dashboard.</figcaption></figure>
+
 - Search visibility monitoring.
 - Technical SEO.
 - Content performance.
@@ -353,6 +389,8 @@ Keep paid advertising budgets separate.
 #### 8. AI Customer Support Subscription
 
 **$49–$299/mo**
+
+<figure class="fig ref"><a href="recurring-revenue/images/AI%20Customer.jfif" target="_blank"><img src="recurring-revenue/images/AI%20Customer.jfif" alt="Reference: DenserAI customer support chatbot."></a><figcaption>Reference: DenserAI customer support chatbot.</figcaption></figure>
 
 - Website chat assistant.
 - Company knowledge base.
@@ -407,6 +445,8 @@ These are where I would aim for larger monthly contracts.
 
 **$299–$2,500+/mo**
 
+<figure class="fig ref"><a href="recurring-revenue/images/Managed%20Security.jfif" target="_blank"><img src="recurring-revenue/images/Managed%20Security.jfif" alt="Managed security operations team."></a><figcaption>Managed security operations team.</figcaption></figure>
+
 Continuous security monitoring, endpoint detection, alert investigation, threat response coordination, and reporting.
 
 Target: Businesses with sensitive data, multiple employees, and regulatory or contractual security requirements.
@@ -414,6 +454,8 @@ Target: Businesses with sensitive data, multiple employees, and regulatory or co
 #### 10. FinOps as a Service
 
 **$199–$1,500+/mo**
+
+<figure class="fig ref"><a href="recurring-revenue/images/FinOps2.jfif" target="_blank"><img src="recurring-revenue/images/FinOps2.jfif" alt="Reference: multi-cloud spend dashboard."></a><figcaption>Reference: multi-cloud spend dashboard.</figcaption></figure>
 
 Continuous cloud and technology expenditure management.
 
@@ -429,6 +471,8 @@ The FinOps Foundation now covers cloud, SaaS, data centers, licensing, and AI ex
 #### 11. AI Operations as a Service
 
 **$199–$2,000+/mo**
+
+<figure class="fig ref"><a href="recurring-revenue/images/AI%20Operations%20as%20a%20Service.jfif" target="_blank"><img src="recurring-revenue/images/AI%20Operations%20as%20a%20Service.jfif" alt="Reference: AI agent operations dashboard."></a><figcaption>Reference: AI agent operations dashboard.</figcaption></figure>
 
 Manage the AI systems customers have already deployed.
 
@@ -446,6 +490,8 @@ This is an opportunity to create a recurring relationship after every AI impleme
 
 **$299–$3,000+/mo**
 
+<figure class="fig ref"><a href="recurring-revenue/images/Compliance-as-a-Service.jfif" target="_blank"><img src="recurring-revenue/images/Compliance-as-a-Service.jfif" alt="Reference: GRC compliance dashboard."></a><figcaption>Reference: GRC compliance dashboard.</figcaption></figure>
+
 - SOC 2 readiness monitoring.
 - HIPAA security program support.
 - ISO 27001 control monitoring.
@@ -460,6 +506,8 @@ You would be managing compliance operations and evidence, not promising certific
 
 **$199–$2,000+/mo**
 
+<figure class="fig ref"><a href="recurring-revenue/images/Data%20Operations%20as%20a%20Service.jfif" target="_blank"><img src="recurring-revenue/images/Data%20Operations%20as%20a%20Service.jfif" alt="Reference: operations data dashboard."></a><figcaption>Reference: operations data dashboard.</figcaption></figure>
+
 - Data pipeline monitoring.
 - Data quality.
 - Scheduled reporting.
@@ -473,6 +521,8 @@ Target: Businesses that depend on operational reports and multiple data sources.
 
 **$149–$999+/mo**
 
+<figure class="fig ref"><a href="recurring-revenue/images/Integration%20Operations%20as%20a%20Service.jfif" target="_blank"><img src="recurring-revenue/images/Integration%20Operations%20as%20a%20Service.jfif" alt="Reference: PolyAPI integration architecture."></a><figcaption>Reference: PolyAPI integration architecture.</figcaption></figure>
+
 - API uptime monitoring.
 - Failed transaction detection.
 - Data synchronization.
@@ -485,6 +535,8 @@ This can become especially sticky once RedCloud manages the connections between 
 #### 15. Virtual CTO / IT Director Subscription
 
 **$499–$3,000+/mo**
+
+<figure class="fig ref"><a href="recurring-revenue/images/Virtual%20CTO.jfif" target="_blank"><img src="recurring-revenue/images/Virtual%20CTO.jfif" alt="Technology strategy roadmap session."></a><figcaption>Technology strategy roadmap session.</figcaption></figure>
 
 - Technology strategy.
 - Architecture reviews.
@@ -670,6 +722,8 @@ However, the economics change dramatically depending on whether you are simply r
 ## PART III — The biggest opportunity: a self-service technology subscription marketplace
 
 ### 11. Build RedCloud as a technology subscription platform
+
+<figure class="fig ref"><a href="recurring-revenue/images/TEchnology%20subscription.jfif" target="_blank"><img src="recurring-revenue/images/TEchnology%20subscription.jfif" alt="Reference: technology subscription marketplace — find and buy, checkout, customer workspace."></a><figcaption>Reference: technology subscription marketplace — find and buy, checkout, customer workspace.</figcaption></figure>
 
 This is where I would take the concept further.
 
@@ -975,6 +1029,8 @@ One important distinction: AI Receptionist and Website Care have broad potential
 **RedCloud Technology Marketplace**
 
 One company. Multiple subscription products. One customer account.
+
+<figure class="fig ref"><a href="recurring-revenue/images/RedCloud%20Technology%20Marketplace.jfif" target="_blank"><img src="recurring-revenue/images/RedCloud%20Technology%20Marketplace.jfif" alt="Reference: service marketplace catalogue (MarketplaZe)."></a><figcaption>Reference: service marketplace catalogue (MarketplaZe).</figcaption></figure>
 
 The underlying platform would have:
 
