@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic development · Redcloud Platform docs</title>
+<style>
+  :root { --text:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#fff; --soft:#f1f5f9; --navy:#1d3557; --brand:#dc2836; --link:#457b9d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  article { max-width:960px; margin:0 auto; padding:40px 32px 80px; }
+  .src { font-size:12px; color:var(--muted); margin-bottom:24px; }
+  h1, h2, h3 { color:var(--navy); letter-spacing:-0.02em; line-height:1.25; }
+  h1 { font-size:32px; margin:0 0 12px; }
+  h2 { font-size:23px; margin:44px 0 12px; padding-top:20px; border-top:1px solid var(--line); }
+  h3 { font-size:18px; margin:30px 0 8px; }
+  a { color:var(--link); }
+  code { font:13px/1.4 ui-monospace, "Cascadia Code", Consolas, monospace; background:var(--soft); padding:2px 5px; border-radius:4px; }
+  pre { background:#0f172a; color:#e2e8f0; padding:16px 18px; border-radius:10px; overflow-x:auto; }
+  pre code { background:none; padding:0; color:inherit; }
+  table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:14px; }
+  th, td { text-align:left; vertical-align:top; padding:9px 12px; border-bottom:1px solid var(--line); }
+  th { background:var(--soft); color:var(--navy); font-weight:600; }
+  blockquote { margin:16px 0; padding:8px 16px; border-left:3px solid var(--brand); background:#fdecee; }
+  hr { border:0; border-top:1px solid var(--line); margin:32px 0; }
+  li { margin:3px 0; }
+  figure.fig { margin:18px 0 26px; border:1px solid var(--line); border-radius:12px; padding:12px; background:#fcfdfe; overflow-x:auto; }
+  figure.fig svg { display:block; width:100%; min-width:760px; height:auto; }
+  figure.fig img { display:block; max-width:100%; max-height:1100px; margin:0 auto; }
+  figure.wide img { max-width:none; max-height:none; height:420px; width:auto; margin:0; }
+  .example { position:relative; margin:22px 0 26px; padding:22px 22px 8px; border:1px solid #bcd3e0; border-left:4px solid var(--link); border-radius:12px; background:#f5f9fc; }
+  .example table { background:#fff; }
+  .example h4 { color:var(--navy); margin:20px 0 6px; }
+  .example-tag { position:absolute; top:-11px; left:16px; background:var(--link); color:#fff; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:2px 9px; border-radius:999px; }
+  figcaption { font-size:13px; color:var(--muted); margin-top:8px; }
+</style>
+</head>
+<body>
+<article>
+<div class="src">Generated from <code>backend/docs/agentic-development/agentic-development.md</code> — edit the Markdown, then run <code>python backend/docs/build.py</code>.</div>
+<h1 id="agentic-development">Agentic Development</h1>
+<p>For your software company, I would build an AI-powered Business Development and Client Acquisition System consisting of specialized AI agents, supported by MCP servers that connect them to external platforms, data sources, and internal business systems.</p>
+<p>The objective is to make business development operate almost like a sales organization with dedicated employees:</p>
+<ul>
+<li>One agent finds prospective clients.</li>
+<li>Another researches companies and decision-makers.</li>
+<li>Another identifies business opportunities.</li>
+<li>Another develops proposals and estimates.</li>
+<li>Another conducts outreach and follow-ups.</li>
+<li>Another manages the sales pipeline.</li>
+<li>Another identifies opportunities within existing client accounts.</li>
+</ul>
+<p>I would not build one giant AI agent. I would build a coordinated network of agents with shared company intelligence, a CRM, and reusable MCP services.</p>
+<h2 id="1-the-agents-i-would-build">1. The agents I would build</h2>
+<p>I would organize them into six departments.</p>
+<h3 id="a-market-intelligence-and-opportunity-discovery">A. Market intelligence and opportunity discovery</h3>
+<ol>
+<li><strong>Market Intelligence Agent</strong> — Monitors industries, markets, technology trends, company expansions, funding, acquisitions, and technology spending.</li>
+</ol>
+<p>Output: Companies likely to need software development, modernization, AI, or IT services.</p>
+<ol start="2">
+<li><strong>Opportunity Discovery Agent</strong> — Finds RFPs, RFQs, government contracts, subcontracting opportunities, vendor requirements, and private-sector project opportunities.</li>
+</ol>
+<p>Output: Qualified opportunities with deadlines, estimated value, and submission requirements.</p>
+<ol start="3">
+<li><strong>Competitor Intelligence Agent</strong> — Tracks competitors, their clients, services, positioning, pricing signals, partnerships, and market movements.</li>
+</ol>
+<p>Output: Market gaps and opportunities to differentiate your company.</p>
+<h3 id="b-lead-generation-and-prospect-intelligence">B. Lead generation and prospect intelligence</h3>
+<ol start="4">
+<li><strong>Lead Generation Agent</strong> — Searches for companies that fit your ideal client profile.</li>
+</ol>
+<p>Example: Businesses with outdated websites, legacy applications, disconnected systems, or a need for custom software.</p>
+<ol start="5">
+<li><strong>Decision-Maker Identification Agent</strong> — Identifies CTOs, CIOs, VPs of Engineering, IT directors, procurement managers, founders, and other relevant decision-makers.</li>
+</ol>
+<p>Output: Verified professional contacts, roles, company information, and available contact channels.</p>
+<ol start="6">
+<li><strong>Lead Qualification and Scoring Agent</strong> — Evaluates prospects based on budget indicators, company size, technology needs, buying signals, project fit, and likelihood of conversion.</li>
+</ol>
+<p>Output: Prioritized leads, with reasons for their scores.</p>
+<h3 id="c-sales-and-client-acquisition">C. Sales and client acquisition</h3>
+<ol start="7">
+<li><strong>Outreach Agent</strong> — Creates personalized emails, LinkedIn messages, introductory letters, and outreach sequences based on prospect research.</li>
+</ol>
+<p>Should require approval before sending initially.</p>
+<ol start="8">
+<li>
+<p><strong>Sales Engagement Agent</strong> — Manages follow-ups, meeting preparation, reminders, stalled prospects, and next actions.</p>
+</li>
+<li>
+<p><strong>Proposal and RFP Agent</strong> — Reads requirements, develops technical approaches, scopes projects, prepares proposals, creates statements of work, and drafts estimates.</p>
+</li>
+</ol>
+<p>Output: Client-ready proposals for human review.</p>
+<h3 id="d-existing-client-development">D. Existing client development</h3>
+<p>This department is particularly important. Acquiring new clients is expensive. Expanding existing accounts can be considerably more efficient.</p>
+<ol>
+<li>Account Intelligence Agent – Maintains a complete picture of each client's business, technology stack, projects, decision-makers, and history.</li>
+<li>Client Expansion Agent – Identifies opportunities for additional development, maintenance, integrations, cloud migration, AI implementation, and modernization.</li>
+<li>Client Relationship Agent – Monitors communications, outstanding issues, satisfaction, renewals, and relationship risks.</li>
+<li>Upselling and Cross-selling Agent – Matches your other services to existing client needs.</li>
+<li>Client Retention Agent – Detects declining engagement, unresolved complaints, and potential client attrition.</li>
+</ol>
+<h3 id="e-marketing-and-brand-development">E. Marketing and brand development</h3>
+<ol>
+<li>Content Intelligence Agent – Identifies topics and market conversations relevant to your services.</li>
+<li>Content Creation Agent – Creates articles, case studies, whitepapers, newsletters, and technical content.</li>
+<li>SEO Agent – Researches keywords, competitors, backlinks, and search opportunities.</li>
+<li>Campaign Management Agent – Plans and manages campaigns across email, social media, and other channels.</li>
+<li>Performance Analytics Agent – Measures leads, conversion rates, campaign ROI, and acquisition costs.</li>
+</ol>
+<h3 id="f-management-and-business-operations">F. Management and business operations</h3>
+<ol>
+<li>Business Development Director Agent – Oversees the entire agent network and prioritizes activities.</li>
+<li>Sales Forecasting Agent – Predicts pipeline value, expected revenue, and deal probability.</li>
+<li>Pricing and Estimation Agent – Helps calculate project costs, resource requirements, margins, and pricing.</li>
+<li>Partnership Development Agent – Identifies potential channel partners, agencies, resellers, and technology partnerships.</li>
+</ol>
+<h2 id="2-the-mcp-servers-you-should-build">2. The MCP servers you should build</h2>
+<p>This is where the architecture becomes important.</p>
+<p>An AI agent is the worker. An MCP server is the standardized interface through which that worker accesses business systems and performs operations.</p>
+<p>For example, your Lead Generation Agent might use:</p>
+<ul>
+<li>Web research MCP.</li>
+<li>Company database MCP.</li>
+<li>CRM MCP.</li>
+<li>Email MCP.</li>
+<li>Contact intelligence MCP.</li>
+</ul>
+<p>MCP provides tools, resources, and reusable prompts through a standardized interface. It does not itself provide the reasoning or sales strategy; that belongs to your agent orchestration layer.</p>
+<p>I would build the following MCP services.</p>
+<table>
+<thead>
+<tr>
+<th>MCP server</th>
+<th>Primary responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Company Intelligence MCP</td>
+<td>Company profiles, firmographics, financial signals, technology stack</td>
+</tr>
+<tr>
+<td>2. Web Research MCP</td>
+<td>Search engines, websites, news, industry research</td>
+</tr>
+<tr>
+<td>3. Contact Intelligence MCP</td>
+<td>Professional contacts, roles, decision-makers</td>
+</tr>
+<tr>
+<td>4. CRM MCP</td>
+<td>Leads, prospects, clients, deals, activities</td>
+</tr>
+<tr>
+<td>5. Communication MCP</td>
+<td>Email, calendars, meetings, messaging</td>
+</tr>
+<tr>
+<td>6. Outreach MCP</td>
+<td>Campaigns, sequences, personalization, follow-ups</td>
+</tr>
+<tr>
+<td>7. Opportunity MCP</td>
+<td>RFPs, RFQs, government procurement, contract discovery</td>
+</tr>
+<tr>
+<td>8. Proposal MCP</td>
+<td>Proposals, estimates, SOWs, RFP responses</td>
+</tr>
+<tr>
+<td>9. Document Intelligence MCP</td>
+<td>Documents, contracts, case studies, company credentials</td>
+</tr>
+<tr>
+<td>10. Project Intelligence MCP</td>
+<td>GitHub, project management, delivery status, technical capabilities</td>
+</tr>
+<tr>
+<td>11. Marketing MCP</td>
+<td>SEO, content, social media, advertising</td>
+</tr>
+<tr>
+<td>12. Analytics MCP</td>
+<td>Sales performance, conversion, revenue, forecasting</td>
+</tr>
+</tbody>
+</table>
+<p>Let's look at what each should actually expose.</p>
+<h3 id="3-mcp-service-specifications">3. MCP service specifications</h3>
+<h4 id="1-company-intelligence-mcp">1. Company Intelligence MCP</h4>
+<p>Build this yourself</p>
+<p>Purpose: Collect and maintain structured intelligence on companies.</p>
+<p>Potential tools:</p>
+<p>search_companies()</p>
+<p>get_company_profile()</p>
+<p>get_company_size()</p>
+<p>get_company_revenue_estimate()</p>
+<p>get_company_industry()</p>
+<p>get_company_locations()</p>
+<p>get_company_technology_stack()</p>
+<p>get_company_funding_history()</p>
+<p>get_company_growth_signals()</p>
+<p>get_company_business_needs()</p>
+<p>Data sources:</p>
+<ul>
+<li>Public company websites.</li>
+<li>SEC EDGAR.</li>
+<li>LinkedIn company information where authorized.</li>
+<li>Crunchbase.</li>
+<li>OpenCorporates.</li>
+<li>News and business publications.</li>
+<li>BuiltWith or Wappalyzer.</li>
+</ul>
+<h4 id="2-contact-intelligence-mcp">2. Contact Intelligence MCP</h4>
+<p>Purpose: Find the people who make purchasing decisions.</p>
+<p>find_decision_makers()</p>
+<p>find_executives()</p>
+<p>find_it_directors()</p>
+<p>find_procurement_contacts()</p>
+<p>verify_business_email()</p>
+<p>verify_phone_number()</p>
+<p>enrich_contact_profile()</p>
+<p>get_contact_company_relationship()</p>
+<p>Potential integrations:</p>
+<ul>
+<li>Apollo</li>
+<li>Hunter</li>
+<li>People Data Labs</li>
+<li>ZoomInfo</li>
+<li>LinkedIn through permitted integrations</li>
+</ul>
+<p>Keep source provenance, verification dates, and confidence scores. Do not treat an inferred email or phone number as verified.</p>
+<h4 id="3-crm-mcp">3. CRM MCP</h4>
+<p>Essential</p>
+<p>This is the central memory of your sales organization.</p>
+<p>create_lead()</p>
+<p>update_lead()</p>
+<p>search_leads()</p>
+<p>create_company()</p>
+<p>create_contact()</p>
+<p>create_deal()</p>
+<p>update_deal_stage()</p>
+<p>log_interaction()</p>
+<p>get_client_history()</p>
+<p>get_sales_pipeline()</p>
+<p>schedule_followup()</p>
+<p>You could integrate an existing CRM or develop your own.</p>
+<p>My recommendation:</p>
+<ul>
+<li>Start with HubSpot or Pipedrive.</li>
+<li>Develop your own CRM MCP interface.</li>
+<li>Keep your internal data model independent of the CRM vendor.</li>
+</ul>
+<p>HubSpot already documents a remote MCP server for AI access to CRM records, which could save you considerable integration work.</p>
+<p>HubSpot docs</p>
+<h4 id="4-communication-mcp">4. Communication MCP</h4>
+<p>Purpose: Give agents access to the communication infrastructure.</p>
+<p>read_email()</p>
+<p>search_email()</p>
+<p>draft_email()</p>
+<p>send_email()</p>
+<p>create_calendar_event()</p>
+<p>check_calendar_availability()</p>
+<p>schedule_meeting()</p>
+<p>get_meeting_history()</p>
+<p>send_notification()</p>
+<p>Integrations:</p>
+<ul>
+<li>Gmail / Google Workspace</li>
+<li>Microsoft 365 / Outlook</li>
+<li>Google Calendar</li>
+<li>Microsoft Teams</li>
+<li>Slack</li>
+<li>Twilio</li>
+</ul>
+<p>I would initially allow agents to draft and prepare communications, but require human approval for external sending.</p>
+<h4 id="5-opportunity-intelligence-mcp">5. Opportunity Intelligence MCP</h4>
+<p>Purpose: Discover actual work that companies are looking to purchase.</p>
+<p>search_rfps()</p>
+<p>search_rfqs()</p>
+<p>search_government_contracts()</p>
+<p>search_subcontracting_opportunities()</p>
+<p>get_bid_requirements()</p>
+<p>get_submission_deadline()</p>
+<p>get_contract_history()</p>
+<p>analyze_bid_eligibility()</p>
+<p>score_opportunity()</p>
+<p>Potential sources:</p>
+<ul>
+<li>SAM.gov</li>
+<li>USAspending.gov</li>
+<li>State procurement portals</li>
+<li>Local government procurement portals</li>
+<li>Commercial RFP databases</li>
+<li>Public company vendor portals</li>
+</ul>
+<p>For a software company, this service could become a significant source of qualified business.</p>
+<h4 id="6-proposal-and-estimation-mcp">6. Proposal and Estimation MCP</h4>
+<p>Purpose: Convert opportunities into commercial proposals.</p>
+<p>analyze_requirements()</p>
+<p>generate_technical_solution()</p>
+<p>generate_project_scope()</p>
+<p>generate_work_breakdown()</p>
+<p>estimate_development_hours()</p>
+<p>estimate_project_cost()</p>
+<p>calculate_project_margin()</p>
+<p>generate_proposal()</p>
+<p>generate_sow()</p>
+<p>generate_rfp_response()</p>
+<p>This MCP should know your:</p>
+<ul>
+<li>Developer skill sets.</li>
+<li>Historical project costs.</li>
+<li>Hourly rates.</li>
+<li>Technology competencies.</li>
+<li>Project delivery models.</li>
+<li>Standard contract terms.</li>
+<li>Minimum acceptable margins.</li>
+</ul>
+<p>It should use actual company data rather than inventing estimates.</p>
+<h4 id="7-project-intelligence-mcp">7. Project Intelligence MCP</h4>
+<p>This is particularly useful for a software development company.</p>
+<p>get_project_history()</p>
+<p>get_technology_capabilities()</p>
+<p>get_developer_capabilities()</p>
+<p>get_completed_projects()</p>
+<p>get_case_studies()</p>
+<p>get_github_repositories()</p>
+<p>get_project_delivery_status()</p>
+<p>get_available_resources()</p>
+<p>Integrations:</p>
+<ul>
+<li>GitHub</li>
+<li>GitLab</li>
+<li>Jira</li>
+<li>Linear</li>
+<li>ClickUp</li>
+<li>Internal project databases</li>
+</ul>
+<p>This lets your agents sell what your company can actually deliver.</p>
+<h4 id="8-marketing-mcp">8. Marketing MCP</h4>
+<p>keyword_research()</p>
+<p>competitor_keyword_analysis()</p>
+<p>generate_blog_article()</p>
+<p>publish_blog()</p>
+<p>generate_social_post()</p>
+<p>schedule_social_post()</p>
+<p>analyze_website_seo()</p>
+<p>get_campaign_performance()</p>
+<p>Integrations:</p>
+<ul>
+<li>Google Search Console</li>
+<li>Google Analytics</li>
+<li>WordPress</li>
+<li>Buffer</li>
+<li>LinkedIn</li>
+<li>Meta</li>
+<li>Google Ads</li>
+</ul>
+<h4 id="9-document-intelligence-mcp">9. Document Intelligence MCP</h4>
+<p>search_company_documents()</p>
+<p>retrieve_past_proposals()</p>
+<p>retrieve_case_studies()</p>
+<p>retrieve_client_contracts()</p>
+<p>retrieve_company_credentials()</p>
+<p>extract_document_requirements()</p>
+<p>compare_contract_versions()</p>
+<p>Use this as a centralized knowledge base for all your agents.</p>
+<h4 id="10-sales-analytics-mcp">10. Sales Analytics MCP</h4>
+<p>get_lead_conversion_rate()</p>
+<p>get_pipeline_value()</p>
+<p>get_sales_velocity()</p>
+<p>get_campaign_roi()</p>
+<p>get_client_acquisition_cost()</p>
+<p>forecast_revenue()</p>
+<p>identify_stalled_deals()</p>
+<p>analyze_agent_performance()</p>
+<h2 id="4-how-the-agents-and-mcp-servers-work-together">4. How the agents and MCP servers work together</h2>
+<p>Here is an example of a complete autonomous workflow.</p>
+<h3 id="example-acquiring-a-new-software-development-client">Example: Acquiring a new software development client</h3>
+<ol>
+<li>
+<p><strong>Market Intelligence Agent</strong> — Identifies a growing healthcare company expanding its operations.</p>
+</li>
+<li>
+<p><strong>Company Intelligence MCP</strong> — Retrieves company size, locations, technology footprint, and business information.</p>
+</li>
+<li>
+<p><strong>Opportunity Discovery Agent</strong> — Identifies potential software modernization and integration needs.</p>
+</li>
+<li>
+<p><strong>Contact Intelligence Agent</strong> — Finds the CTO, CIO, or relevant technology decision-maker.</p>
+</li>
+<li>
+<p><strong>Lead Qualification Agent</strong> — Scores the prospect based on business fit and purchasing signals.</p>
+</li>
+<li>
+<p><strong>CRM MCP</strong> — Creates the prospect record and assigns a priority.</p>
+</li>
+<li>
+<p><strong>Outreach Agent</strong> — Develops a personalized introduction based on the company's actual circumstances.</p>
+</li>
+<li>
+<p><strong>Communication MCP</strong> — Creates the email draft for approval and sending.</p>
+</li>
+<li>
+<p><strong>Sales Engagement Agent</strong> — Tracks replies, schedules meetings, and manages follow-ups.</p>
+</li>
+<li>
+<p><strong>Proposal Agent</strong> — Prepares a technical proposal and cost estimate when requested.</p>
+</li>
+</ol>
+<p>The same architecture can operate on existing clients, identifying additional projects and opportunities before a client even approaches you.</p>
+<h2 id="5-the-architecture-i-would-implement">5. The architecture I would implement</h2>
+<p>I would separate the system into four layers.</p>
+<p><strong>Layer 1 — Agent Orchestration</strong></p>
+<p>Business Development Director · Sales Manager · Marketing Manager · Account Manager</p>
+<p><strong>Layer 2 — Specialized Agents</strong></p>
+<p>Research · Lead Generation · Qualification · Outreach · Proposals · Client Retention</p>
+<p><strong>Layer 3 — MCP Gateway</strong></p>
+<p>CRM · Company Data · Contacts · Email · Calendar · Procurement · Documents · Analytics</p>
+<p><strong>Layer 4 — External Systems and Internal Databases</strong></p>
+<p>HubSpot · Google Workspace · LinkedIn · Apollo · SAM.gov · GitHub · PostgreSQL · Website</p>
+<h4 id="recommended-technology-stack">Recommended technology stack</h4>
+<p>Given your software development background, I would build the infrastructure rather than purchase an expensive all-in-one AI sales platform.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backend</td>
+<td>Laravel / PHP</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>PostgreSQL</td>
+</tr>
+<tr>
+<td>Vector search</td>
+<td>pgvector</td>
+</tr>
+<tr>
+<td>Agent orchestration</td>
+<td>LangGraph or custom orchestration</td>
+</tr>
+<tr>
+<td>MCP servers</td>
+<td>TypeScript or Python</td>
+</tr>
+<tr>
+<td>Queue processing</td>
+<td>Laravel Queues + Redis</td>
+</tr>
+<tr>
+<td>Frontend</td>
+<td>Next.js + Tailwind</td>
+</tr>
+<tr>
+<td>LLM</td>
+<td>OpenAI API, with model abstraction</td>
+</tr>
+<tr>
+<td>Document storage</td>
+<td>S3-compatible object storage</td>
+</tr>
+<tr>
+<td>Workflow scheduling</td>
+<td>Laravel Scheduler</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>OAuth 2.1, RBAC</td>
+</tr>
+<tr>
+<td>Monitoring</td>
+<td>Centralized agent execution logs</td>
+</tr>
+</tbody>
+</table>
+<p>MCP servers should be independently deployable, with remote HTTP connections where appropriate. The official MCP architecture supports independently operating, composable servers and separate security boundaries.</p>
+<h2 id="6-what-i-would-build-first">6. What I would build first</h2>
+<p>I would not start with 30 agents and 12 MCP servers. That creates unnecessary complexity before you have a functioning acquisition pipeline.</p>
+<p>I would develop this in three phases.</p>
+<p><strong>Phase 1 — Lead acquisition</strong></p>
+<p><strong>Priority 1</strong></p>
+<p>Establish the revenue-generating foundation.</p>
+<p>Build these six agents:</p>
+<ol>
+<li>Market Intelligence Agent</li>
+<li>Company Research Agent</li>
+<li>Lead Generation Agent</li>
+<li>Decision-Maker Agent</li>
+<li>Lead Qualification Agent</li>
+<li>Outreach Agent</li>
+</ol>
+<p>Build these MCP servers:</p>
+<ul>
+<li>Company Intelligence</li>
+<li>Contact Intelligence</li>
+<li>CRM</li>
+<li>Web Research</li>
+<li>Communication</li>
+</ul>
+<p><strong>Phase 2 — Conversion and sales</strong></p>
+<p>Add:</p>
+<ol start="7">
+<li>Sales Engagement Agent</li>
+<li>Proposal and RFP Agent</li>
+<li>Pricing and Estimation Agent</li>
+<li>Opportunity Discovery Agent</li>
+</ol>
+<p>Add MCP services:</p>
+<ul>
+<li>Proposal</li>
+<li>Opportunity</li>
+<li>Document Intelligence</li>
+<li>Project Intelligence</li>
+</ul>
+<p><strong>Phase 3 — Client expansion and autonomous operations</strong></p>
+<p>Add:</p>
+<ol start="11">
+<li>Client Expansion Agent</li>
+<li>Account Intelligence Agent</li>
+<li>Client Retention Agent</li>
+<li>Marketing Agent</li>
+<li>Sales Forecasting Agent</li>
+</ol>
+<p>Add:</p>
+<ul>
+<li>Marketing MCP</li>
+<li>Analytics MCP</li>
+<li>Advanced account intelligence</li>
+</ul>
+<h2 id="7-the-dashboard-you-should-ultimately-have">7. The dashboard you should ultimately have</h2>
+<p>I would make this a centralized Business Development Command Center.</p>
+<p>The dashboard should have:</p>
+<table>
+<thead>
+<tr>
+<th>Dashboard module</th>
+<th>What it displays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Market Opportunities</td>
+<td>New companies and business opportunities discovered</td>
+</tr>
+<tr>
+<td>Leads</td>
+<td>Total leads, qualified leads, priority leads</td>
+</tr>
+<tr>
+<td>Decision Makers</td>
+<td>Contacts identified and verified</td>
+</tr>
+<tr>
+<td>Outreach</td>
+<td>Emails, responses, meetings, follow-ups</td>
+</tr>
+<tr>
+<td>Sales Pipeline</td>
+<td>Opportunities by stage and estimated value</td>
+</tr>
+<tr>
+<td>RFP Monitor</td>
+<td>New RFPs, RFQs, deadlines</td>
+</tr>
+<tr>
+<td>Proposals</td>
+<td>Submitted, pending, accepted, rejected</td>
+</tr>
+<tr>
+<td>Existing Clients</td>
+<td>Expansion opportunities and relationship health</td>
+</tr>
+<tr>
+<td>Agent Activity</td>
+<td>What each agent is doing and its results</td>
+</tr>
+<tr>
+<td>Revenue Intelligence</td>
+<td>Forecasts, conversion, acquisition costs</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-one-important-consideration-build-your-own-reusable-mcp-ecosystem">8. One important consideration: Build your own reusable MCP ecosystem</h2>
+<p>There is an additional business opportunity here.</p>
+<p>Instead of building MCP servers exclusively for your own software company, build them as reusable internal products.</p>
+<p>For example:</p>
+<ul>
+<li>Company Intelligence MCP can serve business development, marketing, and research.</li>
+<li>Contact Intelligence MCP can serve sales, recruiting, and partnerships.</li>
+<li>Document Intelligence MCP can serve proposals, legal, project management, and customer support.</li>
+<li>Project Intelligence MCP can serve sales, engineering, and resource management.</li>
+</ul>
+<p>Each MCP server should have its own API, permissions, logging, and versioning.</p>
+<p>You can eventually make these services available to your other ventures or even commercialize selected MCP services.</p>
+<p>Security is important: Separate read and write permissions, enforce tenant-level access, audit external communications, and require approval for consequential actions such as sending campaigns, submitting bids, or committing prices.</p>
+<h2 id="my-recommendation">My recommendation</h2>
+<p>For your company, I would make the first deliverable a system called something like AI Business Development Engine.</p>
+<p>Its primary mission would be:</p>
+<ol>
+<li>Find 100 potential companies every day.</li>
+<li>Research each company and its technology requirements.</li>
+<li>Identify relevant decision-makers.</li>
+<li>Score and prioritize prospects.</li>
+<li>Find actual buying signals and business opportunities.</li>
+<li>Prepare personalized outreach.</li>
+<li>Manage the entire follow-up process.</li>
+<li>Convert interested prospects into proposals and contracts.</li>
+<li>Identify additional business within existing client accounts.</li>
+</ol>
+<p>These are targets for system design, not guaranteed daily results.</p>
+<p>The most important distinction is that you are building an AI-powered sales organization, not merely a collection of chatbots.</p>
+<p>I would start by defining the database schema, MCP tool contracts, agent responsibilities, and orchestration workflows together. That will prevent you from building disconnected agents that duplicate research or maintain conflicting client records.</p>
+</article>
+</body>
+</html>

@@ -1,0 +1,48 @@
+business-development/
+│
+├── frontend/
+│   └── nextjs-dashboard/
+│
+├── backend/
+│   └── laravel-api/
+│       ├── Companies/
+│       ├── Contacts/
+│       ├── Leads/
+│       ├── CRM/
+│       ├── Opportunities/
+│       ├── Campaigns/
+│       ├── Proposals/
+│       ├── Contracts/
+│       ├── Projects/
+│       ├── Billing/
+│       ├── Collections/
+│       ├── Reconciliation/
+│       └── Analytics/
+│
+├── services/
+│   ├── scraper-service/
+│   ├── enrichment-service/
+│   ├── document-service/
+│   └── agent-orchestrator/
+│
+├── mcp/
+│   ├── acquisition-mcp/
+│   ├── contact-mcp/
+│   ├── crm-mcp/
+│   ├── communication-mcp/
+│   ├── commercial-mcp/
+│   ├── delivery-mcp/
+│   ├── finance-mcp/
+│   └── analytics-mcp/
+│
+├── infrastructure/
+│   ├── docker/
+│   ├── database/
+│   ├── queues/
+│   └── deployment/
+│
+└── documentation/
+    ├── architecture/
+    ├── api/
+    ├── database/
+    └── agent-workflows/

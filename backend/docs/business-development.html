@@ -1,0 +1,2190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business development · Redcloud Platform docs</title>
+<style>
+  :root { --text:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#fff; --soft:#f1f5f9; --navy:#1d3557; --brand:#dc2836; --link:#457b9d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  article { max-width:960px; margin:0 auto; padding:40px 32px 80px; }
+  .src { font-size:12px; color:var(--muted); margin-bottom:24px; }
+  h1, h2, h3 { color:var(--navy); letter-spacing:-0.02em; line-height:1.25; }
+  h1 { font-size:32px; margin:0 0 12px; }
+  h2 { font-size:23px; margin:44px 0 12px; padding-top:20px; border-top:1px solid var(--line); }
+  h3 { font-size:18px; margin:30px 0 8px; }
+  a { color:var(--link); }
+  code { font:13px/1.4 ui-monospace, "Cascadia Code", Consolas, monospace; background:var(--soft); padding:2px 5px; border-radius:4px; }
+  pre { background:#0f172a; color:#e2e8f0; padding:16px 18px; border-radius:10px; overflow-x:auto; }
+  pre code { background:none; padding:0; color:inherit; }
+  table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:14px; }
+  th, td { text-align:left; vertical-align:top; padding:9px 12px; border-bottom:1px solid var(--line); }
+  th { background:var(--soft); color:var(--navy); font-weight:600; }
+  blockquote { margin:16px 0; padding:8px 16px; border-left:3px solid var(--brand); background:#fdecee; }
+  hr { border:0; border-top:1px solid var(--line); margin:32px 0; }
+  li { margin:3px 0; }
+  figure.fig { margin:18px 0 26px; border:1px solid var(--line); border-radius:12px; padding:12px; background:#fcfdfe; overflow-x:auto; }
+  figure.fig svg { display:block; width:100%; min-width:760px; height:auto; }
+  figure.fig img { display:block; max-width:100%; max-height:1100px; margin:0 auto; }
+  figure.wide img { max-width:none; max-height:none; height:420px; width:auto; margin:0; }
+  .example { position:relative; margin:22px 0 26px; padding:22px 22px 8px; border:1px solid #bcd3e0; border-left:4px solid var(--link); border-radius:12px; background:#f5f9fc; }
+  .example table { background:#fff; }
+  .example h4 { color:var(--navy); margin:20px 0 6px; }
+  .example-tag { position:absolute; top:-11px; left:16px; background:var(--link); color:#fff; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:2px 9px; border-radius:999px; }
+  figcaption { font-size:13px; color:var(--muted); margin-top:8px; }
+</style>
+</head>
+<body>
+<article>
+<div class="src">Generated from <code>backend/docs/business-development/business-development.md</code> — edit the Markdown, then run <code>python backend/docs/build.py</code>.</div>
+<h1 id="ai-powered-business-development-backend">AI-Powered Business Development Backend</h1>
+<h3 id="complete-operational-blueprint-from-lead-discovery-to-money-in-the-bank">Complete operational blueprint: from lead discovery to money in the bank</h3>
+<p>I would approach this as building a complete Business Development, Sales, Customer Relationship, Contracting, Project Commercialization, Billing, and Collections Platform for your software development company.</p>
+<p>This should not be just a CRM with AI agents attached. It should be an integrated business operating system that manages the entire commercial lifecycle.</p>
+<p>The system should be capable of finding prospective customers, researching their businesses, identifying decision-makers, initiating conversations, managing sales opportunities, preparing proposals, negotiating contracts, initiating projects, tracking billable work, generating invoices, collecting payments, and reconciling money received.</p>
+<p>The ultimate objective is:</p>
+<p>A prospect enters the system → becomes a qualified lead → becomes an opportunity → becomes a client → generates a project → generates an invoice → generates collected revenue.</p>
+<p>Every stage should have a corresponding database record, workflow, responsible agent or human, and measurable outcome.</p>
+<h2 id="1-complete-business-process-flow-diagram">1. Complete business process flow diagram</h2>
+<p>This is the master workflow I would use to design the entire backend.</p>
+<figure class="fig"><a href="business-development/Complete%20business%20process%20flow%20diagram.png" target="_blank"><img src="business-development/Complete%20business%20process%20flow%20diagram.png" alt="Complete business process flow: from market intelligence to payment, reconciliation and expansion."></a><figcaption>Complete business process flow: from market intelligence to payment, reconciliation and expansion. Click to open full size.</figcaption></figure>
+
+<p>This is the primary commercial lifecycle. There are also supporting processes running continuously:</p>
+<ul>
+<li>Existing client monitoring.</li>
+<li>New market and industry research.</li>
+<li>Competitor intelligence.</li>
+<li>Partnership development.</li>
+<li>Marketing and content generation.</li>
+<li>Sales forecasting.</li>
+<li>Project profitability monitoring.</li>
+<li>Contract renewals and recurring billing.</li>
+</ul>
+<h3 id="2-system-architecture">2. System architecture</h3>
+<p>I would divide the platform into eight major layers.</p>
+<figure class="fig"><a href="business-development/System%20Architecture.JPG" target="_blank"><img src="business-development/System%20Architecture.JPG" alt="The eight layers of the platform."></a><figcaption>The eight layers of the platform. Click to open full size.</figcaption></figure>
+
+<p>The AI layer is actually cross-cutting. It operates across all these departments rather than simply sitting at the end of the workflow.</p>
+<h2 id="3-detailed-functional-modules">3. Detailed functional modules</h2>
+<p>I would design this as 16 functional modules, with each module having its own responsibilities, database entities, API endpoints, automation workflows, and AI agents.</p>
+<h3 id="module-1-web-scraping-and-lead-acquisition-engine">Module 1. Web scraping and lead acquisition engine</h3>
+<p>Foundational module</p>
+<p>This is the front door of the entire system. Its job is to continuously discover companies that might purchase your software development services.</p>
+<p>I would build a configurable scraping and data acquisition engine rather than one scraper for one website.</p>
+<h4 id="11-sources-of-leads">1.1 Sources of leads</h4>
+<p>Organize the sources into categories.</p>
+<table>
+<thead>
+<tr>
+<th>Source category</th>
+<th>Examples</th>
+<th>What to extract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Company directories</td>
+<td>OpenCorporates, industry directories</td>
+<td>Company, address, industry</td>
+</tr>
+<tr>
+<td>Business search</td>
+<td>Search engine results, company websites</td>
+<td>Companies, services, contacts</td>
+</tr>
+<tr>
+<td>Professional networks</td>
+<td>LinkedIn through authorized integrations</td>
+<td>Company and professional information</td>
+</tr>
+<tr>
+<td>Technology intelligence</td>
+<td>BuiltWith, Wappalyzer</td>
+<td>Technology stack, technology changes</td>
+</tr>
+<tr>
+<td>Government procurement</td>
+<td>SAM.gov, state procurement portals</td>
+<td>Contracts, RFPs, RFQs</td>
+</tr>
+<tr>
+<td>Startup databases</td>
+<td>Crunchbase and public startup sources</td>
+<td>Funding, growth, company profiles</td>
+</tr>
+<tr>
+<td>Job boards</td>
+<td>Indeed and public career pages</td>
+<td>Hiring and technology demand</td>
+</tr>
+<tr>
+<td>News</td>
+<td>News sites, press releases</td>
+<td>Expansion, acquisitions, investment</td>
+</tr>
+<tr>
+<td>Company websites</td>
+<td>About, Services, Careers, Contact pages</td>
+<td>Company profile, needs, contact channels</td>
+</tr>
+<tr>
+<td>Industry associations</td>
+<td>Membership directories</td>
+<td>Industry and company prospects</td>
+</tr>
+</tbody>
+</table>
+<p>An important distinction: some sources offer APIs or licensed data access; others permit limited public-page crawling. Build source-specific connectors and respect terms, robots directives, rate limits, privacy rules, and access controls. Do not bypass logins, CAPTCHAs, or technical restrictions.</p>
+<h4 id="12-scraper-architecture">1.2 Scraper architecture</h4>
+<p>I would build the scraper as a separate service.</p>
+<figure class="fig"><a href="business-development/Scraper%20architecture.png" target="_blank"><img src="business-development/Scraper%20architecture.png" alt="Scraper architecture: scheduler to CRM import."></a><figcaption>Scraper architecture: scheduler to CRM import. Click to open full size.</figcaption></figure>
+
+<h4 id="13-individual-components">1.3 Individual components</h4>
+<p>A. Source Registry</p>
+<p>An administrative interface to register and configure sources.</p>
+<p>Each source should have:</p>
+<ul>
+<li>Source name and category.</li>
+<li>Source URL or API endpoint.</li>
+<li>Access method.</li>
+<li>Authentication configuration.</li>
+<li>Scraping frequency.</li>
+<li>Rate limits.</li>
+<li>Permitted fields.</li>
+<li>Parser configuration.</li>
+<li>Last successful run.</li>
+<li>Error history.</li>
+<li>Data retention policy.</li>
+</ul>
+<p>B. Scraper Workers</p>
+<p>Individual workers handle different source types.</p>
+<p>I would create:</p>
+<table>
+<thead>
+<tr>
+<th>Worker</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Search Worker</td>
+<td>Collect relevant company URLs from search providers</td>
+</tr>
+<tr>
+<td>Website Worker</td>
+<td>Crawl permitted company website pages</td>
+</tr>
+<tr>
+<td>Directory Worker</td>
+<td>Extract company listings</td>
+</tr>
+<tr>
+<td>Procurement Worker</td>
+<td>Collect RFPs and contract opportunities</td>
+</tr>
+<tr>
+<td>News Worker</td>
+<td>Identify company events and expansion signals</td>
+</tr>
+<tr>
+<td>Job Posting Worker</td>
+<td>Identify hiring and technical demand</td>
+</tr>
+<tr>
+<td>Technology Worker</td>
+<td>Identify publicly detectable technology stacks</td>
+</tr>
+</tbody>
+</table>
+<p>Use Playwright for JavaScript-rendered sites where permitted, Scrapy for large-scale crawling, and Laravel queues to orchestrate jobs.</p>
+<p>C. Parsing and extraction</p>
+<p>Extract structured information:</p>
+<p>{</p>
+<p>"company_name": "Example Corporation",</p>
+<p>"website": "example.com",</p>
+<p>"industry": "Healthcare",</p>
+<p>"location": "Denver, Colorado",</p>
+<p>"employee_range": "100-500",</p>
+<p>"services": ["Healthcare Software"],</p>
+<p>"technology_signals": ["Legacy PHP"],</p>
+<p>"source": "Company Website",</p>
+<p>"discovered_at": "2026-12-16"</p>
+<p>}</p>
+<p>This is an illustrative record, not a real prospect.</p>
+<p>D. Data normalization and deduplication</p>
+<p>The same company could appear in 10 sources. You should have one canonical company record with multiple source references.</p>
+<p>Deduplication should use:</p>
+<ul>
+<li>Normalized domain.</li>
+<li>Company legal name.</li>
+<li>Known aliases.</li>
+<li>Address.</li>
+<li>External identifiers.</li>
+<li>Contact-company relationships.</li>
+</ul>
+<p>Keep the raw source records as well. Never discard provenance when consolidating records.</p>
+<h4 id="14-lead-acquisition-dashboard">1.4 Lead acquisition dashboard</h4>
+<p>You should see:</p>
+<ul>
+<li>New companies discovered today.</li>
+<li>Companies discovered by source.</li>
+<li>Successful and failed scraper jobs.</li>
+<li>Duplicate records eliminated.</li>
+<li>Leads waiting for enrichment.</li>
+<li>Leads waiting for qualification.</li>
+<li>Cost per acquired lead.</li>
+<li>Source conversion rates.</li>
+</ul>
+<p>Output: A continuous stream of raw prospective businesses entering your acquisition pipeline.</p>
+<h3 id="module-2-company-intelligence-and-enrichment">Module 2. Company intelligence and enrichment</h3>
+<p>The scraper discovers a company. This module determines whether it is worth pursuing.</p>
+<p>A company website alone does not tell you enough.</p>
+<h4 id="data-to-collect">Data to collect</h4>
+<table>
+<thead>
+<tr>
+<th>Data group</th>
+<th>Information</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity</td>
+<td>Legal name, DBA, website, registration</td>
+</tr>
+<tr>
+<td>Business</td>
+<td>Industry, products, services, business model</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>Employee estimates, locations, revenue estimates</td>
+</tr>
+<tr>
+<td>Leadership</td>
+<td>CEO, CTO, CIO, founders</td>
+</tr>
+<tr>
+<td>Technology</td>
+<td>Languages, frameworks, cloud, CMS, infrastructure</td>
+</tr>
+<tr>
+<td>Financial</td>
+<td>Public filings, funding, financial signals</td>
+</tr>
+<tr>
+<td>Growth</td>
+<td>Expansion, hiring, acquisitions, new locations</td>
+</tr>
+<tr>
+<td>Digital</td>
+<td>Website quality, application availability, online systems</td>
+</tr>
+<tr>
+<td>Purchasing</td>
+<td>Procurement activity, RFPs, vendor requirements</td>
+</tr>
+<tr>
+<td>Competitive</td>
+<td>Competitors, market positioning</td>
+</tr>
+</tbody>
+</table>
+<h4 id="technology-opportunity-detection">Technology opportunity detection</h4>
+<p>This is particularly important for a software development company.</p>
+<p>Your intelligence engine should look for technology-related buying signals:</p>
+<ul>
+<li>A company hiring multiple software developers.</li>
+<li>A company migrating from legacy systems.</li>
+<li>A company opening new locations and needing system integration.</li>
+<li>A company using outdated applications.</li>
+<li>A company announcing digital transformation.</li>
+<li>A company needing mobile applications.</li>
+<li>A company seeking AI implementation.</li>
+<li>A company with disconnected ERP, CRM, and operational systems.</li>
+</ul>
+<p>For each finding, store:</p>
+<ol>
+<li>What was discovered.</li>
+<li>Where it was discovered.</li>
+<li>When it was discovered.</li>
+<li>Why it indicates a potential opportunity.</li>
+<li>Confidence level.</li>
+<li>Potential service your company can offer.</li>
+</ol>
+<h4 id="agent-company-research-agent">Agent: Company Research Agent</h4>
+<p>Its job is to create a company intelligence dossier.</p>
+<p>Example output:</p>
+<div class="example">
+<div class="example-tag">Example</div>
+<p><strong>Company Intelligence Report</strong></p>
+<p>Illustrative prospect</p>
+<p>Company: Example Manufacturing Inc.</p>
+<p>Industry: Industrial manufacturing</p>
+<p>Business profile: Multi-location manufacturer.</p>
+<p>Detected signals:</p>
+<ul>
+<li>Hiring software engineers.</li>
+<li>Expanding distribution operations.</li>
+<li>Legacy website technology.</li>
+<li>Multiple operational locations.</li>
+</ul>
+<p>Potential services:</p>
+<ul>
+<li>Custom ERP integration.</li>
+<li>Inventory management software.</li>
+<li>Mobile workforce applications.</li>
+<li>Data analytics and reporting.</li>
+</ul>
+<p>Recommended approach: Offer an operational systems assessment.</p>
+<p>All company details above are hypothetical.</p>
+</div>
+<h3 id="module-3-contact-discovery-and-decision-maker-intelligence">Module 3. Contact discovery and decision-maker intelligence</h3>
+<p>Once you know a company is worth pursuing, identify the people responsible for purchasing software services.</p>
+<h4 id="target-positions">Target positions</h4>
+<ul>
+<li>CEO / Founder.</li>
+<li>CTO.</li>
+<li>CIO.</li>
+<li>VP of Engineering.</li>
+<li>VP of Operations.</li>
+<li>IT Director.</li>
+<li>Digital Transformation Director.</li>
+<li>Procurement Manager.</li>
+<li>Project Director.</li>
+</ul>
+<h4 id="contact-data">Contact data</h4>
+<p>Store:</p>
+<ul>
+<li>Full name.</li>
+<li>Job title.</li>
+<li>Company.</li>
+<li>Department.</li>
+<li>Business email.</li>
+<li>Business phone, where lawfully available.</li>
+<li>Professional profile URL.</li>
+<li>Source.</li>
+<li>Verification status.</li>
+<li>Last verification date.</li>
+<li>Contact history.</li>
+<li>Preferred communication channel, if known.</li>
+</ul>
+<h4 id="contact-acquisition-integrations">Contact acquisition integrations</h4>
+<p>I would evaluate:</p>
+<ul>
+<li>Apollo.</li>
+<li>Hunter.</li>
+<li>People Data Labs.</li>
+<li>ZoomInfo.</li>
+<li>Other licensed business contact providers.</li>
+</ul>
+<p>Build a provider-independent Contact Intelligence MCP so you can change providers without changing your agents.</p>
+<p>Important: Distinguish between a verified email, a provider-supplied email, and an inferred email. Track consent, lawful basis, suppression requests, and permitted outreach channels.</p>
+<h3 id="module-4-lead-qualification-and-scoring">Module 4. Lead qualification and scoring</h3>
+<p>Not every company discovered should enter your active sales pipeline.</p>
+<p>I would build a configurable lead scoring engine.</p>
+<h4 id="example-scoring-model">Example scoring model</h4>
+<table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Maximum score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Industry fit</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Company size</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Technology needs</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Identified buying signal</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Decision-maker identified</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Budget indicators</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Geographic/service fit</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Timing</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>100</td>
+</tr>
+</tbody>
+</table>
+<div class="example">
+<div class="example-tag">Example</div>
+<p>Example lead score</p>
+<p><strong>86/100</strong></p>
+<p>High priority</p>
+<p>Illustrative scoring result.</p>
+<ul>
+<li>Strong industry fit.</li>
+<li>Identified technology requirements.</li>
+<li>Active expansion signal.</li>
+<li>Decision-maker identified.</li>
+<li>Budget not yet confirmed.</li>
+</ul>
+</div>
+<p>Lead status should be separate from lead score.</p>
+<p>Suggested statuses:</p>
+<p>New → Enriching → Qualified → Unqualified → Nurture → Active Prospect → Converted</p>
+<p>An agent should explain why it scored a prospect highly. Do not allow an opaque AI-generated number to be the only reason a sales representative pursues a lead.</p>
+<h3 id="module-5-crm-and-sales-pipeline">Module 5. CRM and sales pipeline</h3>
+<p>Core business application</p>
+<p>This is the operational heart of the system.</p>
+<p>I would build your own CRM rather than let an external CRM become the master database.</p>
+<h4 id="crm-data-structure">CRM data structure</h4>
+<p>The following entities are essential:</p>
+<table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Companies</td>
+<td>Master company records</td>
+</tr>
+<tr>
+<td>Contacts</td>
+<td>People associated with companies</td>
+</tr>
+<tr>
+<td>Leads</td>
+<td>Prospective business relationships</td>
+</tr>
+<tr>
+<td>Accounts</td>
+<td>Active and former client relationships</td>
+</tr>
+<tr>
+<td>Activities</td>
+<td>Calls, emails, meetings, notes</td>
+</tr>
+<tr>
+<td>Opportunities</td>
+<td>Potential revenue-generating deals</td>
+</tr>
+<tr>
+<td>Pipelines</td>
+<td>Configurable sales stages</td>
+</tr>
+<tr>
+<td>Tasks</td>
+<td>Salesperson and agent assignments</td>
+</tr>
+<tr>
+<td>Campaigns</td>
+<td>Outreach initiatives</td>
+</tr>
+<tr>
+<td>Sources</td>
+<td>Lead acquisition origins</td>
+</tr>
+<tr>
+<td>Interactions</td>
+<td>Complete communication history</td>
+</tr>
+<tr>
+<td>Documents</td>
+<td>Associated sales files</td>
+</tr>
+</tbody>
+</table>
+<p>A lead and a company are not the same thing. One company can have multiple contacts and multiple opportunities. Preserve that relationship throughout the CRM.</p>
+<h4 id="sales-pipeline-stages">Sales pipeline stages</h4>
+<p>I recommend:</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. New</td>
+<td>Lead entered CRM</td>
+</tr>
+<tr>
+<td>2. Qualified</td>
+<td>Meets qualification criteria</td>
+</tr>
+<tr>
+<td>3. Contacted</td>
+<td>Initial outreach completed</td>
+</tr>
+<tr>
+<td>4. Engaged</td>
+<td>Prospect has responded</td>
+</tr>
+<tr>
+<td>5. Discovery</td>
+<td>Requirements being discussed</td>
+</tr>
+<tr>
+<td>6. Opportunity</td>
+<td>Commercial opportunity confirmed</td>
+</tr>
+<tr>
+<td>7. Solution Design</td>
+<td>Technical solution being developed</td>
+</tr>
+<tr>
+<td>8. Proposal</td>
+<td>Proposal submitted</td>
+</tr>
+<tr>
+<td>9. Negotiation</td>
+<td>Pricing and terms under discussion</td>
+</tr>
+<tr>
+<td>10. Contract</td>
+<td>Agreement awaiting signature</td>
+</tr>
+<tr>
+<td>11. Won</td>
+<td>Contract executed</td>
+</tr>
+<tr>
+<td>12. Lost</td>
+<td>Opportunity closed unsuccessfully</td>
+</tr>
+</tbody>
+</table>
+<p>Each stage should have mandatory transition conditions. For example, a deal should not move into Proposal without a defined scope, estimated value, and identified customer contact.</p>
+<h4 id="crm-functionality">CRM functionality</h4>
+<p>Build:</p>
+<ul>
+<li>List and kanban views.</li>
+<li>Advanced filters.</li>
+<li>Custom fields.</li>
+<li>Search.</li>
+<li>Duplicate detection.</li>
+<li>Bulk imports.</li>
+<li>Activity timeline.</li>
+<li>Lead assignment.</li>
+<li>Reminders.</li>
+<li>Deal forecasting.</li>
+<li>Document attachments.</li>
+<li>Role-based permissions.</li>
+<li>Full audit history.</li>
+</ul>
+<h3 id="module-6-outreach-and-campaign-management">Module 6. Outreach and campaign management</h3>
+<p>Now that the CRM has qualified prospects, the system needs to establish relationships.</p>
+<p>I would build a complete outbound engagement engine.</p>
+<h4 id="channels">Channels</h4>
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Integration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Email</td>
+<td>Gmail / Microsoft 365</td>
+</tr>
+<tr>
+<td>LinkedIn</td>
+<td>Authorized integrations or manual workflows</td>
+</tr>
+<tr>
+<td>Telephone</td>
+<td>Twilio / business phone provider</td>
+</tr>
+<tr>
+<td>SMS</td>
+<td>Twilio, where permitted</td>
+</tr>
+<tr>
+<td>Website</td>
+<td>Contact forms / chat</td>
+</tr>
+<tr>
+<td>Meetings</td>
+<td>Google Calendar / Microsoft Calendar</td>
+</tr>
+</tbody>
+</table>
+<h4 id="campaign-engine">Campaign engine</h4>
+<p>A campaign should have:</p>
+<ul>
+<li>Campaign name.</li>
+<li>Target industry.</li>
+<li>Ideal customer profile.</li>
+<li>Lead selection criteria.</li>
+<li>Message templates.</li>
+<li>Communication sequence.</li>
+<li>Follow-up rules.</li>
+<li>Suppression rules.</li>
+<li>Campaign owner.</li>
+<li>Start/end dates.</li>
+<li>Performance metrics.</li>
+</ul>
+<h4 id="example-outreach-sequence">Example outreach sequence</h4>
+<figure class="fig"><a href="business-development/Example%20outreach%20sequence.png" target="_blank"><img src="business-development/Example%20outreach%20sequence.png" alt="Example outreach sequence."></a><figcaption>Example outreach sequence. Click to open full size.</figcaption></figure>
+
+<p>The system should enforce applicable email marketing laws, including CAN-SPAM, and relevant privacy and telemarketing requirements. Maintain global do-not-contact and unsubscribe records, not merely campaign-specific exclusions.</p>
+<h4 id="outreach-ai-agent">Outreach AI agent</h4>
+<p>It should research the prospect before writing a message.</p>
+<p>It should not generate generic messages like:</p>
+<p>"Dear Sir, we are a software development company. We offer web development and mobile applications."</p>
+<p>Instead, it should explain why the prospect's actual business circumstances make your services relevant.</p>
+<h3 id="module-7-meeting-and-opportunity-management">Module 7. Meeting and opportunity management</h3>
+<p>Once a prospect responds positively, the system must transition from marketing to sales.</p>
+<p>This module manages the actual sales conversation.</p>
+<h4 id="functional-requirements">Functional requirements</h4>
+<ul>
+<li>Meeting scheduling.</li>
+<li>Calendar synchronization.</li>
+<li>Meeting invitations.</li>
+<li>Meeting notes.</li>
+<li>Call recordings where consent and law permit.</li>
+<li>Transcription.</li>
+<li>Meeting summaries.</li>
+<li>Action item extraction.</li>
+<li>Requirements gathering.</li>
+<li>Opportunity creation.</li>
+</ul>
+<h4 id="discovery-meeting-intelligence">Discovery meeting intelligence</h4>
+<p>An AI agent should extract:</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business problem</td>
+<td>Existing inventory system is inadequate</td>
+</tr>
+<tr>
+<td>Desired solution</td>
+<td>Custom inventory platform</td>
+</tr>
+<tr>
+<td>Project scope</td>
+<td>Web application + mobile app</td>
+</tr>
+<tr>
+<td>Integration</td>
+<td>Existing accounting software</td>
+</tr>
+<tr>
+<td>Budget</td>
+<td>Not yet established</td>
+</tr>
+<tr>
+<td>Timeline</td>
+<td>Within six months</td>
+</tr>
+<tr>
+<td>Decision-maker</td>
+<td>CTO</td>
+</tr>
+<tr>
+<td>Next action</td>
+<td>Technical assessment</td>
+</tr>
+</tbody>
+</table>
+<p>The agent should create a structured opportunity record from the meeting, but a salesperson must validate material commercial assumptions.</p>
+<h3 id="module-8-proposal-estimation-and-pricing-engine">Module 8. Proposal, estimation, and pricing engine</h3>
+<p>This is where the company turns a business conversation into a commercial offer.</p>
+<p>For a software development company, this needs to be particularly well developed.</p>
+<h4 id="components">Components</h4>
+<p>A. Requirements analysis</p>
+<ul>
+<li>Read client specifications.</li>
+<li>Extract functional requirements.</li>
+<li>Extract nonfunctional requirements.</li>
+<li>Identify integrations.</li>
+<li>Identify dependencies.</li>
+<li>Identify risks.</li>
+</ul>
+<p>B. Technical solution design</p>
+<ul>
+<li>Recommended architecture.</li>
+<li>Frontend technology.</li>
+<li>Backend technology.</li>
+<li>Database.</li>
+<li>Infrastructure.</li>
+<li>Security.</li>
+<li>Third-party integrations.</li>
+</ul>
+<p>C. Work breakdown structure</p>
+<p>Example:</p>
+<table>
+<thead>
+<tr>
+<th>Work package</th>
+<th>Estimated hours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discovery and requirements</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Architecture</td>
+<td>30</td>
+</tr>
+<tr>
+<td>UI/UX</td>
+<td>60</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>180</td>
+</tr>
+<tr>
+<td>Frontend</td>
+<td>140</td>
+</tr>
+<tr>
+<td>Integrations</td>
+<td>80</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>60</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>620</td>
+</tr>
+</tbody>
+</table>
+<p>These are illustrative values, not an estimate for an actual project.</p>
+<p>D. Pricing engine</p>
+<p>The pricing system should support:</p>
+<ul>
+<li>Fixed-price projects.</li>
+<li>Time and materials.</li>
+<li>Monthly retainers.</li>
+<li>Dedicated development teams.</li>
+<li>Maintenance contracts.</li>
+<li>Milestone billing.</li>
+<li>Recurring subscriptions.</li>
+</ul>
+<p>For example:</p>
+<p>[ \text{Project Price} = \text{Estimated Labor Cost} + \text{Other Costs} + \text{Risk Allowance} + \text{Target Profit} ]</p>
+<p>Do not let the AI agent independently approve discounts, pricing commitments, or contract terms.</p>
+<p>E. Proposal generator</p>
+<p>Generate:</p>
+<ol>
+<li>Executive summary.</li>
+<li>Understanding of requirements.</li>
+<li>Proposed solution.</li>
+<li>Scope of work.</li>
+<li>Deliverables.</li>
+<li>Technical architecture.</li>
+<li>Timeline.</li>
+<li>Resource allocation.</li>
+<li>Commercial pricing.</li>
+<li>Payment schedule.</li>
+<li>Assumptions and exclusions.</li>
+<li>Acceptance criteria.</li>
+<li>Warranty and support terms.</li>
+</ol>
+<p>Store proposal versions and track which version the client accepted.</p>
+<h3 id="module-9-contract-and-client-onboarding">Module 9. Contract and client onboarding</h3>
+<p>A won deal is not necessarily a signed contract.</p>
+<p>This module handles the transition from opportunity to legally documented client engagement.</p>
+<h4 id="components_1">Components</h4>
+<ul>
+<li>Master Services Agreement (MSA).</li>
+<li>Statement of Work (SOW).</li>
+<li>Non-disclosure agreement.</li>
+<li>Data processing agreement.</li>
+<li>Service Level Agreement.</li>
+<li>Change orders.</li>
+<li>E-signature.</li>
+<li>Contract storage.</li>
+<li>Renewal reminders.</li>
+<li>Contract obligations tracking.</li>
+</ul>
+<p>Integrations to consider:</p>
+<ul>
+<li>DocuSign.</li>
+<li>Dropbox Sign.</li>
+<li>Adobe Acrobat Sign.</li>
+</ul>
+<h4 id="client-onboarding-workflow">Client onboarding workflow</h4>
+<p>Once a contract is executed:</p>
+<ol>
+<li>Create the client account.</li>
+<li>Create the billing profile.</li>
+<li>Capture billing contacts.</li>
+<li>Record payment terms.</li>
+<li>Verify tax and business information as applicable.</li>
+<li>Create the project.</li>
+<li>Assign the delivery manager.</li>
+<li>Create the initial project plan.</li>
+<li>Record contractual milestones.</li>
+<li>Schedule kickoff.</li>
+</ol>
+<p>The signed contract must be the authoritative source for commercial obligations.</p>
+<h3 id="module-10-project-and-service-delivery-management">Module 10. Project and service delivery management</h3>
+<p>This is an essential part of the business development backend because the money ultimately depends on delivering what was sold.</p>
+<p>I would not try to replace Jira or every project management system immediately. Build a commercial project management layer and integrate delivery tools.</p>
+<h4 id="required-components">Required components</h4>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project registry</td>
+<td>All client projects</td>
+</tr>
+<tr>
+<td>Resource allocation</td>
+<td>Developers, designers, QA</td>
+</tr>
+<tr>
+<td>Task management</td>
+<td>Work assignments</td>
+</tr>
+<tr>
+<td>Milestone management</td>
+<td>Contractual deliverables</td>
+</tr>
+<tr>
+<td>Timesheets</td>
+<td>Billable hours</td>
+</tr>
+<tr>
+<td>Expense tracking</td>
+<td>Project expenses</td>
+</tr>
+<tr>
+<td>Change management</td>
+<td>Additional client requirements</td>
+</tr>
+<tr>
+<td>Acceptance management</td>
+<td>Client sign-off</td>
+</tr>
+<tr>
+<td>Delivery reporting</td>
+<td>Project performance</td>
+</tr>
+</tbody>
+</table>
+<h4 id="commercial-delivery-controls">Commercial delivery controls</h4>
+<p>The backend must know:</p>
+<ul>
+<li>What the client purchased.</li>
+<li>What has been delivered.</li>
+<li>What has been accepted.</li>
+<li>What can be billed.</li>
+<li>What remains outstanding.</li>
+<li>How much the project has cost.</li>
+<li>How much margin remains.</li>
+</ul>
+<p>This is how you prevent projects from becoming profitable-looking sales that actually lose money during delivery.</p>
+<h3 id="module-11-billing-and-invoice-management">Module 11. Billing and invoice management</h3>
+<p>Money collection starts here</p>
+<p>The billing engine should translate commercial agreements and approved delivery records into invoices.</p>
+<h4 id="invoice-types">Invoice types</h4>
+<ul>
+<li>Fixed-price invoice.</li>
+<li>Milestone invoice.</li>
+<li>Hourly invoice.</li>
+<li>Monthly retainer invoice.</li>
+<li>Recurring subscription invoice.</li>
+<li>Maintenance invoice.</li>
+<li>Expense reimbursement invoice.</li>
+<li>Change-order invoice.</li>
+</ul>
+<h4 id="invoice-lifecycle">Invoice lifecycle</h4>
+<p>Draft → Reviewed → Approved → Issued → Viewed → Partially Paid → Paid</p>
+<p>Additional statuses:</p>
+<p>Overdue, Disputed, Void, Written Off.</p>
+<h4 id="invoice-fields">Invoice fields</h4>
+<ul>
+<li>Invoice number.</li>
+<li>Client.</li>
+<li>Project.</li>
+<li>Contract/SOW reference.</li>
+<li>Issue date.</li>
+<li>Due date.</li>
+<li>Line items.</li>
+<li>Quantity.</li>
+<li>Unit price.</li>
+<li>Taxes.</li>
+<li>Discounts.</li>
+<li>Total.</li>
+<li>Payment instructions.</li>
+<li>Payment terms.</li>
+<li>Status.</li>
+</ul>
+<h4 id="example">Example</h4>
+<div class="example">
+<div class="example-tag">Example</div>
+<p>Illustrative client invoice</p>
+<p>Awaiting payment</p>
+<p><strong>$15,000.00</strong></p>
+<p>Invoice INV-2026-001 · Example Software Project</p>
+<table>
+<thead>
+<tr>
+<th>Description</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Development milestone 1</td>
+<td>$10,000</td>
+</tr>
+<tr>
+<td>Integration milestone</td>
+<td>$5,000</td>
+</tr>
+<tr>
+<td>Total due</td>
+<td>$15,000</td>
+</tr>
+</tbody>
+</table>
+<p>Example only; tax treatment not included.</p>
+</div>
+<h4 id="payment-methods">Payment methods</h4>
+<p>Support:</p>
+<ul>
+<li>ACH bank transfer.</li>
+<li>Wire transfer.</li>
+<li>Credit/debit cards.</li>
+<li>Payment links.</li>
+<li>Recurring ACH.</li>
+<li>Checks, with manual recording and reconciliation.</li>
+</ul>
+<p>Integrations:</p>
+<ul>
+<li>Stripe.</li>
+<li>QuickBooks Payments.</li>
+<li>ACH providers.</li>
+<li>Bank transfer infrastructure.</li>
+</ul>
+<p>For B2B software services, I would prioritize ACH and wire transfer rather than depend exclusively on card processing.</p>
+<h3 id="module-12-accounts-receivable-and-collections">Module 12. Accounts receivable and collections</h3>
+<p>Issuing an invoice is not the same as collecting it.</p>
+<p>This module should actively manage money owed to the company.</p>
+<h4 id="collections-workflow">Collections workflow</h4>
+<figure class="fig"><a href="business-development/Collections%20workflow.png" target="_blank"><img src="business-development/Collections%20workflow.png" alt="Collections workflow."></a><figcaption>Collections workflow. Click to open full size.</figcaption></figure>
+
+<h4 id="automated-collections-features">Automated collections features</h4>
+<ul>
+<li>Upcoming payment reminders.</li>
+<li>Overdue notifications.</li>
+<li>Payment commitment tracking.</li>
+<li>Dispute tracking.</li>
+<li>Client payment history.</li>
+<li>Aging reports.</li>
+<li>Escalation to account managers.</li>
+<li>Collection activity logs.</li>
+</ul>
+<h4 id="accounts-receivable-aging">Accounts receivable aging</h4>
+<table>
+<thead>
+<tr>
+<th>Aging category</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current</td>
+<td>Not yet due</td>
+</tr>
+<tr>
+<td>1–30 days</td>
+<td>Recently overdue</td>
+</tr>
+<tr>
+<td>31–60 days</td>
+<td>Needs active follow-up</td>
+</tr>
+<tr>
+<td>61–90 days</td>
+<td>High collection concern</td>
+</tr>
+<tr>
+<td>90+ days</td>
+<td>Escalated collections</td>
+</tr>
+</tbody>
+</table>
+<p>An AI agent can prepare reminders and identify risky accounts. Sending legal notices, imposing contractual penalties, or suspending services should remain controlled human decisions.</p>
+<h3 id="module-13-bank-reconciliation-actual-money-in-the-bank">Module 13. Bank reconciliation — actual money in the bank</h3>
+<p>This is the last critical financial step.</p>
+<p>You need to distinguish three things:</p>
+<ol>
+<li>Invoice issued.</li>
+<li>Payment initiated or reported by the payment processor.</li>
+<li>Money actually settled into your bank account.</li>
+</ol>
+<p>Only the third confirms cash receipt.</p>
+<h4 id="bank-integration">Bank integration</h4>
+<p>Connect the company's bank accounts using an authorized bank data provider or accounting platform.</p>
+<p>Possible integrations:</p>
+<ul>
+<li>Plaid.</li>
+<li>Finicity.</li>
+<li>Direct bank feeds.</li>
+<li>QuickBooks.</li>
+<li>Xero.</li>
+</ul>
+<h4 id="reconciliation-process">Reconciliation process</h4>
+<ol>
+<li>Retrieve bank transactions.</li>
+<li>Retrieve processor settlement records.</li>
+<li>Retrieve outstanding customer payments.</li>
+<li>Match payment references, amounts, and dates.</li>
+<li>Match deposits against invoices.</li>
+<li>Identify fees and partial payments.</li>
+<li>Flag unmatched transactions.</li>
+<li>Confirm reconciliation.</li>
+<li>Update invoice balances.</li>
+<li>Update cash and accounts receivable reports.</li>
+</ol>
+<h4 id="example_1">Example</h4>
+<div class="example">
+<div class="example-tag">Example</div>
+<p><strong>Payment reconciliation</strong></p>
+<p>Illustrative reconciled payment</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client invoice</td>
+<td>INV-2026-001</td>
+</tr>
+<tr>
+<td>Invoice amount</td>
+<td>$15,000.00</td>
+</tr>
+<tr>
+<td>Bank deposit</td>
+<td>$15,000.00</td>
+</tr>
+<tr>
+<td>Matched transaction</td>
+<td>Confirmed</td>
+</tr>
+<tr>
+<td>Outstanding invoice balance</td>
+<td><strong>$0.00</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For processor payments, reconcile the gross customer charge, processing fees, refunds, and net bank settlement separately. Do not assume a processor payment notification means the funds have cleared the bank.</p>
+<p>I would make the accounting platform the system of record for financial statements and the custom backend the operational system of record for the commercial lifecycle. Avoid maintaining two independent general ledgers.</p>
+<h3 id="module-14-existing-client-development-and-account-management">Module 14. Existing client development and account management</h3>
+<p>This module runs in parallel with new lead acquisition.</p>
+<p>The objective is to generate more revenue from existing relationships.</p>
+<h4 id="client-intelligence">Client intelligence</h4>
+<p>For every client, maintain:</p>
+<ul>
+<li>Contract history.</li>
+<li>Project history.</li>
+<li>Revenue history.</li>
+<li>Payment history.</li>
+<li>Technology environment.</li>
+<li>Key contacts.</li>
+<li>Communication history.</li>
+<li>Current issues.</li>
+<li>Satisfaction.</li>
+<li>Upcoming renewals.</li>
+<li>Additional opportunities.</li>
+</ul>
+<h4 id="expansion-opportunities">Expansion opportunities</h4>
+<p>The AI agent should identify:</p>
+<ul>
+<li>Additional software modules.</li>
+<li>Mobile application requirements.</li>
+<li>Cloud migration.</li>
+<li>AI automation.</li>
+<li>Maintenance agreements.</li>
+<li>Application modernization.</li>
+<li>Additional development resources.</li>
+<li>New business units requiring software.</li>
+</ul>
+<h4 id="account-health-score">Account health score</h4>
+<p>An illustrative model:</p>
+<table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Payment reliability</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Relationship engagement</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Project satisfaction</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>Revenue trend</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>Contract renewal outlook</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>Expansion opportunity</td>
+<td>10%</td>
+</tr>
+</tbody>
+</table>
+<p>The result should trigger actions, not just appear as a dashboard number.</p>
+<h3 id="module-15-marketing-and-inbound-business-acquisition">Module 15. Marketing and inbound business acquisition</h3>
+<p>So far, we have primarily discussed outbound acquisition.</p>
+<p>You also need an inbound acquisition engine.</p>
+<h4 id="components_2">Components</h4>
+<ol>
+<li>Website lead capture.</li>
+<li>Contact and demo request forms.</li>
+<li>Landing page management.</li>
+<li>SEO intelligence.</li>
+<li>Blog and case study publishing.</li>
+<li>Newsletter management.</li>
+<li>Social media publishing.</li>
+<li>Paid campaign tracking.</li>
+<li>Lead attribution.</li>
+<li>Campaign analytics.</li>
+</ol>
+<h4 id="inbound-workflow">Inbound workflow</h4>
+<p>Website Visitor → Inquiry → Lead Capture → CRM → Enrichment → Qualification → Sales Assignment → Meeting → Opportunity</p>
+<p>Every lead should retain its original source and campaign attribution.</p>
+<p>For example, you should know whether a client originated from:</p>
+<ul>
+<li>Google organic search.</li>
+<li>Google Ads.</li>
+<li>LinkedIn.</li>
+<li>Referral.</li>
+<li>Cold outreach.</li>
+<li>Industry event.</li>
+<li>Government procurement.</li>
+</ul>
+<h3 id="module-16-executive-intelligence-and-business-reporting">Module 16. Executive intelligence and business reporting</h3>
+<p>This is the management layer.</p>
+<p>I would build a dashboard where you can understand the financial and commercial condition of the company without having to inspect individual records.</p>
+<h4 id="essential-executive-metrics">Essential executive metrics</h4>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>What it tells you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leads generated</td>
+<td>Acquisition volume</td>
+</tr>
+<tr>
+<td>Qualified leads</td>
+<td>Lead quality</td>
+</tr>
+<tr>
+<td>Meetings booked</td>
+<td>Sales engagement</td>
+</tr>
+<tr>
+<td>Opportunities created</td>
+<td>Potential business</td>
+</tr>
+<tr>
+<td>Pipeline value</td>
+<td>Potential revenue</td>
+</tr>
+<tr>
+<td>Proposal conversion</td>
+<td>Commercial effectiveness</td>
+</tr>
+<tr>
+<td>Win rate</td>
+<td>Sales success</td>
+</tr>
+<tr>
+<td>Average deal size</td>
+<td>Commercial value</td>
+</tr>
+<tr>
+<td>Sales cycle</td>
+<td>Time to close</td>
+</tr>
+<tr>
+<td>Contracted revenue</td>
+<td>Signed business</td>
+</tr>
+<tr>
+<td>Invoiced revenue</td>
+<td>Amount billed</td>
+</tr>
+<tr>
+<td>Cash collected</td>
+<td>Actual money received</td>
+</tr>
+<tr>
+<td>Accounts receivable</td>
+<td>Money outstanding</td>
+</tr>
+<tr>
+<td>Gross margin</td>
+<td>Project profitability</td>
+</tr>
+<tr>
+<td>Customer lifetime value</td>
+<td>Long-term client value</td>
+</tr>
+</tbody>
+</table>
+<p>A particularly important distinction is between pipeline value, contracted revenue, invoiced revenue, recognized revenue, and cash collected. They are different financial measurements and must never be treated as interchangeable.</p>
+<h2 id="4-the-ai-agent-organization">4. The AI agent organization</h2>
+<p>I would organize the agents as a hierarchy rather than a collection of independent bots.</p>
+<p>The agents should operate against the same CRM and business database. They should communicate through an orchestration layer and invoke MCP tools when they need external capabilities.</p>
+<h3 id="agent-hierarchy">Agent hierarchy</h3>
+<figure class="fig wide"><a href="business-development/agent-heirarchy.png" target="_blank"><img src="business-development/agent-heirarchy.png" alt="Agent hierarchy: a director agent, five manager agents and their specialist agents. Scroll sideways."></a><figcaption>Agent hierarchy: a director agent, five manager agents and their specialist agents. Scroll sideways. Click to open full size.</figcaption></figure>
+
+<h4 id="agent-responsibilities-and-permissions">Agent responsibilities and permissions</h4>
+<table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>Can perform autonomously</th>
+<th>Requires approval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scraping</td>
+<td>Crawl permitted sources</td>
+<td>New restricted source access</td>
+</tr>
+<tr>
+<td>Research</td>
+<td>Build company dossiers</td>
+<td>None for research</td>
+</tr>
+<tr>
+<td>Lead scoring</td>
+<td>Score and rank</td>
+<td>Changes to qualification policy</td>
+</tr>
+<tr>
+<td>CRM</td>
+<td>Create and update records</td>
+<td>Deletion and sensitive changes</td>
+</tr>
+<tr>
+<td>Outreach</td>
+<td>Prepare messages and sequences</td>
+<td>External campaign sending</td>
+</tr>
+<tr>
+<td>Sales</td>
+<td>Create tasks and meetings</td>
+<td>Commercial commitments</td>
+</tr>
+<tr>
+<td>Estimation</td>
+<td>Prepare estimates</td>
+<td>Final price approval</td>
+</tr>
+<tr>
+<td>Proposal</td>
+<td>Generate proposals</td>
+<td>Submission</td>
+</tr>
+<tr>
+<td>Contract</td>
+<td>Prepare documents</td>
+<td>Legal approval and signature</td>
+</tr>
+<tr>
+<td>Project</td>
+<td>Track tasks and milestones</td>
+<td>Scope changes</td>
+</tr>
+<tr>
+<td>Billing</td>
+<td>Prepare invoices</td>
+<td>Invoice issuance, where required</td>
+</tr>
+<tr>
+<td>Collections</td>
+<td>Prepare reminders</td>
+<td>Legal escalation</td>
+</tr>
+<tr>
+<td>Reconciliation</td>
+<td>Suggest matches</td>
+<td>Manual resolution of exceptions</td>
+</tr>
+</tbody>
+</table>
+<p>A key principle: agents should have narrowly scoped permissions. The Lead Generation Agent does not need permission to access bank accounts. The Collections Agent does not need permission to alter signed contracts.</p>
+<h2 id="5-mcp-server-ecosystem">5. MCP server ecosystem</h2>
+<p>I would implement MCP as a separate integration layer, not make each agent directly dependent on individual vendor APIs.</p>
+<p>The following is the target MCP inventory.</p>
+<table>
+<thead>
+<tr>
+<th>MCP service</th>
+<th>Tools exposed</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web Research MCP</td>
+<td>Search, fetch, extract</td>
+<td>Research agents</td>
+</tr>
+<tr>
+<td>Scraper MCP</td>
+<td>Start crawl, monitor job, retrieve results</td>
+<td>Acquisition agents</td>
+</tr>
+<tr>
+<td>Company Intelligence MCP</td>
+<td>Enrich company, retrieve profile</td>
+<td>Research and sales</td>
+</tr>
+<tr>
+<td>Contact MCP</td>
+<td>Find, enrich, verify contacts</td>
+<td>Lead agents</td>
+</tr>
+<tr>
+<td>CRM MCP</td>
+<td>Create, update, retrieve records</td>
+<td>All sales agents</td>
+</tr>
+<tr>
+<td>Outreach MCP</td>
+<td>Draft, send, sequence, suppress</td>
+<td>Outreach agents</td>
+</tr>
+<tr>
+<td>Calendar MCP</td>
+<td>Schedule, retrieve meetings</td>
+<td>Sales agents</td>
+</tr>
+<tr>
+<td>Procurement MCP</td>
+<td>Search RFPs, retrieve bid requirements</td>
+<td>Opportunity agents</td>
+</tr>
+<tr>
+<td>Document MCP</td>
+<td>Search, extract, generate</td>
+<td>Proposal and contract agents</td>
+</tr>
+<tr>
+<td>Estimation MCP</td>
+<td>Calculate costs and margins</td>
+<td>Commercial agents</td>
+</tr>
+<tr>
+<td>Contract MCP</td>
+<td>Generate, sign, retrieve agreements</td>
+<td>Contract agents</td>
+</tr>
+<tr>
+<td>Project MCP</td>
+<td>Projects, tasks, milestones, time</td>
+<td>Delivery agents</td>
+</tr>
+<tr>
+<td>Billing MCP</td>
+<td>Invoices, credits, balances</td>
+<td>Finance agents</td>
+</tr>
+<tr>
+<td>Payment MCP</td>
+<td>Payment links, payment status, refunds</td>
+<td>Finance agents</td>
+</tr>
+<tr>
+<td>Banking MCP</td>
+<td>Transactions, settlements, balances</td>
+<td>Finance agents</td>
+</tr>
+<tr>
+<td>Accounting MCP</td>
+<td>Journal references, reconciliation, reporting</td>
+<td>Finance agents</td>
+</tr>
+<tr>
+<td>Analytics MCP</td>
+<td>Pipeline and financial metrics</td>
+<td>Management agents</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mcp-design-decision">MCP design decision</h3>
+<p>I would not necessarily deploy 17 separate server processes.</p>
+<p>Some services should be grouped into deployable MCP servers:</p>
+<table>
+<thead>
+<tr>
+<th>Deployable server</th>
+<th>Included capabilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acquisition MCP</td>
+<td>Web research, scraping, company intelligence</td>
+</tr>
+<tr>
+<td>Contact MCP</td>
+<td>Contact discovery and verification</td>
+</tr>
+<tr>
+<td>CRM MCP</td>
+<td>Companies, contacts, leads, opportunities</td>
+</tr>
+<tr>
+<td>Communication MCP</td>
+<td>Email, calendar, outreach</td>
+</tr>
+<tr>
+<td>Commercial MCP</td>
+<td>RFPs, proposals, estimates, contracts</td>
+</tr>
+<tr>
+<td>Delivery MCP</td>
+<td>Projects, tasks, time, milestones</td>
+</tr>
+<tr>
+<td>Finance MCP</td>
+<td>Invoices, payments, collections, reconciliation</td>
+</tr>
+<tr>
+<td>Analytics MCP</td>
+<td>Reporting and business intelligence</td>
+</tr>
+</tbody>
+</table>
+<p>That gives you eight logical MCP servers initially, with the option to split them as the system grows.</p>
+<p>Also, internal Laravel services should expose their own APIs. MCP is the AI-facing interface to those services, not a replacement for the underlying business APIs.</p>
+<h2 id="6-technical-architecture-and-development-stack">6. Technical architecture and development stack</h2>
+<p>I would use a modular monolith for the core business application, with independently deployed workers and specialized services. You do not need to start with a complicated microservices architecture.</p>
+<p>This is the stack I would choose:</p>
+<table>
+<thead>
+<tr>
+<th>Technology</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Laravel / PHP</td>
+<td>Core backend, business rules, APIs, CRM, billing, permissions</td>
+</tr>
+<tr>
+<td>Next.js + Tailwind</td>
+<td>Management dashboard, CRM, sales and finance interfaces</td>
+</tr>
+<tr>
+<td>PostgreSQL + pgvector</td>
+<td>Transactional database, company intelligence, semantic search</td>
+</tr>
+<tr>
+<td>Redis + Laravel Queues</td>
+<td>Background processing, scraper queues, events, scheduled jobs</td>
+</tr>
+<tr>
+<td>Python / Scrapy / Playwright</td>
+<td>Scraping, parsing, extraction, data processing</td>
+</tr>
+<tr>
+<td>OpenAI API / Model abstraction</td>
+<td>Reasoning, research, classification, generation, agent execution</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td>Version control, deployment, CI/CD</td>
+</tr>
+</tbody>
+</table>
+<p>The main technology decision is to keep business logic, financial records, and transaction processing in Laravel. Use Python and TypeScript where they offer advantages for scraping, data extraction, and MCP integration.</p>
+<h4 id="overall-application-layout">Overall application layout</h4>
+<pre><code class="language-text">business-development/
+│
+├── frontend/
+│   └── nextjs-dashboard/
+│
+├── backend/
+│   └── laravel-api/
+│       ├── Companies/
+│       ├── Contacts/
+│       ├── Leads/
+│       ├── CRM/
+│       ├── Opportunities/
+│       ├── Campaigns/
+│       ├── Proposals/
+│       ├── Contracts/
+│       ├── Projects/
+│       ├── Billing/
+│       ├── Collections/
+│       ├── Reconciliation/
+│       └── Analytics/
+│
+├── services/
+│   ├── scraper-service/
+│   ├── enrichment-service/
+│   ├── document-service/
+│   └── agent-orchestrator/
+│
+├── mcp/
+│   ├── acquisition-mcp/
+│   ├── contact-mcp/
+│   ├── crm-mcp/
+│   ├── communication-mcp/
+│   ├── commercial-mcp/
+│   ├── delivery-mcp/
+│   ├── finance-mcp/
+│   └── analytics-mcp/
+│
+├── infrastructure/
+│   ├── docker/
+│   ├── database/
+│   ├── queues/
+│   └── deployment/
+│
+└── documentation/
+    ├── architecture/
+    ├── api/
+    ├── database/
+    └── agent-workflows/
+</code></pre>
+<p>This is a proposed repository structure, not a requirement to create a separate repository for every service.</p>
+<h2 id="7-database-design-the-underlying-business-data-model">7. Database design: the underlying business data model</h2>
+<p>I would spend considerable time on this before implementing the agents. If the data model is wrong, every subsequent module will become harder to maintain.</p>
+<p>The database should be organized into domains.</p>
+<table>
+<thead>
+<tr>
+<th>Database domain</th>
+<th>Principal tables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity</td>
+<td>users, roles, permissions, teams</td>
+</tr>
+<tr>
+<td>Acquisition</td>
+<td>sources, scraper_jobs, raw_records, discovered_urls</td>
+</tr>
+<tr>
+<td>Intelligence</td>
+<td>companies, company_profiles, technology_signals, enrichment_records</td>
+</tr>
+<tr>
+<td>Contacts</td>
+<td>contacts, contact_methods, contact_verifications</td>
+</tr>
+<tr>
+<td>CRM</td>
+<td>leads, accounts, activities, notes, tasks</td>
+</tr>
+<tr>
+<td>Sales</td>
+<td>opportunities, pipelines, stages, deal_products</td>
+</tr>
+<tr>
+<td>Marketing</td>
+<td>campaigns, campaign_members, messages, suppressions</td>
+</tr>
+<tr>
+<td>Commercial</td>
+<td>requirements, estimates, proposals, proposal_versions</td>
+</tr>
+<tr>
+<td>Contracts</td>
+<td>contracts, contract_versions, signatures, obligations</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>projects, milestones, tasks, timesheets, expenses</td>
+</tr>
+<tr>
+<td>Finance</td>
+<td>invoices, invoice_items, payments, credit_notes</td>
+</tr>
+<tr>
+<td>Collections</td>
+<td>receivables, collection_cases, reminders, disputes</td>
+</tr>
+<tr>
+<td>Banking</td>
+<td>bank_accounts, bank_transactions, settlements, reconciliations</td>
+</tr>
+<tr>
+<td>Reporting</td>
+<td>metrics, forecasts, attribution</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>agents, agent_runs, tool_calls, approvals, evaluations</td>
+</tr>
+<tr>
+<td>Audit</td>
+<td>audit_logs, webhook_events, integration_logs</td>
+</tr>
+</tbody>
+</table>
+<h4 id="critical-relationships">Critical relationships</h4>
+<figure class="fig"><a href="business-development/critical-relationships.png" target="_blank"><img src="business-development/critical-relationships.png" alt="Critical relationships between the core business tables."></a><figcaption>Critical relationships between the core business tables. Click to open full size.</figcaption></figure>
+
+<h4 id="five-database-principles-i-would-enforce">Five database principles I would enforce</h4>
+<ol>
+<li>Every company gets a permanent internal ID.</li>
+<li>Every source record preserves its original source and retrieval date.</li>
+<li>Every commercial document is versioned.</li>
+<li>Every financial transaction has an immutable audit trail.</li>
+<li>Every AI action that changes business data records the agent, tool, inputs, result, and approval status.</li>
+</ol>
+<p>I would also design for multi-company support from day one, even if RedCloud Systems is the first tenant. That gives you the option of using the platform across your other ventures later.</p>
+<h2 id="8-automation-and-event-driven-workflows">8. Automation and event-driven workflows</h2>
+<p>The system should not rely on an agent constantly checking every database table.</p>
+<p>Use an event-driven architecture.</p>
+<p>Examples:</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Triggered actions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lead.discovered</td>
+<td>Normalize company, enqueue enrichment</td>
+</tr>
+<tr>
+<td>lead.enriched</td>
+<td>Score and qualify lead</td>
+</tr>
+<tr>
+<td>lead.qualified</td>
+<td>Create CRM task</td>
+</tr>
+<tr>
+<td>contact.identified</td>
+<td>Link decision-maker</td>
+</tr>
+<tr>
+<td>campaign.reply_received</td>
+<td>Stop applicable sequence and notify sales</td>
+</tr>
+<tr>
+<td>opportunity.created</td>
+<td>Assign sales owner</td>
+</tr>
+<tr>
+<td>meeting.completed</td>
+<td>Generate summary and action items</td>
+</tr>
+<tr>
+<td>proposal.approved</td>
+<td>Enable client submission</td>
+</tr>
+<tr>
+<td>contract.signed</td>
+<td>Create client onboarding workflow</td>
+</tr>
+<tr>
+<td>project.milestone_accepted</td>
+<td>Generate billing eligibility event</td>
+</tr>
+<tr>
+<td>invoice.issued</td>
+<td>Schedule due-date monitoring</td>
+</tr>
+<tr>
+<td>payment.received</td>
+<td>Allocate payment</td>
+</tr>
+<tr>
+<td>bank.deposit.matched</td>
+<td>Confirm settlement</td>
+</tr>
+<tr>
+<td>invoice.overdue</td>
+<td>Open collections workflow</td>
+</tr>
+<tr>
+<td>contract.renewal_due</td>
+<td>Trigger account management</td>
+</tr>
+</tbody>
+</table>
+<p>Use Laravel events and listeners for internal workflows, queues for asynchronous processing, and webhooks for external systems.</p>
+<h4 id="agent-execution-framework">Agent execution framework</h4>
+<p>Every agent execution should have:</p>
+<ul>
+<li>Unique execution ID.</li>
+<li>Tenant ID.</li>
+<li>Agent ID and version.</li>
+<li>Triggering event.</li>
+<li>Input data references.</li>
+<li>Model and token usage.</li>
+<li>Tools invoked.</li>
+<li>Execution status.</li>
+<li>Output.</li>
+<li>Error information.</li>
+<li>Human approval requirements.</li>
+<li>Execution cost.</li>
+</ul>
+<p>This will allow you to determine whether the agents are actually contributing to revenue or merely generating activity.</p>
+<h2 id="9-financial-controls-and-security">9. Financial controls and security</h2>
+<p>Because the system eventually handles client contracts, personal information, bank records, and money, security cannot be an afterthought.</p>
+<p>I would implement the following controls.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Required control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authentication</td>
+<td>OAuth 2.1 / secure session management</td>
+</tr>
+<tr>
+<td>Authorization</td>
+<td>RBAC and granular permissions</td>
+</tr>
+<tr>
+<td>Tenant separation</td>
+<td>Tenant-scoped database access</td>
+</tr>
+<tr>
+<td>Credentials</td>
+<td>Encrypted secrets vault</td>
+</tr>
+<tr>
+<td>Banking</td>
+<td>Read-only access wherever possible</td>
+</tr>
+<tr>
+<td>Payments</td>
+<td>Processor-hosted payment collection</td>
+</tr>
+<tr>
+<td>Financial records</td>
+<td>Immutable transaction history</td>
+</tr>
+<tr>
+<td>Contracts</td>
+<td>Version control and access restrictions</td>
+</tr>
+<tr>
+<td>AI agents</td>
+<td>Scoped tool permissions</td>
+</tr>
+<tr>
+<td>External communication</td>
+<td>Approval and suppression checks</td>
+</tr>
+<tr>
+<td>Scraping</td>
+<td>Source policies and access controls</td>
+</tr>
+<tr>
+<td>Audit</td>
+<td>Full action and approval history</td>
+</tr>
+<tr>
+<td>Backups</td>
+<td>Encrypted backups and recovery testing</td>
+</tr>
+</tbody>
+</table>
+<p>For financial integrity, use database transactions, idempotency keys, and webhook signature validation. An invoice must not be marked paid twice because a payment provider retries a notification.</p>
+<p>I would also separate:</p>
+<ul>
+<li>Sales permissions.</li>
+<li>Proposal approval permissions.</li>
+<li>Contract approval permissions.</li>
+<li>Invoice approval permissions.</li>
+<li>Payment and refund permissions.</li>
+<li>Bank reconciliation permissions.</li>
+</ul>
+<p>The person who can prepare an invoice should not automatically be able to change bank reconciliation records.</p>
+<h2 id="10-development-roadmap">10. Development roadmap</h2>
+<p>I would build this in six implementation phases. The objective is to get a working commercial system early, then expand it without having to rewrite the foundation.</p>
+<div class="example">
+<div class="example-tag">Roadmap</div>
+<p><strong>Implementation roadmap</strong></p>
+<p>Indicative schedule for a small, experienced development team. Actual timing depends on integrations and scope.</p>
+<h4 id="phase-1-foundation-and-crm">Phase 1 — Foundation and CRM</h4>
+<p>First deliverable</p>
+<p><strong>Weeks 1–4</strong></p>
+<ul>
+<li>Authentication and company/tenant architecture.</li>
+<li>PostgreSQL database.</li>
+<li>CRM companies, contacts, leads.</li>
+<li>Opportunity pipeline.</li>
+<li>Task and activity management.</li>
+<li>Core Next.js dashboard.</li>
+<li>Audit logs and permissions.</li>
+</ul>
+<p><strong>Exit condition:</strong> A salesperson can manage the entire prospect and opportunity lifecycle manually.</p>
+<h4 id="phase-2-scraping-and-intelligence">Phase 2 — Scraping and intelligence</h4>
+<p><strong>Weeks 5–8</strong></p>
+<ul>
+<li>Source registry.</li>
+<li>Web scraping workers.</li>
+<li>API connectors.</li>
+<li>Raw data storage.</li>
+<li>Normalization and deduplication.</li>
+<li>Company enrichment.</li>
+<li>Contact discovery.</li>
+<li>Lead scoring.</li>
+</ul>
+<p><strong>Exit condition:</strong> The system can discover, enrich, qualify, and import prospective companies.</p>
+<h4 id="phase-3-sales-automation">Phase 3 — Sales automation</h4>
+<p><strong>Weeks 9–12</strong></p>
+<ul>
+<li>Outreach engine.</li>
+<li>Email integration.</li>
+<li>Calendar integration.</li>
+<li>Campaign management.</li>
+<li>Response tracking.</li>
+<li>Agent orchestration.</li>
+<li>Follow-up automation.</li>
+</ul>
+<p><strong>Exit condition:</strong> Qualified leads can move through a controlled automated sales workflow.</p>
+<h4 id="phase-4-commercial-operations">Phase 4 — Commercial operations</h4>
+<p><strong>Weeks 13–16</strong></p>
+<ul>
+<li>Requirements management.</li>
+<li>Estimation engine.</li>
+<li>Proposal generation.</li>
+<li>Document management.</li>
+<li>Contract management.</li>
+<li>Electronic signatures.</li>
+<li>Client onboarding.</li>
+</ul>
+<p><strong>Exit condition:</strong> The platform can convert a sales opportunity into a signed client agreement.</p>
+<h4 id="phase-5-delivery-and-finance">Phase 5 — Delivery and finance</h4>
+<p><strong>Weeks 17–22</strong></p>
+<ul>
+<li>Project management integration.</li>
+<li>Timesheets and milestones.</li>
+<li>Billing engine.</li>
+<li>Invoice generation.</li>
+<li>Payment integration.</li>
+<li>Accounts receivable.</li>
+<li>Collections.</li>
+<li>Bank reconciliation.</li>
+</ul>
+<p><strong>Exit condition:</strong> A signed contract can be delivered, billed, paid, and reconciled.</p>
+<h4 id="phase-6-intelligence-and-optimization">Phase 6 — Intelligence and optimization</h4>
+<p><strong>Weeks 23–26</strong></p>
+<ul>
+<li>Client expansion agents.</li>
+<li>Advanced sales forecasting.</li>
+<li>Marketing automation.</li>
+<li>Executive dashboards.</li>
+<li>Agent performance analytics.</li>
+<li>Cost optimization.</li>
+<li>Operational testing.</li>
+</ul>
+<p><strong>Exit condition:</strong> All commercial departments operate from one integrated platform.</p>
+</div>
+<p>These are planning estimates, not a guarantee of delivery within 26 weeks. A small team of two or three developers could build a useful MVP sooner, but the complete production-grade system requires more integration, testing, and operational work.</p>
+<h2 id="11-third-party-services-and-apis-to-integrate">11. Third-party services and APIs to integrate</h2>
+<p>I would avoid reinventing services that are already available and reliable. Build your own orchestration, data model, and business logic, and use third-party providers for specialized capabilities.</p>
+<table>
+<thead>
+<tr>
+<th>Business function</th>
+<th>Candidate providers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web search</td>
+<td>Bing Search API or other licensed search providers</td>
+</tr>
+<tr>
+<td>Web scraping</td>
+<td>Scrapy, Playwright</td>
+</tr>
+<tr>
+<td>Technology detection</td>
+<td>BuiltWith, Wappalyzer</td>
+</tr>
+<tr>
+<td>Company information</td>
+<td>OpenCorporates, SEC EDGAR, Crunchbase</td>
+</tr>
+<tr>
+<td>Contact intelligence</td>
+<td>Apollo, Hunter, People Data Labs</td>
+</tr>
+<tr>
+<td>CRM</td>
+<td>Your own CRM</td>
+</tr>
+<tr>
+<td>Email</td>
+<td>Google Workspace, Microsoft 365</td>
+</tr>
+<tr>
+<td>Telephone</td>
+<td>Twilio</td>
+</tr>
+<tr>
+<td>Calendar</td>
+<td>Google Calendar, Microsoft Graph</td>
+</tr>
+<tr>
+<td>Procurement</td>
+<td>SAM.gov, state procurement APIs</td>
+</tr>
+<tr>
+<td>E-signature</td>
+<td>DocuSign, Dropbox Sign</td>
+</tr>
+<tr>
+<td>Project management</td>
+<td>Jira, GitHub, Linear</td>
+</tr>
+<tr>
+<td>Payments</td>
+<td>Stripe</td>
+</tr>
+<tr>
+<td>Accounting</td>
+<td>QuickBooks, Xero</td>
+</tr>
+<tr>
+<td>Bank data</td>
+<td>Plaid, Finicity, direct bank feeds</td>
+</tr>
+<tr>
+<td>Documents</td>
+<td>S3-compatible storage</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>OpenAI API</td>
+</tr>
+</tbody>
+</table>
+<p>Provider access, pricing, geographic coverage, data licensing, and API permissions must be validated before selecting each integration.</p>
+<h2 id="12-what-the-completed-backend-should-look-like">12. What the completed backend should look like</h2>
+<p>I would create a unified dashboard with these main navigation sections.</p>
+<figure class="fig"><a href="business-development/business-development-os.JPG" target="_blank"><img src="business-development/business-development-os.JPG" alt="Business Development OS: target navigation and executive dashboard. All amounts are fictional examples."></a><figcaption>Business Development OS: target navigation and executive dashboard. All amounts are fictional examples. Click to open full size.</figcaption></figure>
+
+<h2 id="13-the-actual-implementation-priorities">13. The actual implementation priorities</h2>
+<p>There are two mistakes I would avoid:</p>
+<p>Mistake 1: Building AI agents before building the business data infrastructure.</p>
+<p>Your CRM, company records, opportunities, commercial documents, and financial records must exist first. Agents should operate on reliable business data.</p>
+<p>Mistake 2: Treating lead generation as the entire business development system.</p>
+<p>Finding thousands of leads means very little if the system cannot convert them into signed agreements, deliver profitable work, invoice clients, and collect money.</p>
+<p>My recommended implementation order is:</p>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Deliverable</th>
+<th>Importance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Database and core business architecture</td>
+<td>Critical</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CRM and sales pipeline</td>
+<td>Critical</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Web scraper and lead acquisition</td>
+<td>Critical</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Company and contact enrichment</td>
+<td>Critical</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Lead scoring and qualification</td>
+<td>High</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Outreach and communication</td>
+<td>High</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Opportunity and proposal management</td>
+<td>High</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Contracts and onboarding</td>
+<td>High</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Project delivery and billing</td>
+<td>Critical</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Payments, collections and bank reconciliation</td>
+<td>Critical</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Client expansion</td>
+<td>High</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Executive intelligence</td>
+<td>High</td>
+</tr>
+</tbody>
+</table>
+<h2 id="14-definition-of-done-what-makes-this-a-fully-operational-system">14. Definition of done: what makes this a fully operational system?</h2>
+<p>I would use the following acceptance criteria rather than declaring the project complete when the dashboard looks finished.</p>
+<h3 id="operational-acceptance-checklist">Operational acceptance checklist</h3>
+<p>Implementation progress: <strong>0/29</strong></p>
+<p><strong>Lead acquisition</strong></p>
+<ul>
+<li>Register and configure multiple data sources</li>
+<li>Run scheduled scraper jobs</li>
+<li>Store source provenance</li>
+<li>Deduplicate companies</li>
+<li>Enrich companies and contacts</li>
+<li>Score and qualify leads</li>
+</ul>
+<p><strong>CRM and sales</strong></p>
+<ul>
+<li>Maintain company and contact records</li>
+<li>Track lead ownership and activities</li>
+<li>Manage opportunities and pipeline stages</li>
+<li>Run approved outreach sequences</li>
+<li>Capture and process responses</li>
+<li>Schedule and track meetings</li>
+</ul>
+<p><strong>Commercial operations</strong></p>
+<ul>
+<li>Create estimates and proposals</li>
+<li>Version proposals and pricing</li>
+<li>Generate SOWs and contracts</li>
+<li>Capture client signatures</li>
+<li>Create client onboarding records</li>
+</ul>
+<p><strong>Delivery and finance</strong></p>
+<ul>
+<li>Create projects from signed agreements</li>
+<li>Track milestones and billable time</li>
+<li>Generate and approve invoices</li>
+<li>Collect ACH, wire or card payments</li>
+<li>Manage overdue receivables</li>
+<li>Reconcile actual bank deposits</li>
+</ul>
+<p><strong>Governance and intelligence</strong></p>
+<ul>
+<li>Maintain audit trails</li>
+<li>Enforce tenant and agent permissions</li>
+<li>Track agent costs and execution</li>
+<li>Maintain suppression and privacy controls</li>
+<li>Produce sales and financial dashboards</li>
+<li>Back up and restore operational data</li>
+</ul>
+<h2 id="15-my-final-architectural-recommendation">15. My final architectural recommendation</h2>
+<p>I would build this as a proprietary platform for RedCloud Systems, with the ability to serve multiple companies and business ventures later.</p>
+<p>The recommended foundation remains:</p>
+<ul>
+<li>Laravel as the core business backend.</li>
+<li>PostgreSQL as the primary business database.</li>
+<li>Next.js as the management interface.</li>
+<li>Python for scraping and specialized data extraction.</li>
+<li>TypeScript/Python for MCP integrations.</li>
+<li>Redis and queues for asynchronous operations.</li>
+<li>OpenAI API for agent intelligence.</li>
+<li>A dedicated accounting and banking integration layer.</li>
+</ul>
+<p>This preserves the Laravel-centered development approach while making the AI and data acquisition components independently scalable.</p>
+<p>One additional strategic decision: Design the platform so that every stage is usable without AI. A human should be able to create a lead, manage a deal, prepare an invoice, and reconcile a payment manually. AI should accelerate and automate the processes, not become a single point of failure.</p>
+<p>The result is a system that can operate as your company's internal business development department and, eventually, become a product in its own right.</p>
+<p>My recommended next deliverable is a technical implementation specification containing the complete PostgreSQL schema, Laravel module structure, API endpoints, scraper architecture, MCP tool contracts, agent definitions, event catalog, and development tickets. That would turn this blueprint into an executable software development project.</p>
+</article>
+</body>
+</html>

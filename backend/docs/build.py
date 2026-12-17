@@ -5,9 +5,11 @@ Needs: pip install markdown
 
 Add a new Markdown doc to SOURCES, then list its HTML page in index.html (GROUPS).
 """
+import re
 from pathlib import Path
 
 import markdown
+
 
 DOCS = Path(__file__).resolve().parent
 BACKEND = DOCS.parent
@@ -15,7 +17,11 @@ BACKEND = DOCS.parent
 # (source markdown, output html, page title)
 SOURCES = [
     (BACKEND / "PLAN.md", DOCS / "plan.html", "Platform plan"),
+    (DOCS / "business-development" / "business-development.md", DOCS / "business-development.html", "Business development"),
+    (DOCS / "agentic-development" / "agentic-development.md", DOCS / "agentic-development.html", "Agentic development"),
+    (DOCS / "recurring-revenue" / "recurring-revenue.md", DOCS / "recurring-revenue.html", "Recurring revenue strategy"),
 ]
+
 
 TEMPLATE = """<!doctype html>
 <html lang="en">
@@ -43,6 +49,15 @@ TEMPLATE = """<!doctype html>
   blockquote {{ margin:16px 0; padding:8px 16px; border-left:3px solid var(--brand); background:#fdecee; }}
   hr {{ border:0; border-top:1px solid var(--line); margin:32px 0; }}
   li {{ margin:3px 0; }}
+  figure.fig {{ margin:18px 0 26px; border:1px solid var(--line); border-radius:12px; padding:12px; background:#fcfdfe; overflow-x:auto; }}
+  figure.fig svg {{ display:block; width:100%; min-width:760px; height:auto; }}
+  figure.fig img {{ display:block; max-width:100%; max-height:1100px; margin:0 auto; }}
+  figure.wide img {{ max-width:none; max-height:none; height:420px; width:auto; margin:0; }}
+  .example {{ position:relative; margin:22px 0 26px; padding:22px 22px 8px; border:1px solid #bcd3e0; border-left:4px solid var(--link); border-radius:12px; background:#f5f9fc; }}
+  .example table {{ background:#fff; }}
+  .example h4 {{ color:var(--navy); margin:20px 0 6px; }}
+  .example-tag {{ position:absolute; top:-11px; left:16px; background:var(--link); color:#fff; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:2px 9px; border-radius:999px; }}
+  figcaption {{ font-size:13px; color:var(--muted); margin-top:8px; }}
 </style>
 </head>
 <body>
@@ -59,7 +74,7 @@ def main() -> None:
     for src, out, title in SOURCES:
         html = markdown.markdown(
             src.read_text(encoding="utf-8"),
-            extensions=["tables", "fenced_code", "sane_lists", "toc"],
+            extensions=["tables", "fenced_code", "sane_lists", "toc", "md_in_html"],
         )
         rel = src.relative_to(BACKEND.parent).as_posix()
         out.write_text(TEMPLATE.format(title=title, src=rel, body=html), encoding="utf-8")
