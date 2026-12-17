@@ -18,6 +18,7 @@ BACKEND = DOCS.parent
 SOURCES = [
     (BACKEND / "DEVELOPMENT.md", DOCS / "development.html", "Development"),
     (BACKEND / "PLAN.md", DOCS / "plan.html", "Platform plan"),
+    (BACKEND.parent / "frontend" / "FRONTEND.md", DOCS / "frontend.html", "Frontend"),
     (DOCS / "business-development" / "business-development.md", DOCS / "business-development.html", "Business development"),
     (DOCS / "agentic-development" / "agentic-development.md", DOCS / "agentic-development.html", "Agentic development"),
     (DOCS / "recurring-revenue" / "recurring-revenue.md", DOCS / "recurring-revenue.html", "Recurring revenue strategy"),

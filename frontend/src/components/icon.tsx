@@ -29,6 +29,19 @@ import {
   Users,
   UtensilsCrossed,
   Wrench,
+  BadgeCheck,
+  Bell,
+  BookOpen,
+  FileText,
+  Gauge,
+  Globe,
+  Headphones,
+  Lock,
+  Phone,
+  PiggyBank,
+  RefreshCw,
+  Search,
+  Zap,
   type LucideIcon,
 } from "lucide-react";
 
@@ -37,6 +50,7 @@ const icons: Record<string, LucideIcon> = {
   Code2, Compass, Cpu, Database, Factory, GraduationCap, HeartHandshake, Landmark,
   LifeBuoy, Megaphone, PenTool, Rocket, Settings, ShieldCheck, Sparkles, Stethoscope,
   Target, Trophy, Truck, Users, UtensilsCrossed, Wrench,
+  BadgeCheck, Bell, BookOpen, FileText, Gauge, Globe, Headphones, Lock, Phone, PiggyBank, RefreshCw, Search, Zap,
 };
 
 export function Icon({ name, className }: { name: string; className?: string }) {

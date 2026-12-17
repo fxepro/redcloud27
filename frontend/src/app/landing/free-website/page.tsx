@@ -14,8 +14,9 @@ import {
 import { LeadForm } from "@/components/lead-form";
 import { CampaignHero } from "@/components/decorative";
 import { StepGrid } from "@/components/step-grid";
+import { pageName } from "@/lib/page-names";
 export const metadata: Metadata = {
-  title: "Free Business Website",
+  title: pageName("/landing/free-website", "Free Business Website"),
   description:
     "Get a professional business website at no cost. Contact form, mobile design, Google Maps, and basic SEO included. Pay only if you need advanced features.",
 };
@@ -77,7 +78,7 @@ export default function FreeWebsitePage() {
         <div className="container relative grid items-center gap-16 py-28 lg:grid-cols-2 lg:gap-20 lg:py-36">
           {/* Left — headline */}
           <div>
-            <p className="eyebrow">Free Business Website Initiative</p>
+            <p className="eyebrow">{pageName("/landing/free-website", "Free Business Website Initiative")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
               Get Your Business Online{" "}
               <span className="text-brand-600">This Week. Free.</span>

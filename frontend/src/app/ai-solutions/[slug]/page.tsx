@@ -9,6 +9,7 @@ import { AiUseCases } from "@/components/ai-use-cases";
 import { LatestArticles } from "@/components/latest-articles";
 import { CtaBanner } from "@/components/cta";
 import { getAiSolution, getAiSolutions, getPosts } from "@/lib/api";
+import { pageName, shortName } from "@/lib/page-names";
 
 export async function generateStaticParams() {
   return (await getAiSolutions()).map((a) => ({ slug: a.slug }));
@@ -22,7 +23,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const item = await getAiSolution(slug);
   if (!item) return {};
-  return { title: item.title, description: item.tagline ?? item.excerpt };
+  return { title: pageName(`/ai-solutions/${item.slug}`, item.title), description: item.tagline ?? item.excerpt };
 }
 
 export default async function AiDetail({
@@ -39,9 +40,9 @@ export default async function AiDetail({
     <>
       <PageBanner
         icon="Cpu"
-        title={item.title}
+        title={pageName(`/ai-solutions/${item.slug}`, item.title)}
         tagline={item.tagline ?? item.excerpt}
-        breadcrumbs={[{ label: "AI Solutions", href: "/ai-solutions" }, { label: item.title }]}
+        breadcrumbs={[{ label: "AI Solutions", href: "/ai-solutions" }, { label: shortName(`/ai-solutions/${item.slug}`, item.title) }]}
         cta={{ label: "Book a free demo", href: "/free-demo", icon: <ArrowRight className="h-4 w-4" /> }}
         tone="light"
       />

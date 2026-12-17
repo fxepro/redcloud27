@@ -17,7 +17,7 @@ const landingPrograms = [
   { href: "/landing/ai-voice", title: "AI Voice Agents", summary: "An AI receptionist that answers every call, schedules appointments, and qualifies leads 24/7. Never miss a lead again." },
   { href: "/landing/ai-workforce", title: "AI Workforce Program", summary: "Deploy AI employees that work 24/7 so your team can focus on growth. Free AI workflow assessment. No obligation." },
   { href: "/landing/automation", title: "Business Automation Program", summary: "Eliminate repetitive manual work across your business. Automate workflows, reduce errors, and free your team for work that matters." },
-  { href: "/landing/care-growth", title: "Website Care & Growth Plan", summary: "Your outsourced web team. Monthly plans covering updates, security monitoring, backups, SEO improvements, performance monitoring, and content updates." },
+  { href: "/landing/care-growth", title: "Website Care & Growth Plan", summary: "Your dedicated web team. Monthly plans covering updates, security monitoring, backups, SEO improvements, performance monitoring, and content updates." },
   { href: "/landing/cloud-cost", title: "Cloud Cost Reduction Program", summary: "Cut your AWS bill by up to 80% without breaking your application. Free cloud cost audit. No obligation." },
   { href: "/landing/executive-intelligence", title: "Executive Intelligence Program", summary: "AI-powered research and monitoring that delivers executive-grade intelligence daily \u2014 without an analyst on staff." },
   { href: "/landing/free-audit", title: "Free Digital Audit", summary: "Uncover hidden performance, SEO, security, and cost issues in your business. Free 10\u201315 page report with actionable recommendations. No obligation." },

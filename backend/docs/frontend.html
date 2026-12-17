@@ -1,0 +1,1495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontend · Redcloud Platform docs</title>
+<style>
+  :root { --text:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#fff; --soft:#f1f5f9; --navy:#1d3557; --brand:#dc2836; --link:#457b9d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  article { max-width:960px; margin:0 auto; padding:40px 32px 80px; }
+  .src { font-size:12px; color:var(--muted); margin-bottom:24px; }
+  h1, h2, h3 { color:var(--navy); letter-spacing:-0.02em; line-height:1.25; }
+  h1 { font-size:32px; margin:0 0 12px; }
+  h2 { font-size:23px; margin:44px 0 12px; padding-top:20px; border-top:1px solid var(--line); }
+  h3 { font-size:18px; margin:30px 0 8px; }
+  a { color:var(--link); }
+  code { font:13px/1.4 ui-monospace, "Cascadia Code", Consolas, monospace; background:var(--soft); padding:2px 5px; border-radius:4px; }
+  pre { background:#0f172a; color:#e2e8f0; padding:16px 18px; border-radius:10px; overflow-x:auto; }
+  pre code { background:none; padding:0; color:inherit; }
+  table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:14px; }
+  th, td { text-align:left; vertical-align:top; padding:9px 12px; border-bottom:1px solid var(--line); }
+  th { background:var(--soft); color:var(--navy); font-weight:600; }
+  blockquote { margin:16px 0; padding:8px 16px; border-left:3px solid var(--brand); background:#fdecee; }
+  hr { border:0; border-top:1px solid var(--line); margin:32px 0; }
+  li { margin:3px 0; }
+  figure.fig { margin:18px 0 26px; border:1px solid var(--line); border-radius:12px; padding:12px; background:#fcfdfe; overflow-x:auto; }
+  figure.fig svg { display:block; width:100%; min-width:760px; height:auto; }
+  figure.fig img { display:block; max-width:100%; max-height:1100px; margin:0 auto; }
+  figure.ref img { max-height:460px; }
+  figure.wide img { max-width:none; max-height:none; height:420px; width:auto; margin:0; }
+  .example { position:relative; margin:22px 0 26px; padding:22px 22px 8px; border:1px solid #bcd3e0; border-left:4px solid var(--link); border-radius:12px; background:#f5f9fc; }
+  .example table { background:#fff; }
+  .example h4 { color:var(--navy); margin:20px 0 6px; }
+  .example-tag { position:absolute; top:-11px; left:16px; background:var(--link); color:#fff; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:2px 9px; border-radius:999px; }
+  article.wide { max-width:1500px; }
+  td.prog { white-space:nowrap; width:190px; }
+  .pct { font-size:13px; font-weight:600; color:var(--navy); }
+  .bar { display:inline-block; width:120px; height:8px; border-radius:4px; background:var(--soft); vertical-align:middle; margin-right:8px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:#16a34a; }
+  figcaption { font-size:13px; color:var(--muted); margin-top:8px; }
+</style>
+</head>
+<body>
+<article class="wide">
+<div class="src">Generated from <code>frontend/FRONTEND.md</code> — edit the Markdown, then run <code>python backend/docs/build.py</code>.</div>
+<h1 id="frontend">Frontend</h1>
+<p>The plan to reposition redcloudsystems.com from a custom software development company to a
+<strong>technology services company</strong>: one that runs and protects a client's technology every month,
+with custom development as one of several lines of business.</p>
+<ul>
+<li><strong>Source:</strong> <a href="recurring-revenue.html">Recurring revenue strategy</a>, Part I section 4 (sell outcomes)
+  and Part IV (what to change on the website).</li>
+<li><strong>Scope:</strong> wording, menus, page sections and offers on the pages that exist today.
+  <strong>No pages are created or deleted.</strong> Every URL stays as it is.</li>
+<li><strong>Folder:</strong> this work happens in <code>C:\AIProjects\redcloud27</code>. The previous version stays untouched
+  in <code>C:\AIProjects\redcloud26</code>.</li>
+<li><strong>Progress:</strong> each task has a percentage; phases and the overall figure are averaged
+  automatically. Edit <code>frontend/FRONTEND.md</code>, then run <code>python backend/docs/build.py</code>.</li>
+</ul>
+<hr />
+<h2 id="progress-at-a-glance">Progress at a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Features</th>
+<th>Progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#phase-f1-wording-rules-and-decisions">Phase F1 — Wording rules and decisions</a></td>
+<td>6</td>
+<td><span class="bar"><i style="width:67%"></i></span><b class="pct">67%</b></td>
+</tr>
+<tr>
+<td><a href="#phase-f2-home-page-and-menus">Phase F2 — Home page and menus</a></td>
+<td>10</td>
+<td><span class="bar"><i style="width:90%"></i></span><b class="pct">90%</b></td>
+</tr>
+<tr>
+<td><a href="#phase-f3-services-solutions-and-about">Phase F3 — Services, Solutions and About</a></td>
+<td>7</td>
+<td><span class="bar"><i style="width:14%"></i></span><b class="pct">14%</b></td>
+</tr>
+<tr>
+<td><a href="#phase-f4-plans-on-the-host-pages">Phase F4 — Plans on the host pages</a></td>
+<td>8</td>
+<td><span class="bar"><i style="width:12%"></i></span><b class="pct">12%</b></td>
+</tr>
+<tr>
+<td><a href="#phase-f5-ai-compliance-industries-and-landing-pages">Phase F5 — AI, compliance, industries and landing pages</a></td>
+<td>5</td>
+<td><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td><a href="#phase-f6-evidence-and-launch">Phase F6 — Evidence and launch</a></td>
+<td>4</td>
+<td><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td><strong>Overall</strong></td>
+<td><strong>40</strong></td>
+<td><span class="bar"><i style="width:38%"></i></span><b class="pct">38%</b></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-the-change-in-one-line">1. The change in one line</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Today</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What we are</td>
+<td>A software engineering and AI automation company</td>
+<td>A technology services company: your technology department, taken care of</td>
+</tr>
+<tr>
+<td>What we sell</td>
+<td>Projects</td>
+<td>Monthly plans run by AI agents through permissioned connections (MCP), checked by our engineers; projects continue</td>
+</tr>
+<tr>
+<td>How we talk</td>
+<td>Disciplines and methods ("full-lifecycle engineering", "agentic AI")</td>
+<td>Results the owner can see ("your website stays up", "every call answered")</td>
+</tr>
+<tr>
+<td>Main call to action</td>
+<td>Get a Quote</td>
+<td>See plans / Book a call; Get a Quote stays for projects</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Proposition</strong> (home page and About):</p>
+<blockquote>
+<p>Your complete technology department, without the cost of building one. Websites, security,
+cloud, AI and business software, kept running by one team for a monthly fee.</p>
+</blockquote>
+<p><strong>Direction set 2026-12-17:</strong> the business pivots to self-service plans run by AI agents
+(Recurring revenue doc). Project work stays (custom software, ERP, legacy replacement, custom AI,
+startup products, project management); everything else is re-presented as a plan the customer
+switches on. The home page leads with this:</p>
+<blockquote>
+<p><strong>Pick a plan. We run it. You run your business.</strong>
+Monthly plans that keep your website, phones, security, cloud, AI and compliance working every
+day. Our systems do the daily work; our engineers check it and stay accountable. Need something
+built? We still deliver projects.</p>
+</blockquote>
+<hr />
+<h2 id="2-wording-rules">2. Wording rules</h2>
+<ol>
+<li><strong>Lead with the result, then the method.</strong> Every headline says what changes for the customer.
+   The method goes in the body text, if at all.</li>
+<li><strong>Write for the business owner, not the IT team.</strong> If a term needs explaining, explain it in the
+   same sentence or don't use it.</li>
+<li><strong>Say "every month" where it's true.</strong> Ongoing work is described as something we keep doing, not
+   something we deliver once.</li>
+<li><strong>Numbers must be specific and checkable.</strong> No number without a label that says exactly what was
+   counted.</li>
+<li><strong>Never say "outsourced".</strong> Say what we take care of instead ("Your IT department, taken care of").</li>
+<li><strong>One reader, one action.</strong> Each section ends with one clear next step.</li>
+</ol>
+<h3 id="words-to-replace">Words to replace</h3>
+<table>
+<thead>
+<tr>
+<th>Instead of</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Managed Services</td>
+<td>Your IT department, taken care of</td>
+</tr>
+<tr>
+<td>AI Transformation</td>
+<td>AI employees for your business</td>
+</tr>
+<tr>
+<td>Cloud Infrastructure</td>
+<td>Managed cloud with monthly cost control</td>
+</tr>
+<tr>
+<td>Compliance &amp; Security</td>
+<td>Continuous security and compliance</td>
+</tr>
+<tr>
+<td>Digital Marketing</td>
+<td>Managed growth: more visitors, more leads</td>
+</tr>
+<tr>
+<td>Executive Intelligence</td>
+<td>Your business numbers, in one place</td>
+</tr>
+<tr>
+<td>Custom Software Development</td>
+<td>Software built for how you work</td>
+</tr>
+<tr>
+<td>Agentic AI workflows</td>
+<td>AI that completes tasks from start to finish</td>
+</tr>
+<tr>
+<td>Full-lifecycle engineering</td>
+<td>We build it, run it and keep improving it</td>
+</tr>
+<tr>
+<td>Digital modernization</td>
+<td>Replace slow, outdated systems</td>
+</tr>
+<tr>
+<td>Proactive monitoring</td>
+<td>We spot problems before you do</td>
+</tr>
+<tr>
+<td>MDR / SOC / FinOps / DevSecOps</td>
+<td>Only on detail pages, after a plain-English explanation</td>
+</tr>
+</tbody>
+</table>
+<p>Plain phrases to use, from the strategy doc: "Someone monitoring your business systems", "Someone keeping
+your website running", "Someone protecting your company data", "Someone answering your customer
+calls" (Recurring revenue strategy, section 4).</p>
+<hr />
+<h2 id="3-menu-five-divisions-on-existing-pages">3. Menu: five divisions on existing pages</h2>
+<p>The doc recommends five commercial divisions. They become the main menu; each item links to a page
+that already exists.</p>
+<table>
+<thead>
+<tr>
+<th>Division</th>
+<th>Menu item</th>
+<th>Existing page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Digital</strong></td>
+<td>Website care plan</td>
+<td><code>/landing/care-growth</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Faster website</td>
+<td><code>/landing/performance</code></td>
+</tr>
+<tr>
+<td></td>
+<td>WordPress care and rebuilds</td>
+<td><code>/landing/wordpress</code></td>
+</tr>
+<tr>
+<td></td>
+<td>More visitors and leads (SEO, ads)</td>
+<td><code>/services/digital-marketing</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Content every week</td>
+<td><code>/landing/ai-content</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Free website check</td>
+<td><code>/landing/free-audit</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Free website offer</td>
+<td><code>/landing/free-website</code></td>
+</tr>
+<tr>
+<td><strong>Managed IT &amp; Security</strong></td>
+<td>Your IT department, taken care of</td>
+<td><code>/services/ongoing-support</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Managed cloud</td>
+<td><code>/services/cloud-infrastructure</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Lower cloud bills</td>
+<td><code>/landing/cloud-cost</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Find your security gaps</td>
+<td><code>/landing/security-assessments</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Stay compliant every month</td>
+<td><code>/landing/ongoing-compliance-support</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Policies written for you</td>
+<td><code>/landing/policy-documentation</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Compliance programs (HIPAA, SOC 2, ISO 27001, PCI DSS, NIST, CMMC)</td>
+<td><code>/compliance</code> and its 6 pages</td>
+</tr>
+<tr>
+<td><strong>AI</strong></td>
+<td>AI receptionist</td>
+<td><code>/landing/ai-voice</code></td>
+</tr>
+<tr>
+<td></td>
+<td>AI customer support</td>
+<td><code>/landing/ai-customer-service</code></td>
+</tr>
+<tr>
+<td></td>
+<td>AI sales assistant</td>
+<td><code>/landing/ai-sales</code></td>
+</tr>
+<tr>
+<td></td>
+<td>AI employees</td>
+<td><code>/landing/ai-workforce</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Answers from your business data</td>
+<td><code>/landing/ai-operations</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Answers from your documents</td>
+<td><code>/landing/ai-knowledge</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Automate repetitive work</td>
+<td><code>/landing/automation</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Regulation alerts</td>
+<td><code>/landing/ai-compliance</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Custom AI</td>
+<td><code>/ai-development</code></td>
+</tr>
+<tr>
+<td></td>
+<td>AI by industry</td>
+<td><code>/ai-solutions</code> and its 12 pages</td>
+</tr>
+<tr>
+<td><strong>Enterprise</strong></td>
+<td>Software built for how you work</td>
+<td><code>/services/custom-software-development</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Business systems (ERP)</td>
+<td><code>/services/erp-implementation</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Replace outdated systems</td>
+<td><code>/landing/legacy</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Your business numbers in one place</td>
+<td><code>/services/executive-intelligence</code>, <code>/landing/executive-intelligence</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Launch a startup product</td>
+<td><code>/landing/startup-mvp</code></td>
+</tr>
+<tr>
+<td><strong>Industries</strong></td>
+<td>12 industries</td>
+<td><code>/industries</code> and its 12 pages</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Solutions</strong> pages (<code>/solutions</code> and 9 pages) are already written around goals (cut costs,
+grow revenue, reduce risk). They become a <strong>Results</strong> menu, or move to the footer; see decisions.
+Portfolio, Blog and About move to the top bar and footer.</p>
+<p><strong>Gaps with no page:</strong> Backup, Microsoft 365 / Google Workspace, help desk and endpoint management
+from the doc's Managed Technology list. Since no pages are created, they are covered as sections on
+<code>/services/ongoing-support</code>.</p>
+<hr />
+<h2 id="4-monthly-plans-on-existing-pages">4. Monthly plans on existing pages</h2>
+<p>The doc's six flagship subscriptions, each hosted on the closest existing page.</p>
+<table>
+<thead>
+<tr>
+<th>Plan (from the doc)</th>
+<th>Doc price range</th>
+<th>Host page</th>
+<th>Fit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digital Care</td>
+<td>$49–$199/mo</td>
+<td><code>/landing/care-growth</code></td>
+<td>Good; page already has plans and pricing</td>
+</tr>
+<tr>
+<td>AI Reception</td>
+<td>$99–$399/mo</td>
+<td><code>/landing/ai-voice</code></td>
+<td>Good</td>
+</tr>
+<tr>
+<td>Business Shield</td>
+<td>$99–$499/mo</td>
+<td><code>/services/ongoing-support</code></td>
+<td>Partial; security section to add</td>
+</tr>
+<tr>
+<td>CloudOps</td>
+<td>$199–$999/mo</td>
+<td><code>/services/cloud-infrastructure</code></td>
+<td>Good</td>
+</tr>
+<tr>
+<td>AI Operations (monitoring AI agents)</td>
+<td>$199–$1,000/mo</td>
+<td><code>/ai-development</code> (#automation section)</td>
+<td>Partial; <code>/landing/ai-operations</code> means something else today</td>
+</tr>
+<tr>
+<td>Compliance Operations</td>
+<td>$299–$1,500+/mo</td>
+<td><code>/landing/ongoing-compliance-support</code></td>
+<td>Good</td>
+</tr>
+</tbody>
+</table>
+<p>The doc calls these prices "initial hypotheses". <strong>No price is published until you approve it.</strong>
+Each plan section shows: who it's for, what's included every month, the price (or "from"), and one
+button. Self-service checkout and the customer portal need the platform (backend phases 6 and 7),
+so for now the button books a call or opens the quote form with the plan pre-selected.</p>
+<hr />
+<h2 id="5-page-names-today-and-results-oriented">5. Page names: today and results-oriented</h2>
+<p>Every page from Services through Compliance, in the order of the old menu, with the client-facing
+name it gets when the page is rewritten. Each page is listed once, under the first menu it appeared in.
+URLs do not change. The new name is the page title, menu label and main heading; the page body is
+rewritten in Phases F3 and F5.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Page</th>
+<th>Current name</th>
+<th>New name</th>
+<th>Division</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td><strong>Services</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>/services</code></td>
+<td>Services</td>
+<td>What we take care of for you</td>
+<td>All</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>/services/ai-transformation</code></td>
+<td>AI Transformation</td>
+<td>AI employees for your business</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>/landing/ai-workforce</code></td>
+<td>AI Workforce Program</td>
+<td>AI employees that take repetitive work off your team</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>/landing/ai-operations</code></td>
+<td>AI Operations Center</td>
+<td>Answers from your business data</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>/landing/ai-knowledge</code></td>
+<td>AI Knowledge Assistant</td>
+<td>Answers from your documents in seconds</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>/landing/automation</code></td>
+<td>Business Automation Program</td>
+<td>Automate repetitive work</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>/landing/ai-voice</code></td>
+<td>AI Voice Agents</td>
+<td>AI receptionist: every call answered</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>/landing/ai-customer-service</code></td>
+<td>AI Customer Service Program</td>
+<td>AI customer support, day and night</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>/services/compliance-security</code></td>
+<td>Compliance &amp; Security</td>
+<td>Continuous security and compliance</td>
+<td>Managed IT &amp; Security</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>/services/cloud-infrastructure</code></td>
+<td>Cloud &amp; Infrastructure</td>
+<td>Managed cloud with monthly cost control</td>
+<td>Managed IT &amp; Security</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>/landing/cloud-cost</code></td>
+<td>Cloud Cost Reduction Program</td>
+<td>Lower cloud bills</td>
+<td>Managed IT &amp; Security</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>/landing/legacy</code></td>
+<td>Legacy Application Modernization Program</td>
+<td>Replace outdated systems without disruption</td>
+<td>Enterprise</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>/landing/performance</code></td>
+<td>Performance Optimization Program</td>
+<td>Faster website and applications</td>
+<td>Digital</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>/landing/free-audit</code></td>
+<td>Free Digital Audit</td>
+<td>Free website check</td>
+<td>Digital</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>/services/custom-software-development</code></td>
+<td>Custom Software Development</td>
+<td>Software built for how you work</td>
+<td>Enterprise</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>/services/erp-implementation</code></td>
+<td>ERP &amp; Business Systems</td>
+<td>One system for finance, operations and inventory</td>
+<td>Enterprise</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>/services/executive-intelligence</code></td>
+<td>Executive Intelligence</td>
+<td>Your business numbers in one place</td>
+<td>Enterprise</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>/landing/executive-intelligence</code></td>
+<td>Executive Intelligence Program</td>
+<td>Leadership dashboard: the whole business at a glance</td>
+<td>Enterprise</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>/landing/ai-compliance</code></td>
+<td>AI Compliance &amp; Policy Monitoring</td>
+<td>Regulation alerts: know the moment a rule changes</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>/services/digital-marketing</code></td>
+<td>Digital Marketing</td>
+<td>More visitors and leads, every month</td>
+<td>Digital</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>/services/ongoing-support</code></td>
+<td>Managed Services</td>
+<td>Your IT department, taken care of</td>
+<td>Managed IT &amp; Security</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>/landing/care-growth</code></td>
+<td>Website Care &amp; Growth Plan</td>
+<td>Website care plan: kept running, secure and growing</td>
+<td>Digital</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Industries</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>/industries</code></td>
+<td>Industries</td>
+<td>Technology services for your industry</td>
+<td>Industries</td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>/industries/not-for-profits</code></td>
+<td>Not For Profits</td>
+<td>Nonprofits: more donors, less admin</td>
+<td>Industries</td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>/industries/automotive</code></td>
+<td>Automotive</td>
+<td>Automotive: more bookings, smoother service</td>
+<td>Industries</td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>/industries/sports-management</code></td>
+<td>Sports Management</td>
+<td>Sports: clubs, events and fans run in one place</td>
+<td>Industries</td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>/industries/real-estate</code></td>
+<td>Real Estate</td>
+<td>Real estate: more leads, faster closings</td>
+<td>Industries</td>
+</tr>
+<tr>
+<td>28</td>
+<td><code>/industries/startups</code></td>
+<td>Startups</td>
+<td>Startups: from idea to paying customers</td>
+<td>Industries</td>
+</tr>
+<tr>
+<td>29</td>
+<td><code>/industries/healthcare</code></td>
+<td>Healthcare</td>
+<td>Healthcare: secure, compliant patient technology</td>
+<td>Industries</td>
+</tr>
+<tr>
+<td>30</td>
+<td><code>/industries/manufacturing</code></td>
+<td>Manufacturing</td>
+<td>Manufacturing: less downtime, better visibility</td>
+<td>Industries</td>
+</tr>
+<tr>
+<td>31</td>
+<td><code>/industries/education</code></td>
+<td>Education</td>
+<td>Education: better learning, less paperwork</td>
+<td>Industries</td>
+</tr>
+<tr>
+<td>32</td>
+<td><code>/industries/entertainment</code></td>
+<td>Entertainment</td>
+<td>Entertainment: reach and keep your audience</td>
+<td>Industries</td>
+</tr>
+<tr>
+<td>33</td>
+<td><code>/industries/hospitality</code></td>
+<td>Hospitality</td>
+<td>Hospitality: more bookings, happier guests</td>
+<td>Industries</td>
+</tr>
+<tr>
+<td>34</td>
+<td><code>/industries/logistics</code></td>
+<td>Logistics</td>
+<td>Logistics: every shipment tracked, fewer delays</td>
+<td>Industries</td>
+</tr>
+<tr>
+<td>35</td>
+<td><code>/industries/finance</code></td>
+<td>Finance</td>
+<td>Finance: secure, compliant financial systems</td>
+<td>Industries</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>AI</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>36</td>
+<td><code>/ai-development</code></td>
+<td>AI Development</td>
+<td>Custom AI, built and kept running</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>37</td>
+<td><code>/ai-solutions</code></td>
+<td>AI Solutions</td>
+<td>AI by industry: proven uses for your sector</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>38</td>
+<td><code>/ai-solutions/real-estate-ai</code></td>
+<td>Real Estate AI</td>
+<td>Real estate AI: every lead answered, showings booked</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>39</td>
+<td><code>/ai-solutions/non-for-profit-ai</code></td>
+<td>Non-Profit AI</td>
+<td>Nonprofit AI: more donors, grants found faster</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>40</td>
+<td><code>/ai-solutions/automotive-ai</code></td>
+<td>Automotive AI</td>
+<td>Automotive AI: service booked and customers answered</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>41</td>
+<td><code>/ai-solutions/healthcare-ai</code></td>
+<td>Healthcare AI</td>
+<td>Healthcare AI: faster intake, less paperwork</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>42</td>
+<td><code>/ai-solutions/manufacturing-ai</code></td>
+<td>Manufacturing AI</td>
+<td>Manufacturing AI: fewer breakdowns, fewer defects</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>43</td>
+<td><code>/ai-solutions/sports-management-ai</code></td>
+<td>Sports Management AI</td>
+<td>Sports AI: better performance, more engaged fans</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>44</td>
+<td><code>/ai-solutions/start-ups-ai</code></td>
+<td>Startups AI</td>
+<td>Startup AI: AI features in weeks, not months</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>45</td>
+<td><code>/ai-solutions/education-ai</code></td>
+<td>Education AI</td>
+<td>Education AI: tutoring and grading that save teacher time</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>46</td>
+<td><code>/ai-solutions/entertainment-ai</code></td>
+<td>Entertainment AI</td>
+<td>Entertainment AI: the right content for every viewer</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>47</td>
+<td><code>/ai-solutions/hospitality-ai</code></td>
+<td>Hospitality AI</td>
+<td>Hospitality AI: guests answered, rooms filled</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>48</td>
+<td><code>/ai-solutions/finance-ai</code></td>
+<td>Finance AI</td>
+<td>Finance AI: fraud caught, documents processed faster</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>49</td>
+<td><code>/ai-solutions/logistics-ai</code></td>
+<td>Logistics AI</td>
+<td>Logistics AI: better routes, fewer exceptions</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>50</td>
+<td><code>/landing/startup-mvp</code></td>
+<td>Startup MVP Program</td>
+<td>Launch a startup product in 30–60 days</td>
+<td>Enterprise</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Compliance</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>51</td>
+<td><code>/compliance</code></td>
+<td>Compliance Solutions</td>
+<td>Pass audits and stay compliant every month</td>
+<td>Managed IT &amp; Security</td>
+</tr>
+<tr>
+<td>52</td>
+<td><code>/compliance/hipaa</code></td>
+<td>HIPAA Readiness</td>
+<td>HIPAA: protect patient data and pass audits</td>
+<td>Managed IT &amp; Security</td>
+</tr>
+<tr>
+<td>53</td>
+<td><code>/compliance/soc2</code></td>
+<td>SOC 2 Readiness</td>
+<td>SOC 2: win customers who ask for proof of security</td>
+<td>Managed IT &amp; Security</td>
+</tr>
+<tr>
+<td>54</td>
+<td><code>/compliance/iso27001</code></td>
+<td>ISO 27001</td>
+<td>ISO 27001: security certification customers recognise</td>
+<td>Managed IT &amp; Security</td>
+</tr>
+<tr>
+<td>55</td>
+<td><code>/compliance/pci-dss</code></td>
+<td>PCI DSS Readiness</td>
+<td>PCI DSS: take card payments safely</td>
+<td>Managed IT &amp; Security</td>
+</tr>
+<tr>
+<td>56</td>
+<td><code>/compliance/nist</code></td>
+<td>NIST Framework</td>
+<td>NIST: a security program built on the standard</td>
+<td>Managed IT &amp; Security</td>
+</tr>
+<tr>
+<td>57</td>
+<td><code>/compliance/cmmc</code></td>
+<td>CMMC Readiness</td>
+<td>CMMC: keep and win defense contracts</td>
+<td>Managed IT &amp; Security</td>
+</tr>
+<tr>
+<td>58</td>
+<td><code>/landing/security-assessments</code></td>
+<td>Security Assessments</td>
+<td>Find your security gaps before someone else does</td>
+<td>Managed IT &amp; Security</td>
+</tr>
+<tr>
+<td>59</td>
+<td><code>/landing/policy-documentation</code></td>
+<td>Policy &amp; Documentation</td>
+<td>Policies written for you</td>
+<td>Managed IT &amp; Security</td>
+</tr>
+<tr>
+<td>60</td>
+<td><code>/landing/ongoing-compliance-support</code></td>
+<td>Ongoing Compliance Support</td>
+<td>Stay compliant every month</td>
+<td>Managed IT &amp; Security</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Landing pages not in the old menus</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>61</td>
+<td><code>/landing/ai-sales</code></td>
+<td>AI Sales Automation Program</td>
+<td>AI sales assistant: every lead followed up in minutes</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>62</td>
+<td><code>/landing/ai-content</code></td>
+<td>AI Content &amp; Marketing Factory</td>
+<td>Content every week, written and published for you</td>
+<td>Digital</td>
+</tr>
+<tr>
+<td>63</td>
+<td><code>/landing/wordpress</code></td>
+<td>WordPress Modernization Program</td>
+<td>WordPress care and rebuilds</td>
+<td>Digital</td>
+</tr>
+<tr>
+<td>64</td>
+<td><code>/landing/free-website</code></td>
+<td>Free Business Website</td>
+<td>Free website offer: a new site with a care plan</td>
+<td>Digital</td>
+</tr>
+</tbody>
+</table>
+<p><strong>64 pages covered</strong>: every service, industry, AI, compliance and landing page. Not in this table: Home, Solutions (shown as "Results"), Portfolio, Blog, About,
+Contact, Quote, Free demo, Appointment, legal pages.</p>
+<p><strong>Not in the new menu yet:</strong> <code>/services/ai-transformation</code> and <code>/services/compliance-security</code> are
+reachable from the Services page but have no menu item. Proposed: link them as the overview pages
+of AI and of Managed IT &amp; Security's compliance group.</p>
+<p><strong>Status:</strong> approved and applied 2026-12-17. The names live in <code>frontend/src/lib/page-names.ts</code>
+and set each page's browser title, main heading and breadcrumb; menus use the part before the colon.
+Landing pages keep their existing headline; the new name replaces the small label above it.</p>
+<p><strong>Found while applying, not yet named:</strong> two more service pages exist, built from the same data
+but not linked from any menu or the Services page: <code>/services/project-management</code> and
+<code>/services/technical-consulting</code>. They need a name, or a decision to keep them unlisted.</p>
+<hr />
+<h2 id="phase-f1-wording-rules-and-decisions">Phase F1 — Wording rules and decisions</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Notes</th>
+<th>Progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wording rules and replacement list</td>
+<td>Section 2 of this doc</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>Menu mapping to existing pages</td>
+<td>Section 3</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>Plans mapped to host pages</td>
+<td>Section 4</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>Approve the menu (five divisions)</td>
+<td>Approved 2026-12-17</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>Approve proposition, plan names and prices</td>
+<td>See open decisions</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Clarify what "250+ active customer installations" counts</td>
+<td>Customers, installs or deployments</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+</tbody>
+</table>
+<h3 id="at-the-end-of-phase-f1">At the end of Phase F1</h3>
+<table>
+<thead>
+<tr>
+<th>What should be working</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Approved proposition, menu, plan names and prices</td>
+<td>Every later change depends on them; rewriting twice wastes time.</td>
+</tr>
+<tr>
+<td>Every number on the site has a clear label</td>
+<td>Vague numbers cost trust with exactly the buyers we want.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="phase-f2-home-page-and-menus">Phase F2 — Home page and menus</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Notes</th>
+<th>Progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hero: eyebrow, headline, subtext, buttons</td>
+<td>"Pick a plan. Our agents run it." with "See the plans" + "Book a call"; side panel shows example agent work</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>Stats panel: relabelled, specific numbers</td>
+<td>After the 250+ decision</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>"What we do": replaced by the six monthly plans</td>
+<td>Data in <code>lib/plans.ts</code>; each card links to its host page; no prices</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>"How it works": pick a plan, connect tools, agents work, people stay accountable</td>
+<td>Replaces the project lifecycle steps</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>"Agents and people": limited access, approval for anything important, everything logged</td>
+<td>Replaces the AI cards section</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>"Projects": project work kept, six links incl. project management</td>
+<td>Replaces "Customer growth"; Get a Quote stays here</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>Closing call-to-action banner</td>
+<td>"Pick a plan, or tell us what to build"; See the plans + Get a Quote for a project</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>Header menu: five divisions</td>
+<td><code>components/site-header.tsx</code>, data in <code>lib/divisions.ts</code>; Contact moved to the top bar</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>Footer: same divisions; Portfolio, Blog, About</td>
+<td><code>components/site-footer.tsx</code>; Solutions shown as "Results"</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>Top bar: company links (Our work, About, Blog, Contact) and one line on monthly plans</td>
+<td><code>components/top-bar.tsx</code>; "Our technology runs your business: for less, and better"</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+</tbody>
+</table>
+<h3 id="at-the-end-of-phase-f2">At the end of Phase F2</h3>
+<table>
+<thead>
+<tr>
+<th>What should be working</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A first-time visitor understands in five seconds that we run their technology every month</td>
+<td>The home page sets the frame for every other page.</td>
+</tr>
+<tr>
+<td>The menu shows five divisions, each item a result, every link to an existing page</td>
+<td>Visitors pick by need, not by our internal service names.</td>
+</tr>
+<tr>
+<td>The main buttons lead to plans or a call, with Get a Quote kept for projects</td>
+<td>Ongoing plans become the first offer; projects still have a way in.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="phase-f3-services-solutions-and-about">Phase F3 — Services, Solutions and About</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Notes</th>
+<th>Progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apply approved page names: title, heading, breadcrumb (64 pages)</td>
+<td><code>lib/page-names.ts</code>; done 2026-12-17</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+<tr>
+<td>Services index: grouped by division, outcome titles</td>
+<td><code>/services</code>; title done</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>8 service pages: outcome headlines and "every month" wording</td>
+<td><code>lib/services-data.ts</code> and the pages</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td><code>/services/ongoing-support</code>: your IT department, taken care of, with backup, Microsoft 365 / Google Workspace, help desk and security sections</td>
+<td>Covers the pages we won't create</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Solutions index and 9 pages: results wording, link to the matching plans</td>
+<td><code>lib/solutions-detail-data.ts</code></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>About: technology services company story, proposition, evidence</td>
+<td><code>/about</code></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Page titles and descriptions for search (metadata) on every page changed</td>
+<td>SEO keeps up with the new wording</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+</tbody>
+</table>
+<h3 id="at-the-end-of-phase-f3">At the end of Phase F3</h3>
+<table>
+<thead>
+<tr>
+<th>What should be working</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every service and solution page opens with the result, then the method</td>
+<td>Same message whichever page a visitor lands on from search.</td>
+</tr>
+<tr>
+<td>Ongoing-support reads as a complete IT department, taken care of</td>
+<td>It carries the services that have no page of their own.</td>
+</tr>
+<tr>
+<td>Search titles and descriptions match the new wording</td>
+<td>Old titles would keep attracting the old kind of enquiry.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="phase-f4-plans-on-the-host-pages">Phase F4 — Plans on the host pages</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Notes</th>
+<th>Progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digital Care plan on <code>/landing/care-growth</code></td>
+<td>Align with existing pricing table</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>AI Reception plan on <code>/landing/ai-voice</code></td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Business Shield plan on <code>/services/ongoing-support</code></td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>CloudOps plan on <code>/services/cloud-infrastructure</code></td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>AI Operations plan on <code>/ai-development</code></td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Compliance Operations plan on <code>/landing/ongoing-compliance-support</code></td>
+<td></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Quote form: plan choice pre-selected from the button</td>
+<td><code>/quote</code></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>"One customer, several plans" note on the home page</td>
+<td>Plans section: "add more to the same account"</td>
+<td class="prog"><span class="bar"><i style="width:100%"></i></span><b class="pct">100%</b></td>
+</tr>
+</tbody>
+</table>
+<h3 id="at-the-end-of-phase-f4">At the end of Phase F4</h3>
+<table>
+<thead>
+<tr>
+<th>What should be working</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Six plans, each with what's included every month, a price and one button</td>
+<td>A visitor can choose a plan without a sales meeting to explain it.</td>
+</tr>
+<tr>
+<td>The button reaches the quote form with the plan already chosen</td>
+<td>Fewer steps, and we know which plan they want.</td>
+</tr>
+<tr>
+<td>Plans link to each other</td>
+<td>One customer, several plans, is where recurring revenue grows.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="phase-f5-ai-compliance-industries-and-landing-pages">Phase F5 — AI, compliance, industries and landing pages</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Notes</th>
+<th>Progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI pages: "AI employees" framing, ongoing care of the AI after launch</td>
+<td><code>/ai-development</code>, <code>/ai-solutions</code> and 12 pages</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Compliance pages: "continuous compliance" with a monthly option</td>
+<td><code>/compliance</code> and 6 pages</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Industry pages: which plans fit each industry</td>
+<td><code>/industries</code> and 12 pages</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>21 landing pages: check against wording rules; add the matching plan</td>
+<td>Most are already result-led</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Website chat assistant knowledge updated</td>
+<td><code>lib/chat-knowledge.ts</code>; must describe plans the same way</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+</tbody>
+</table>
+<h3 id="at-the-end-of-phase-f5">At the end of Phase F5</h3>
+<table>
+<thead>
+<tr>
+<th>What should be working</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every page, including landing pages, uses the same wording and points to a plan</td>
+<td>Paid campaigns land on these pages; mixed messages lose leads.</td>
+</tr>
+<tr>
+<td>The chat assistant answers with the new positioning and plans</td>
+<td>It talks to visitors on every page; old answers would contradict the site.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="phase-f6-evidence-and-launch">Phase F6 — Evidence and launch</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Notes</th>
+<th>Progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evidence: managed websites, applications supported, integrations, cloud environments, savings</td>
+<td>Doc section 13 D; only real numbers</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Portfolio: each project shows a measurable result</td>
+<td><code>/portfolio</code></td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Full-site check: links, mobile, forms, chat</td>
+<td>Every changed page</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+<tr>
+<td>Deploy</td>
+<td>Push to main; Netlify deploys</td>
+<td class="prog"><span class="bar"><i style="width:0%"></i></span><b class="pct">0%</b></td>
+</tr>
+</tbody>
+</table>
+<h3 id="at-the-end-of-phase-f6">At the end of Phase F6</h3>
+<table>
+<thead>
+<tr>
+<th>What should be working</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claims are backed by specific numbers and real case results</td>
+<td>Buyers handing over their whole technology need proof.</td>
+</tr>
+<tr>
+<td>The new site is live with every page and form working</td>
+<td>Repositioning only counts once visitors see it.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="not-in-this-plan">Not in this plan</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Why not</th>
+<th>Where it goes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New pages for each plan or division</td>
+<td>You said no new pages</td>
+<td>Later decision</td>
+</tr>
+<tr>
+<td>Self-service checkout</td>
+<td>Needs Stripe and subscriptions in the platform</td>
+<td>Backend Phase 7</td>
+</tr>
+<tr>
+<td>Customer portal (services, invoices, tickets, reports)</td>
+<td>Needs the platform</td>
+<td>Backend Phase 6</td>
+</tr>
+<tr>
+<td>Wave 2–4 services (help desk, endpoint, SOC, FinOps, industry bundles) as products</td>
+<td>Doc's later waves</td>
+<td>After the six plans prove out</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="open-decisions">Open decisions</h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Needed by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>~~Home headline~~ Decided 2026-12-17: "Pick a plan. We run it. You run your business."</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>~~Menu: five divisions~~ Decided 2026-12-17: approved; Solutions pages listed as "Results" in the footer</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>What "250+ active customer installations" counts, and the replacement stats</td>
+<td>Phase F2</td>
+</tr>
+<tr>
+<td>Plan names (keep "RedCloud Digital Care" etc. or plain names)</td>
+<td>Phase F4</td>
+</tr>
+<tr>
+<td>Plan prices: publish, show "from", or hide</td>
+<td>Phase F4</td>
+</tr>
+<tr>
+<td>Names for <code>/services/project-management</code> and <code>/services/technical-consulting</code>, or keep them unlisted</td>
+<td>Phase F3</td>
+</tr>
+<tr>
+<td>~~Main button~~ Used both: "See the plans" first, "Book a call" second</td>
+<td>Done</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="change-log">Change log</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-17</td>
+<td>Home page toned down: headline "Pick a plan. We run it. You run your business."; "AI agents" replaced by "our systems" / "automated" throughout the home page.</td>
+</tr>
+<tr>
+<td>2026-12-17</td>
+<td>Top bar, home eyebrow and browser-tab tagline made generic (less about AI): "Our technology runs your business: for less, and better".</td>
+</tr>
+<tr>
+<td>2026-12-17</td>
+<td>Home page rebuilt around the pivot: monthly plans run by AI agents, people accountable, projects kept. Site description, top bar and closing banner updated.</td>
+</tr>
+<tr>
+<td>2026-12-17</td>
+<td>"Outsourced" removed from all wording: "Your IT department, taken care of" replaces "Your outsourced IT department".</td>
+</tr>
+<tr>
+<td>2026-12-17</td>
+<td>Page names approved and applied to all 64 pages.</td>
+</tr>
+<tr>
+<td>2026-12-17</td>
+<td>Section 5 added: current and results-oriented names for every page from Services through Compliance.</td>
+</tr>
+<tr>
+<td>2026-12-17</td>
+<td>Menu approved and built: header, footer and top bar use the five divisions.</td>
+</tr>
+<tr>
+<td>2026-12-17</td>
+<td>Doc created from the Recurring revenue strategy (sections 4, 8, 9, 12, 13) and a review of the current pages.</td>
+</tr>
+</tbody>
+</table>
+</article>
+</body>
+</html>

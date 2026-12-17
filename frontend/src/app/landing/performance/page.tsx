@@ -4,8 +4,9 @@ import { ArrowRight, CheckCircle2, AlertTriangle, Gauge, TrendingUp, DollarSign,
 import { LeadForm } from "@/components/lead-form";
 import { CampaignHero } from "@/components/decorative";
 import { StepGrid } from "@/components/step-grid";
+import { pageName } from "@/lib/page-names";
 export const metadata: Metadata = {
-  title: "Performance Optimization Program",
+  title: pageName("/landing/performance", "Performance Optimization Program"),
   description:
     "Slow applications cost you users, revenue, and search rankings. We diagnose and fix performance problems across your entire stack.",
 };
@@ -64,7 +65,7 @@ export default function PerformanceLandingPage() {
         <div className="container relative grid items-center gap-16 py-28 lg:grid-cols-2 lg:gap-20 lg:py-36">
           {/* Left */}
           <div>
-            <p className="eyebrow">Performance Optimization Program</p>
+            <p className="eyebrow">{pageName("/landing/performance", "Performance Optimization Program")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
               Every Second Your App Is Slow,{" "}
               <span className="text-brand-600">You&apos;re Losing Users and Revenue.</span>

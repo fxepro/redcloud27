@@ -22,9 +22,9 @@ export function getPageContent(slug: string): PageContent | undefined {
 
 export const site = {
   name: "Redcloud Systems",
-  tagline: "Custom software, AI automation, and engineering that ships.",
+  tagline: "Technology that runs your business, for less.",
   description:
-    "Redcloud Systems is a corporate software engineering company building custom software, AI automation, and digital products for businesses across industries.",
+    "Redcloud Systems is a technology services company. Monthly plans run by AI agents keep your website, phones, security, cloud, AI and compliance working every day, and our engineers build custom software when you need it.",
   email: "hello@redcloudsystems.com",
   /** Leave empty until there's a real number; pages hide the phone line when blank. */
   phone: "",

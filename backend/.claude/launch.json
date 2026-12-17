@@ -4,7 +4,7 @@
     {
       "name": "backend-docs",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "4200", "--directory", "C:/AIProjects/redcloud26/backend/docs"],
+      "runtimeArgs": ["C:/AIProjects/redcloud27/backend/docs/serve.py", "4200"],
       "port": 4200
     }
   ]

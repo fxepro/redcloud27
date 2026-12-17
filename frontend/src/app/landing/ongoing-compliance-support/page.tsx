@@ -16,8 +16,9 @@ import {
 import { LeadForm } from "@/components/lead-form";
 import { CampaignHero } from "@/components/decorative";
 import { StepGrid } from "@/components/step-grid";
+import { pageName } from "@/lib/page-names";
 export const metadata: Metadata = {
-  title: "Ongoing Compliance Support",
+  title: pageName("/landing/ongoing-compliance-support", "Ongoing Compliance Support"),
   description:
     "Compliance is not a project — it's a continuous program. Ongoing support for HIPAA, SOC 2, ISO 27001, PCI DSS, NIST, and CMMC to maintain audit readiness and security maturity.",
 };
@@ -125,7 +126,7 @@ export default function OngoingComplianceSupportPage() {
       <CampaignHero gradient="accent">
         <div className="container relative grid items-center gap-16 py-28 lg:grid-cols-2 lg:gap-20 lg:py-36">
           <div>
-            <p className="eyebrow">Ongoing Compliance Support</p>
+            <p className="eyebrow">{pageName("/landing/ongoing-compliance-support", "Ongoing Compliance Support")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
               Compliance Is Not A Project.{" "}
               <span className="text-accent-700">It&apos;s A Continuous Program.</span>

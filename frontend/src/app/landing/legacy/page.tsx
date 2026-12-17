@@ -4,8 +4,9 @@ import { ArrowRight, CheckCircle2, AlertTriangle, Layers, Shield, TrendingUp, Za
 import { LeadForm } from "@/components/lead-form";
 import { CampaignHero } from "@/components/decorative";
 import { StepGrid } from "@/components/step-grid";
+import { pageName } from "@/lib/page-names";
 export const metadata: Metadata = {
-  title: "Legacy Application Modernization Program",
+  title: pageName("/landing/legacy", "Legacy Application Modernization Program"),
   description:
     "Modernize outdated software without losing your data, your users, or your business continuity. Free legacy assessment.",
 };
@@ -69,7 +70,7 @@ export default function LegacyLandingPage() {
         <div className="container relative grid items-center gap-16 py-28 lg:grid-cols-2 lg:gap-20 lg:py-36">
           {/* Left */}
           <div>
-            <p className="eyebrow">Legacy Application Modernization Program</p>
+            <p className="eyebrow">{pageName("/landing/legacy", "Legacy Application Modernization Program")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
               Modernize Outdated Software Without Losing Your{" "}
               <span className="text-brand-600">Data, Your Users, or Your Business.</span>

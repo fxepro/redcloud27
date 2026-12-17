@@ -8,6 +8,7 @@ import { MediaSplit } from "@/components/media-split";
 import { CoreServices } from "@/components/offerings";
 import { CtaBanner } from "@/components/cta";
 import { compliancePrograms, getComplianceProgram } from "@/lib/compliance-data";
+import { pageName, shortName } from "@/lib/page-names";
 
 export function generateStaticParams() {
   return compliancePrograms.map((p) => ({ slug: p.slug }));
@@ -21,7 +22,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const program = getComplianceProgram(slug);
   if (!program) return {};
-  return { title: program.title, description: program.tagline };
+  return { title: pageName(`/compliance/${program.slug}`, program.title), description: program.tagline };
 }
 
 export default async function ComplianceDetail({
@@ -38,11 +39,11 @@ export default async function ComplianceDetail({
       {/* Banner — light tone: second-level page */}
       <PageBanner
         icon={program.icon}
-        title={program.title}
+        title={pageName(`/compliance/${program.slug}`, program.title)}
         tagline={program.tagline}
         breadcrumbs={[
           { label: "Compliance", href: "/compliance" },
-          { label: program.title },
+          { label: shortName(`/compliance/${program.slug}`, program.title) },
         ]}
         cta={{
           label: program.ctaLabel,

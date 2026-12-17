@@ -14,8 +14,9 @@ import {
 import { LeadForm } from "@/components/lead-form";
 import { CampaignHero } from "@/components/decorative";
 import { StepGrid } from "@/components/step-grid";
+import { pageName } from "@/lib/page-names";
 export const metadata: Metadata = {
-  title: "AI Content & Marketing Factory",
+  title: pageName("/landing/ai-content", "AI Content & Marketing Factory"),
   description:
     "Generate blog posts, newsletters, social media, and more at scale. AI-powered content creation with a Research → Draft → Review → Publish workflow — largely automated.",
 };
@@ -89,7 +90,7 @@ export default function AIContentPage() {
         <div className="container relative grid items-center gap-16 py-28 lg:grid-cols-2 lg:gap-20 lg:py-36">
           {/* Left — headline */}
           <div>
-            <p className="eyebrow">AI Content & Marketing Factory</p>
+            <p className="eyebrow">{pageName("/landing/ai-content", "AI Content & Marketing Factory")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
               Publish More.{" "}
               <span className="text-brand-600">Write Less.</span>

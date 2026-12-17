@@ -9,9 +9,10 @@ import { SectionHeading } from "@/components/section";
 import { CtaBanner } from "@/components/cta";
 import { LeadForm } from "@/components/lead-form";
 import type { ServiceOffering } from "@/lib/types";
+import { pageName } from "@/lib/page-names";
 
 export const metadata: Metadata = {
-  title: "Compliance Solutions",
+  title: pageName("/compliance", "Compliance Solutions"),
   description:
     "Reduce risk, improve security, and prepare for audits. HIPAA, SOC 2, ISO 27001, PCI DSS, NIST, and CMMC readiness programs plus AI-powered compliance automation.",
 };
@@ -176,7 +177,7 @@ export default function CompliancePage() {
     <>
       <PageBanner
         icon="Shield"
-        title="Compliance Solutions"
+        title={pageName("/compliance", "Compliance Solutions")}
         tagline="Reduce risk, improve security, and prepare for audits — HIPAA, SOC 2, ISO 27001, PCI DSS, NIST, and CMMC."
         breadcrumbs={[{ label: "Compliance" }]}
         cta={{ label: "Schedule Free Assessment", href: "#contact", icon: <ArrowRight className="h-4 w-4" /> }}

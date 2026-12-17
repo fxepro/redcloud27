@@ -6,9 +6,10 @@ import { SubtextBar } from "@/components/subtext-bar";
 import { CtaBanner } from "@/components/cta";
 import { Icon } from "@/components/icon";
 import { serviceCatalog } from "@/lib/services-data";
+import { pageName } from "@/lib/page-names";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: pageName("/services", "Services"),
   description:
     "AI transformation, compliance, cloud infrastructure, custom software, ERP, executive intelligence, marketing, and managed services.",
 };
@@ -18,7 +19,7 @@ export default function ServicesPage() {
     <>
       <PageBanner
         icon="Layers"
-        title="Services"
+        title={pageName("/services", "Services")}
         tagline="Eight core service lines — from AI and compliance to cloud, software, ERP, and ongoing support."
         breadcrumbs={[{ label: "Services" }]}
         cta={{ label: "Get a Quote", href: "/quote", icon: <ArrowRight className="h-4 w-4" /> }}

@@ -4,8 +4,9 @@ import { ArrowRight, CheckCircle2, AlertTriangle, TrendingUp, Target, Clock, Zap
 import { LeadForm } from "@/components/lead-form";
 import { CampaignHero } from "@/components/decorative";
 import { StepGrid } from "@/components/step-grid";
+import { pageName } from "@/lib/page-names";
 export const metadata: Metadata = {
-  title: "AI Sales Automation Program",
+  title: pageName("/landing/ai-sales", "AI Sales Automation Program"),
   description:
     "Qualify leads automatically, follow up instantly, and close more deals — without adding sales headcount. Free assessment.",
 };
@@ -71,7 +72,7 @@ export default function AiSalesLandingPage() {
         <div className="container relative grid items-center gap-16 py-28 lg:grid-cols-2 lg:gap-20 lg:py-36">
           {/* Left */}
           <div>
-            <p className="eyebrow">AI Sales Automation Program</p>
+            <p className="eyebrow">{pageName("/landing/ai-sales", "AI Sales Automation Program")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
               Qualify More Leads. Close More Deals.{" "}
               <span className="text-brand-600">Without Adding Headcount.</span>

@@ -14,8 +14,9 @@ import {
 import { LeadForm } from "@/components/lead-form";
 import { CampaignHero } from "@/components/decorative";
 import { StepGrid } from "@/components/step-grid";
+import { pageName } from "@/lib/page-names";
 export const metadata: Metadata = {
-  title: "AI Voice Agents",
+  title: pageName("/landing/ai-voice", "AI Voice Agents"),
   description:
     "An AI receptionist that answers every call, schedules appointments, and qualifies leads 24/7. Never miss a lead again.",
 };
@@ -111,7 +112,7 @@ export default function AIVoicePage() {
         <div className="container relative grid items-center gap-16 py-28 lg:grid-cols-2 lg:gap-20 lg:py-36">
           {/* Left — headline */}
           <div>
-            <p className="eyebrow">AI Voice Agents</p>
+            <p className="eyebrow">{pageName("/landing/ai-voice", "AI Voice Agents")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
               Never Miss A Lead{" "}
               <span className="text-brand-600">Again.</span>

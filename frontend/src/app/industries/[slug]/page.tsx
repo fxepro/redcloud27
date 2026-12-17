@@ -9,6 +9,7 @@ import { CoreServices } from "@/components/offerings";
 import { LatestArticles } from "@/components/latest-articles";
 import { CtaBanner } from "@/components/cta";
 import { getIndustries, getIndustry, getPosts } from "@/lib/api";
+import { pageName, shortName } from "@/lib/page-names";
 
 export async function generateStaticParams() {
   return (await getIndustries()).map((i) => ({ slug: i.slug }));
@@ -22,7 +23,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const industry = await getIndustry(slug);
   if (!industry) return {};
-  return { title: industry.title, description: industry.tagline ?? industry.excerpt };
+  return { title: pageName(`/industries/${industry.slug}`, industry.title), description: industry.tagline ?? industry.excerpt };
 }
 
 export default async function IndustryDetail({
@@ -38,9 +39,9 @@ export default async function IndustryDetail({
     <>
       <PageBanner
         icon={industry.icon}
-        title={industry.title}
+        title={pageName(`/industries/${industry.slug}`, industry.title)}
         tagline={industry.tagline ?? industry.excerpt}
-        breadcrumbs={[{ label: "Industries", href: "/industries" }, { label: industry.title }]}
+        breadcrumbs={[{ label: "Industries", href: "/industries" }, { label: shortName(`/industries/${industry.slug}`, industry.title) }]}
         cta={{ label: "Book an appointment", href: "/appointment", icon: <CalendarCheck className="h-4 w-4" /> }}
         tone="light"
       />

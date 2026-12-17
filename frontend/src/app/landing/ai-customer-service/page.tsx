@@ -4,8 +4,9 @@ import { ArrowRight, CheckCircle2, AlertTriangle, Clock, ThumbsUp, DollarSign, P
 import { LeadForm } from "@/components/lead-form";
 import { CampaignHero } from "@/components/decorative";
 import { StepGrid } from "@/components/step-grid";
+import { pageName } from "@/lib/page-names";
 export const metadata: Metadata = {
-  title: "AI Customer Service Program",
+  title: pageName("/landing/ai-customer-service", "AI Customer Service Program"),
   description:
     "Deploy AI agents that answer customer questions instantly — 24/7, across chat and voice. Free assessment. No obligation.",
 };
@@ -69,7 +70,7 @@ export default function AiCustomerServiceLandingPage() {
         <div className="container relative grid items-center gap-16 py-28 lg:grid-cols-2 lg:gap-20 lg:py-36">
           {/* Left */}
           <div>
-            <p className="eyebrow">AI Customer Service Program</p>
+            <p className="eyebrow">{pageName("/landing/ai-customer-service", "AI Customer Service Program")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
               Answer Every Customer Question Instantly —{" "}
               <span className="text-brand-600">24/7, Across Chat and Voice.</span>

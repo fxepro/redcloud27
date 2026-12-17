@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { aiSolutions, industries, site } from "@/lib/content";
-import { compliancePrograms } from "@/lib/compliance-data";
-import { serviceCatalog } from "@/lib/services-data";
+import { site } from "@/lib/content";
+import { divisions } from "@/lib/divisions";
 import { solutionDetails } from "@/lib/solutions-detail-data";
 import { Logo } from "./logo";
 
@@ -54,33 +53,28 @@ function FooterColumn({
 }
 
 const companyLinks: FooterLink[] = [
+  { label: "Our work", href: "/portfolio" },
   { label: "About", href: "/about" },
-  { label: "Portfolio", href: "/portfolio" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
   { label: "Get a Quote", href: "/quote" },
   { label: "Free Demo", href: "/free-demo" },
 ];
 
-const aiLinks: FooterLink[] = [
-  { label: "AI Development", href: "/ai-development" },
-  { label: "AI Solutions", href: "/ai-solutions" },
-  ...aiSolutions.slice(0, 3).map((a) => ({
-    label: a.title.replace(/ AI$/, ""),
-    href: `/ai-solutions/${a.slug}`,
-  })),
-];
+/** Every link in a division, in menu order. */
+function divisionLinks(title: string): { href: string; links: FooterLink[] } {
+  const d = divisions.find((x) => x.title === title)!;
+  return {
+    href: d.href,
+    links: d.groups.flatMap((g) => g.items.map((i) => ({ label: i.title, href: i.href }))),
+  };
+}
 
-const complianceLinks: FooterLink[] = [
-  ...compliancePrograms.map((p) => ({
-    label: p.title.replace(/ Readiness$/, ""),
-    href: `/compliance/${p.slug}`,
-  })),
-  { label: "AI Compliance Monitoring", href: "/landing/ai-compliance" },
-  { label: "Security Assessments", href: "/landing/security-assessments" },
-  { label: "Policy & Documentation", href: "/landing/policy-documentation" },
-  { label: "Ongoing Compliance Support", href: "/landing/ongoing-compliance-support" },
-];
+const digital = divisionLinks("Digital");
+const managed = divisionLinks("Managed IT & Security");
+const ai = divisionLinks("AI");
+const enterprise = divisionLinks("Enterprise");
+const industryLinks = divisionLinks("Industries");
 
 export function SiteFooter() {
   return (
@@ -107,48 +101,22 @@ export function SiteFooter() {
         </div>
       </div>
 
-      {/* Row 1 — solutions + services (4 columns) */}
-      <div className="container grid gap-x-8 gap-y-10 border-t border-ink-800 py-10 sm:grid-cols-2 lg:grid-cols-4">
-        <FooterColumn
-          title="Solutions"
-          overviewHref="/solutions"
-          colSpan={2}
-          links={solutionDetails.map((s) => ({
-            label: s.title,
-            href: `/solutions/${s.slug}`,
-          }))}
-        />
-        <FooterColumn
-          title="Services"
-          overviewHref="/services"
-          colSpan={2}
-          links={serviceCatalog.map((s) => ({ label: s.title, href: s.href }))}
-        />
+      {/* Row 1 — Digital · Managed IT & Security · AI */}
+      <div className="container grid gap-x-8 gap-y-10 border-t border-ink-800 py-10 sm:grid-cols-2 lg:grid-cols-5">
+        <FooterColumn title="Digital" overviewHref={digital.href} linkCols={1} links={digital.links} />
+        <FooterColumn title="Managed IT & Security" overviewHref={managed.href} colSpan={2} links={managed.links} />
+        <FooterColumn title="AI" overviewHref={ai.href} colSpan={2} links={ai.links} />
       </div>
 
-      {/* Row 2 — industries · AI · compliance (5 columns) */}
+      {/* Row 2 — Enterprise · Industries · Results */}
       <div className="container grid gap-x-8 gap-y-10 border-t border-ink-800 py-10 sm:grid-cols-2 lg:grid-cols-5">
+        <FooterColumn title="Enterprise" overviewHref={enterprise.href} linkCols={1} links={enterprise.links} />
+        <FooterColumn title="Industries" overviewHref={industryLinks.href} colSpan={2} links={industryLinks.links} />
         <FooterColumn
-          title="Industries"
-          overviewHref="/industries"
+          title="Results"
+          overviewHref="/solutions"
           colSpan={2}
-          links={industries.map((i) => ({
-            label: i.title,
-            href: `/industries/${i.slug}`,
-          }))}
-        />
-        <FooterColumn
-          title="AI"
-          overviewHref="/ai-development"
-          linkCols={1}
-          links={aiLinks}
-        />
-        <FooterColumn
-          title="Compliance"
-          overviewHref="/compliance"
-          colSpan={2}
-          linkCols={2}
-          links={complianceLinks}
+          links={solutionDetails.map((s) => ({ label: s.title, href: `/solutions/${s.slug}` }))}
         />
       </div>
 

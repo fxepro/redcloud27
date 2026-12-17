@@ -1,0 +1,28 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "backend-docs",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "C:/AIProjects/redcloud27/backend/docs/serve.py",
+        "4200"
+      ],
+      "port": 4200
+    },
+    {
+      "name": "frontend-27",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/AIProjects/redcloud27/frontend",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3027"
+      ],
+      "port": 3027
+    }
+  ]
+}

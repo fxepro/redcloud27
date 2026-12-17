@@ -4,8 +4,9 @@ import { ArrowRight, CheckCircle2, AlertTriangle, Eye, TrendingUp, Bell, BarChar
 import { LeadForm } from "@/components/lead-form";
 import { CampaignHero } from "@/components/decorative";
 import { StepGrid } from "@/components/step-grid";
+import { pageName } from "@/lib/page-names";
 export const metadata: Metadata = {
-  title: "Executive Intelligence Program",
+  title: pageName("/landing/executive-intelligence", "Executive Intelligence Program"),
   description:
     "AI-powered research and monitoring that delivers executive-grade intelligence daily — without an analyst on staff.",
 };
@@ -69,7 +70,7 @@ export default function ExecutiveIntelligenceLandingPage() {
         <div className="container relative grid items-center gap-16 py-28 lg:grid-cols-2 lg:gap-20 lg:py-36">
           {/* Left */}
           <div>
-            <p className="eyebrow">Executive Intelligence Program</p>
+            <p className="eyebrow">{pageName("/landing/executive-intelligence", "Executive Intelligence Program")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
               Know What Your Competitors Are Doing Before{" "}
               <span className="text-brand-600">They Do It to You.</span>

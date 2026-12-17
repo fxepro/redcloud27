@@ -14,10 +14,11 @@ import {
 import { LeadForm } from "@/components/lead-form";
 import { CampaignHero } from "@/components/decorative";
 import { StepGrid } from "@/components/step-grid";
+import { pageName } from "@/lib/page-names";
 export const metadata: Metadata = {
-  title: "Website Care & Growth Plan",
+  title: pageName("/landing/care-growth", "Website Care & Growth Plan"),
   description:
-    "Your outsourced web team. Monthly plans covering updates, security monitoring, backups, SEO improvements, performance monitoring, and content updates.",
+    "Your dedicated web team. Monthly plans covering updates, security monitoring, backups, SEO improvements, performance monitoring, and content updates.",
 };
 
 const services = [
@@ -97,7 +98,7 @@ const plans = [
   {
     name: "Premium",
     price: "Custom",
-    description: "Full outsourced web team for established businesses",
+    description: "A full web team for established businesses",
     includes: [
       "Everything in Growth",
       "Unlimited content updates",
@@ -137,7 +138,7 @@ export default function CareGrowthPage() {
         <div className="container relative grid items-center gap-16 py-28 lg:grid-cols-2 lg:gap-20 lg:py-36">
           {/* Left — headline */}
           <div>
-            <p className="eyebrow">Website Care & Growth Plan</p>
+            <p className="eyebrow">{pageName("/landing/care-growth", "Website Care & Growth Plan")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
               Your Website.{" "}
               <span className="text-accent-700">Professionally Managed.</span>

@@ -14,8 +14,9 @@ import {
 import { LeadForm } from "@/components/lead-form";
 import { CampaignHero } from "@/components/decorative";
 import { StepGrid } from "@/components/step-grid";
+import { pageName } from "@/lib/page-names";
 export const metadata: Metadata = {
-  title: "Security Assessments",
+  title: pageName("/landing/security-assessments", "Security Assessments"),
   description:
     "Identify risks before they become incidents. Security assessments that reveal vulnerabilities, compliance gaps, and prioritized remediation — for audits, customers, and stronger defenses.",
 };
@@ -122,7 +123,7 @@ export default function SecurityAssessmentsPage() {
       <CampaignHero gradient="ink">
         <div className="container relative grid items-center gap-16 py-28 lg:grid-cols-2 lg:gap-20 lg:py-36">
           <div>
-            <p className="eyebrow">Security Assessments</p>
+            <p className="eyebrow">{pageName("/landing/security-assessments", "Security Assessments")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
               Identify Risks{" "}
               <span className="text-accent-700">Before They Become Incidents.</span>

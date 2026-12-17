@@ -4,8 +4,9 @@ import { ArrowRight, CheckCircle2, AlertTriangle, TrendingDown, Gauge, Lock, Hea
 import { LeadForm } from "@/components/lead-form";
 import { CampaignHero } from "@/components/decorative";
 import { StepGrid } from "@/components/step-grid";
+import { pageName } from "@/lib/page-names";
 export const metadata: Metadata = {
-  title: "Cloud Cost Reduction Program",
+  title: pageName("/landing/cloud-cost", "Cloud Cost Reduction Program"),
   description:
     "Cut your AWS bill by up to 80% without breaking your application. Free cloud cost audit. No obligation.",
 };
@@ -52,7 +53,7 @@ export default function CloudCostLandingPage() {
         <div className="container relative grid items-center gap-16 py-28 lg:grid-cols-2 lg:gap-20 lg:py-36">
           {/* Left — headline + CTA */}
           <div>
-            <p className="eyebrow">Cloud Cost Reduction Program</p>
+            <p className="eyebrow">{pageName("/landing/cloud-cost", "Cloud Cost Reduction Program")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
               Cut Your AWS Bill By Up To 80% Without{" "}
               <span className="text-brand-600">Breaking Your Application.</span>

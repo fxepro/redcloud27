@@ -4,8 +4,9 @@ import { ArrowRight, CheckCircle2, AlertTriangle, Repeat, DollarSign, Shield, Tr
 import { LeadForm } from "@/components/lead-form";
 import { CampaignHero } from "@/components/decorative";
 import { StepGrid } from "@/components/step-grid";
+import { pageName } from "@/lib/page-names";
 export const metadata: Metadata = {
-  title: "Business Automation Program",
+  title: pageName("/landing/automation", "Business Automation Program"),
   description:
     "Eliminate repetitive manual work across your business. Automate workflows, reduce errors, and free your team for work that matters.",
 };
@@ -77,7 +78,7 @@ export default function AutomationLandingPage() {
         <div className="container relative grid items-center gap-16 py-28 lg:grid-cols-2 lg:gap-20 lg:py-36">
           {/* Left */}
           <div>
-            <p className="eyebrow">Business Automation Program</p>
+            <p className="eyebrow">{pageName("/landing/automation", "Business Automation Program")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
               Eliminate Repetitive Work Across Your Entire{" "}
               <span className="text-brand-600">Business.</span>

@@ -4,8 +4,9 @@ import { ArrowRight, CheckCircle2, AlertTriangle, Clock, TrendingUp, DollarSign,
 import { LeadForm } from "@/components/lead-form";
 import { CampaignHero } from "@/components/decorative";
 import { StepGrid } from "@/components/step-grid";
+import { pageName } from "@/lib/page-names";
 export const metadata: Metadata = {
-  title: "AI Workforce Program",
+  title: pageName("/landing/ai-workforce", "AI Workforce Program"),
   description:
     "Deploy AI employees that work 24/7 so your team can focus on growth. Free AI workflow assessment. No obligation.",
 };
@@ -72,7 +73,7 @@ export default function AiWorkforceLandingPage() {
         <div className="container relative grid items-center gap-16 py-28 lg:grid-cols-2 lg:gap-20 lg:py-36">
           {/* Left — headline + CTA */}
           <div>
-            <p className="eyebrow">AI Workforce Program</p>
+            <p className="eyebrow">{pageName("/landing/ai-workforce", "AI Workforce Program")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
               Deploy AI Employees That Work 24/7 So Your Team Can{" "}
               <span className="text-brand-600">Focus On Growth.</span>

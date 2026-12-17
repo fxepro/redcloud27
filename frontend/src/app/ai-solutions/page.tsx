@@ -10,9 +10,10 @@ import { AiCard } from "@/components/cards";
 import { CtaBanner } from "@/components/cta";
 import { getAiSolutions } from "@/lib/api";
 import type { ServiceOffering } from "@/lib/types";
+import { pageName } from "@/lib/page-names";
 
 export const metadata: Metadata = {
-  title: "AI Solutions",
+  title: pageName("/ai-solutions", "AI Solutions"),
   description:
     "Agentic AI and automation tailored to twelve industries — grounded in your data, integrated with your tools, and measured on real outcomes.",
 };
@@ -57,7 +58,7 @@ export default async function AiSolutionsPage() {
     <>
       <PageBanner
         icon="Cpu"
-        title="AI Solutions"
+        title={pageName("/ai-solutions", "AI Solutions")}
         tagline="AI automation tuned to the way your industry actually works."
         breadcrumbs={[{ label: "AI Solutions" }]}
         cta={{ label: "Book a free demo", href: "/free-demo", icon: <ArrowRight className="h-4 w-4" /> }}

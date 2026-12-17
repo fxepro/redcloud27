@@ -11,9 +11,10 @@ import { LatestArticles } from "@/components/latest-articles";
 import { CtaBanner } from "@/components/cta";
 import { getPosts, getAiSolutions } from "@/lib/api";
 import type { ServiceOffering } from "@/lib/types";
+import { pageName } from "@/lib/page-names";
 
 export const metadata: Metadata = {
-  title: "AI Development",
+  title: pageName("/ai-development", "AI Development"),
   description:
     "Custom AI agents, automation, and integration built into the tools you already use.",
 };
@@ -76,7 +77,7 @@ export default async function AiDevelopmentPage() {
     <>
       <PageBanner
         icon="Cpu"
-        title="AI Development"
+        title={pageName("/ai-development", "AI Development")}
         tagline="Custom AI agents and automation, built into the tools you already use."
         breadcrumbs={[{ label: "AI Development" }]}
         cta={{ label: "Book a free demo", href: "/free-demo", icon: <ArrowRight className="h-4 w-4" /> }}

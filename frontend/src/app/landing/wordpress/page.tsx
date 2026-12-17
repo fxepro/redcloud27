@@ -4,8 +4,9 @@ import { ArrowRight, CheckCircle2, AlertTriangle, TrendingUp, Shield, Zap, Dolla
 import { LeadForm } from "@/components/lead-form";
 import { CampaignHero } from "@/components/decorative";
 import { StepGrid } from "@/components/step-grid";
+import { pageName } from "@/lib/page-names";
 export const metadata: Metadata = {
-  title: "WordPress Modernization Program",
+  title: pageName("/landing/wordpress", "WordPress Modernization Program"),
   description:
     "Turn your slow, insecure WordPress website into a lightning-fast modern platform. Free assessment. No obligation.",
 };
@@ -58,7 +59,7 @@ export default function WordPressLandingPage() {
         <div className="container relative grid items-center gap-16 py-28 lg:grid-cols-2 lg:gap-20 lg:py-36">
           {/* Left — headline + CTA */}
           <div>
-            <p className="eyebrow">Website Modernization Program</p>
+            <p className="eyebrow">{pageName("/landing/wordpress", "Website Modernization Program")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
               Turn Your Slow WordPress Site Into A{" "}
               <span className="text-brand-600">Lightning-Fast Modern Platform.</span>

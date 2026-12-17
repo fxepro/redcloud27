@@ -9,6 +9,7 @@ import { CoreServices } from "@/components/offerings";
 import { LatestArticles } from "@/components/latest-articles";
 import { CtaBanner } from "@/components/cta";
 import { getService, getServices, getPosts } from "@/lib/api";
+import { pageName, shortName } from "@/lib/page-names";
 
 export async function generateStaticParams() {
   return (await getServices()).map((s) => ({ slug: s.slug }));
@@ -22,7 +23,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = await getService(slug);
   if (!service) return {};
-  return { title: service.title, description: service.tagline ?? service.excerpt };
+  return { title: pageName(`/services/${service.slug}`, service.title), description: service.tagline ?? service.excerpt };
 }
 
 export default async function ServiceDetail({
@@ -38,9 +39,9 @@ export default async function ServiceDetail({
     <>
       <PageBanner
         icon={service.icon}
-        title={service.title}
+        title={pageName(`/services/${service.slug}`, service.title)}
         tagline={service.tagline ?? service.excerpt}
-        breadcrumbs={[{ label: "Services", href: "/services" }, { label: service.title }]}
+        breadcrumbs={[{ label: "Services", href: "/services" }, { label: shortName(`/services/${service.slug}`, service.title) }]}
         cta={{ label: "Get a Quote", href: "/quote", icon: <ArrowRight className="h-4 w-4" /> }}
         tone="light"
       />

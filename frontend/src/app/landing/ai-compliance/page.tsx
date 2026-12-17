@@ -14,8 +14,9 @@ import {
 import { LeadForm } from "@/components/lead-form";
 import { CampaignHero } from "@/components/decorative";
 import { StepGrid } from "@/components/step-grid";
+import { pageName } from "@/lib/page-names";
 export const metadata: Metadata = {
-  title: "AI Compliance & Policy Monitoring",
+  title: pageName("/landing/ai-compliance", "AI Compliance & Policy Monitoring"),
   description:
     "Never miss a regulatory change. AI monitors regulations, compliance requirements, and policy changes across your industry — and alerts you the moment something affects your business.",
 };
@@ -94,7 +95,7 @@ export default function AICompliancePage() {
         <div className="container relative grid items-center gap-16 py-28 lg:grid-cols-2 lg:gap-20 lg:py-36">
           {/* Left — headline */}
           <div>
-            <p className="eyebrow">AI Compliance & Policy Monitoring</p>
+            <p className="eyebrow">{pageName("/landing/ai-compliance", "AI Compliance & Policy Monitoring")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
               Never Miss A{" "}
               <span className="text-accent-700">Regulatory Change.</span>

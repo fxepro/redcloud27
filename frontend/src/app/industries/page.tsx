@@ -4,9 +4,10 @@ import { PageBanner } from "@/components/page-banner";
 import { IndustryCard } from "@/components/cards";
 import { CtaBanner } from "@/components/cta";
 import { getIndustries } from "@/lib/api";
+import { pageName } from "@/lib/page-names";
 
 export const metadata: Metadata = {
-  title: "Industries",
+  title: pageName("/industries", "Industries"),
   description: "Software and AI expertise across 12 industries.",
 };
 
@@ -16,7 +17,7 @@ export default async function IndustriesPage() {
     <>
       <PageBanner
         icon="Globe"
-        title="Industries"
+        title={pageName("/industries", "Industries")}
         tagline="We bring patterns, compliance know-how, and integrations specific to your industry."
         breadcrumbs={[{ label: "Industries" }]}
         cta={{ label: "Get a Quote", href: "/quote", icon: <ArrowRight className="h-4 w-4" /> }}

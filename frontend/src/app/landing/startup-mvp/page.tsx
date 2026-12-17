@@ -13,8 +13,9 @@ import {
 } from "lucide-react";
 import { LeadForm } from "@/components/lead-form";
 import { CampaignHero } from "@/components/decorative";
+import { pageName } from "@/lib/page-names";
 export const metadata: Metadata = {
-  title: "Startup MVP Program",
+  title: pageName("/landing/startup-mvp", "Startup MVP Program"),
   description:
     "Launch your SaaS, marketplace, or customer portal in 30–60 days. Production-ready MVP built on Next.js, Laravel, and Railway. Validate your idea before burning your runway.",
 };
@@ -100,7 +101,7 @@ export default function StartupMVPPage() {
         <div className="container relative grid items-center gap-16 py-28 lg:grid-cols-2 lg:gap-20 lg:py-36">
           {/* Left — headline */}
           <div>
-            <p className="eyebrow">Startup MVP Program</p>
+            <p className="eyebrow">{pageName("/landing/startup-mvp", "Startup MVP Program")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
               Launch Your Product{" "}
               <span className="text-brand-600">In 30–60 Days.</span>
