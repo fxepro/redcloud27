@@ -348,6 +348,25 @@ Goal: measure, tune and harden.
 | PO Box address for CAN-SPAM footers (decision 7) | Phase 5 |
 | Free accounting tool, if any (decision 5) | After Phase 7 (deferred) |
 
+### From the Business development done checklist (section 14)
+
+Checked against PLAN.md and this tracker on 2026-12-17. Each needs a decision on whether and where
+it is built.
+
+| Decision | Checklist item | Gap | Proposed | Needed by |
+|---|---|---|---|---|
+| Reply capture: sync the sending mailbox and match each reply to its lead and campaign | Capture and process responses | Not fully covered: "stop on reply" and replies-as-leads are planned, but nothing reads the inbox | Add to Phase 5 | Phase 5 |
+| Meeting scheduling: booking link and calendar sync (Google Calendar) | Schedule and track meetings | Not fully covered: meetings are logged by hand only | Add to Phase 2 | Phase 2 |
+| Privacy requests: export or delete a person's data; retention rules for scraped data | Maintain suppression and privacy controls | Not fully covered: suppression, consent and agent data minimisation only | Add to Phase 4 | Phase 3 (scraped data is stored from then) |
+| Contact enrichment: data provider for named decision-makers (Apollo, Hunter) | Enrich companies and contacts | Not fully covered: companies are enriched from websites; contacts only Later | Keep Later, or move to Phase 3 | Phase 3 |
+| Bank deposit reconciliation (Plaid), including wires and checks | Reconcile actual bank deposits | Not fully covered: only Stripe payouts are reconciled; PLAN.md has no bank or accounting sync | Keep Later, or add to Phase 7 | Phase 7 |
+| Source registry: write into PLAN.md | Register and configure multiple data sources | Planned here (Phase 3), not in PLAN.md | Add to PLAN.md 3.2 | Phase 3 |
+| Estimation engine: write into PLAN.md | Create estimates and proposals | Planned here (Phase 7), not in PLAN.md | Add to PLAN.md 3.5 | Phase 7 |
+| Proposal and pricing versions: write into PLAN.md | Version proposals and pricing | Planned here (Phase 7), not in PLAN.md | Add to PLAN.md 3.5 | Phase 7 |
+| SOW and contract generation with e-signature: write into PLAN.md | Generate SOWs and contracts | Planned here (Phase 7); PLAN.md has only an optional contract attached to a quote | Add to PLAN.md 3.5 | Phase 7 |
+| Projects created from an accepted quote or signed agreement | Create projects from signed agreements | In PLAN.md 3.4, but no feature row here | Add a row to Phase 6, linked in Phase 7 | Phase 6 |
+| Billable time: move time tracking billing earlier | Track milestones and billable time | Time billing is in Phase 8; the checklist treats it as core | Move to Phase 6 (time entries) and Phase 7 (billing) | Phase 6 |
+
 ---
 
 ## Change log
@@ -356,3 +375,4 @@ Goal: measure, tune and harden.
 |---|---|
 | 2026-12-16 | Doc created from PLAN.md phases and the strategy doc phase tables. |
 | 2026-12-16 | Status words replaced by a progress percentage per feature; page widened. |
+| 2026-12-17 | 11 open decisions added from the Business development done checklist. |
