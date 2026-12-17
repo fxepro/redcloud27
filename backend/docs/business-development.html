@@ -2186,6 +2186,764 @@
 <p>One additional strategic decision: Design the platform so that every stage is usable without AI. A human should be able to create a lead, manage a deal, prepare an invoice, and reconcile a payment manually. AI should accelerate and automate the processes, not become a single point of failure.</p>
 <p>The result is a system that can operate as your company's internal business development department and, eventually, become a product in its own right.</p>
 <p>My recommended next deliverable is a technical implementation specification containing the complete PostgreSQL schema, Laravel module structure, API endpoints, scraper architecture, MCP tool contracts, agent definitions, event catalog, and development tickets. That would turn this blueprint into an executable software development project.</p>
+<hr />
+<h2 id="development-phase-by-line">Development phase by line</h2>
+<p>Each feature above is tagged with the phase it is built in, using the phases in the platform plan (PLAN.md section 6), not the roadmap in section 10 of this doc. Line numbers refer to <code>business-development.md</code> and shift if the text above is edited; the section number is given as well.</p>
+<p><strong>Phase key</strong></p>
+<ul>
+<li><strong>P1</strong> Foundation + leads · <strong>P2</strong> CRM core · <strong>P3</strong> Prospecting · <strong>P4</strong> Compliance · <strong>P5</strong> Campaigns · <strong>P6</strong> Client portal + projects · <strong>P7</strong> Financials · <strong>P8</strong> Polish</li>
+<li><strong>A1 / A2 / A3</strong> AI track, built alongside P2 / P3 / P4–P7</li>
+<li><strong>New</strong> not in the plan yet; the note says where it would go</li>
+<li><strong>Later</strong> after P8</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Section</th>
+<th>Feature</th>
+<th>Phase</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17</td>
+<td>1</td>
+<td>Business process flow</td>
+<td>Reference</td>
+<td></td>
+</tr>
+<tr>
+<td>34</td>
+<td>2</td>
+<td>System architecture</td>
+<td>Reference</td>
+<td></td>
+</tr>
+<tr>
+<td>54</td>
+<td>1.1</td>
+<td>Sources: search results, company websites</td>
+<td>P3</td>
+<td>Google Places scrape jobs</td>
+</tr>
+<tr>
+<td>54</td>
+<td>1.1</td>
+<td>Sources: technology intelligence (BuiltWith, Wappalyzer)</td>
+<td>P3</td>
+<td>Part of website enrichment</td>
+</tr>
+<tr>
+<td>54</td>
+<td>1.1</td>
+<td>Sources: directories, LinkedIn, procurement, startup databases, job boards, news, associations</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>73</td>
+<td>1.2</td>
+<td>Scraper architecture</td>
+<td>P3</td>
+<td></td>
+</tr>
+<tr>
+<td>79</td>
+<td>1.3 A</td>
+<td>Source registry</td>
+<td>New</td>
+<td>Add to P3</td>
+</tr>
+<tr>
+<td>79</td>
+<td>1.3 B</td>
+<td>Search and website workers</td>
+<td>P3</td>
+<td></td>
+</tr>
+<tr>
+<td>79</td>
+<td>1.3 B</td>
+<td>Directory, procurement, news, job posting and technology workers</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>79</td>
+<td>1.3 C</td>
+<td>Parsing and extraction</td>
+<td>P3</td>
+<td></td>
+</tr>
+<tr>
+<td>79</td>
+<td>1.3 D</td>
+<td>Normalisation, deduplication, source provenance</td>
+<td>P3</td>
+<td>CRM dedupe in P2</td>
+</tr>
+<tr>
+<td>160</td>
+<td>1.4</td>
+<td>Lead acquisition dashboard</td>
+<td>P3</td>
+<td></td>
+</tr>
+<tr>
+<td>181</td>
+<td>2</td>
+<td>Company data to collect</td>
+<td>P3</td>
+<td>Website enrichment</td>
+</tr>
+<tr>
+<td>196</td>
+<td>2</td>
+<td>Technology opportunity detection</td>
+<td>P3</td>
+<td></td>
+</tr>
+<tr>
+<td>220</td>
+<td>2</td>
+<td>Company Research Agent</td>
+<td>A2</td>
+<td>Account researcher</td>
+</tr>
+<tr>
+<td>263</td>
+<td>3</td>
+<td>Target positions</td>
+<td>P2</td>
+<td>Contact roles</td>
+</tr>
+<tr>
+<td>275</td>
+<td>3</td>
+<td>Contact data</td>
+<td>P2</td>
+<td></td>
+</tr>
+<tr>
+<td>292</td>
+<td>3</td>
+<td>Contact data providers (Apollo, Hunter)</td>
+<td>Later</td>
+<td>Off by default</td>
+</tr>
+<tr>
+<td>306</td>
+<td>4</td>
+<td>Lead scoring model (rules)</td>
+<td>New</td>
+<td>Add to P3; AI triage is A1</td>
+</tr>
+<tr>
+<td>361</td>
+<td>5</td>
+<td>CRM data structure</td>
+<td>P2</td>
+<td></td>
+</tr>
+<tr>
+<td>382</td>
+<td>5</td>
+<td>Sales pipeline stages</td>
+<td>P2</td>
+<td></td>
+</tr>
+<tr>
+<td>403</td>
+<td>5</td>
+<td>CRM functionality</td>
+<td>P2</td>
+<td></td>
+</tr>
+<tr>
+<td>427</td>
+<td>6</td>
+<td>Channels: email</td>
+<td>P5</td>
+<td></td>
+</tr>
+<tr>
+<td>427</td>
+<td>6</td>
+<td>Channels: LinkedIn, phone, SMS</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>438</td>
+<td>6</td>
+<td>Campaign engine</td>
+<td>P5</td>
+<td></td>
+</tr>
+<tr>
+<td>454</td>
+<td>6</td>
+<td>Outreach sequences</td>
+<td>P5</td>
+<td></td>
+</tr>
+<tr>
+<td>460</td>
+<td>6</td>
+<td>Outreach AI agent</td>
+<td>A3</td>
+<td>Every send approved</td>
+</tr>
+<tr>
+<td>476</td>
+<td>7</td>
+<td>Meeting and requirements management</td>
+<td>New</td>
+<td>Add to P2</td>
+</tr>
+<tr>
+<td>489</td>
+<td>7</td>
+<td>Discovery meeting intelligence</td>
+<td>New</td>
+<td>Add to A3</td>
+</tr>
+<tr>
+<td>512</td>
+<td>8</td>
+<td>Requirements analysis, solution design, estimation, pricing</td>
+<td>New</td>
+<td>Add to P7</td>
+</tr>
+<tr>
+<td>512</td>
+<td>8</td>
+<td>Proposal generation and versions</td>
+<td>P7</td>
+<td>Quotes with online accept</td>
+</tr>
+<tr>
+<td>595</td>
+<td>9</td>
+<td>Contracts: MSA, SOW, NDA, DPA, SLA, e-signature, renewals</td>
+<td>New</td>
+<td>Add to P7</td>
+</tr>
+<tr>
+<td>614</td>
+<td>9</td>
+<td>Client onboarding workflow</td>
+<td>P6</td>
+<td></td>
+</tr>
+<tr>
+<td>637</td>
+<td>10</td>
+<td>Project registry, tasks, milestones</td>
+<td>P6</td>
+<td></td>
+</tr>
+<tr>
+<td>637</td>
+<td>10</td>
+<td>Change management, acceptance (client sign-off)</td>
+<td>New</td>
+<td>Add to P6</td>
+</tr>
+<tr>
+<td>637</td>
+<td>10</td>
+<td>Timesheets, expense tracking</td>
+<td>P8</td>
+<td></td>
+</tr>
+<tr>
+<td>637</td>
+<td>10</td>
+<td>Resource allocation</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>637</td>
+<td>10</td>
+<td>Delivery reporting</td>
+<td>P8</td>
+<td></td>
+</tr>
+<tr>
+<td>651</td>
+<td>10</td>
+<td>Commercial delivery controls (billable, margin)</td>
+<td>P8</td>
+<td></td>
+</tr>
+<tr>
+<td>671</td>
+<td>11</td>
+<td>Invoice types</td>
+<td>P7</td>
+<td></td>
+</tr>
+<tr>
+<td>682</td>
+<td>11</td>
+<td>Invoice life cycle</td>
+<td>P7</td>
+<td></td>
+</tr>
+<tr>
+<td>690</td>
+<td>11</td>
+<td>Invoice fields</td>
+<td>P7</td>
+<td></td>
+</tr>
+<tr>
+<td>731</td>
+<td>11</td>
+<td>Payment methods (card, ACH)</td>
+<td>P7</td>
+<td>Through Stripe</td>
+</tr>
+<tr>
+<td>757</td>
+<td>12</td>
+<td>Collections workflow</td>
+<td>P7</td>
+<td></td>
+</tr>
+<tr>
+<td>761</td>
+<td>12</td>
+<td>Automated collections</td>
+<td>A3</td>
+<td>Payment chaser</td>
+</tr>
+<tr>
+<td>772</td>
+<td>12</td>
+<td>Accounts receivable aging</td>
+<td>P7</td>
+<td></td>
+</tr>
+<tr>
+<td>796</td>
+<td>13</td>
+<td>Bank integration (Plaid, bank feeds)</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>808</td>
+<td>13</td>
+<td>Reconciliation of Stripe payouts</td>
+<td>P7</td>
+<td></td>
+</tr>
+<tr>
+<td>808</td>
+<td>13</td>
+<td>Reconciliation of bank deposits</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>850</td>
+<td>14</td>
+<td>Client intelligence</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>866</td>
+<td>14</td>
+<td>Expansion opportunities</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>879</td>
+<td>14</td>
+<td>Account health score</td>
+<td>P8</td>
+<td></td>
+</tr>
+<tr>
+<td>900</td>
+<td>15</td>
+<td>Website lead capture, contact and demo forms</td>
+<td>P1</td>
+<td></td>
+</tr>
+<tr>
+<td>900</td>
+<td>15</td>
+<td>Landing pages, SEO, blog and case studies, newsletter, social publishing</td>
+<td>New</td>
+<td>Content &amp; SEO phase, alongside P5</td>
+</tr>
+<tr>
+<td>900</td>
+<td>15</td>
+<td>Paid campaign tracking, lead attribution, campaign analytics</td>
+<td>P5</td>
+<td>Reports in P8</td>
+</tr>
+<tr>
+<td>913</td>
+<td>15</td>
+<td>Inbound workflow</td>
+<td>P1</td>
+<td>Leads, then A1 triage</td>
+</tr>
+<tr>
+<td>935</td>
+<td>16</td>
+<td>Executive metrics</td>
+<td>P8</td>
+<td>Basic dashboard in P2</td>
+</tr>
+<tr>
+<td>963</td>
+<td>4</td>
+<td>Agent hierarchy</td>
+<td>A1–A3</td>
+<td></td>
+</tr>
+<tr>
+<td>969</td>
+<td>4</td>
+<td>Agent responsibilities and permissions</td>
+<td>A1</td>
+<td></td>
+</tr>
+<tr>
+<td>989</td>
+<td>5</td>
+<td>MCP server ecosystem</td>
+<td>New</td>
+<td>Our own MCP server after A2</td>
+</tr>
+<tr>
+<td>1015</td>
+<td>5</td>
+<td>MCP design decision</td>
+<td>New</td>
+<td>External connectors one at a time</td>
+</tr>
+<tr>
+<td>1036</td>
+<td>6</td>
+<td>Technical stack</td>
+<td>Decided</td>
+<td>Laravel + Filament, not Next.js</td>
+</tr>
+<tr>
+<td>1054</td>
+<td>6</td>
+<td>Overall application layout</td>
+<td>Reference</td>
+<td></td>
+</tr>
+<tr>
+<td>1109</td>
+<td>7</td>
+<td>Database design</td>
+<td>P1 onward</td>
+<td>Covered by the schema doc</td>
+</tr>
+<tr>
+<td>1138</td>
+<td>7</td>
+<td>Database principles</td>
+<td>P1</td>
+<td></td>
+</tr>
+<tr>
+<td>1148</td>
+<td>8</td>
+<td>Event-driven workflows</td>
+<td>A1</td>
+<td>Automation rules in P8</td>
+</tr>
+<tr>
+<td>1176</td>
+<td>8</td>
+<td>Agent execution framework</td>
+<td>A1</td>
+<td></td>
+</tr>
+<tr>
+<td>1195</td>
+<td>9</td>
+<td>Authentication, roles, tenant separation, audit, secrets</td>
+<td>P1</td>
+<td></td>
+</tr>
+<tr>
+<td>1195</td>
+<td>9</td>
+<td>Payments, immutable financial records</td>
+<td>P7</td>
+<td></td>
+</tr>
+<tr>
+<td>1195</td>
+<td>9</td>
+<td>Separation of finance permissions</td>
+<td>P7</td>
+<td></td>
+</tr>
+<tr>
+<td>1195</td>
+<td>9</td>
+<td>Banking read-only access</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>1195</td>
+<td>9</td>
+<td>Backups and recovery testing</td>
+<td>P8</td>
+<td></td>
+</tr>
+<tr>
+<td>1230</td>
+<td>10</td>
+<td>Development roadmap</td>
+<td>Reference</td>
+<td>Replaced by PLAN.md phases</td>
+</tr>
+<tr>
+<td>1339</td>
+<td>11</td>
+<td>Web search, scraping, technology detection</td>
+<td>P3</td>
+<td></td>
+</tr>
+<tr>
+<td>1342</td>
+<td>11</td>
+<td>Company information, contact intelligence</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>1345</td>
+<td>11</td>
+<td>Email, calendar</td>
+<td>P5</td>
+<td>Calendar in P2 if meetings are added</td>
+</tr>
+<tr>
+<td>1346</td>
+<td>11</td>
+<td>Telephone (Twilio)</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>1348</td>
+<td>11</td>
+<td>Procurement (SAM.gov)</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>1349</td>
+<td>11</td>
+<td>E-signature</td>
+<td>New</td>
+<td>With contracts in P7</td>
+</tr>
+<tr>
+<td>1350</td>
+<td>11</td>
+<td>Project management (Jira, GitHub, Linear)</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>1351</td>
+<td>11</td>
+<td>Payments (Stripe)</td>
+<td>P7</td>
+<td></td>
+</tr>
+<tr>
+<td>1352</td>
+<td>11</td>
+<td>Accounting (QuickBooks, Xero)</td>
+<td>Out</td>
+<td>Plan: no accounting sync, never QuickBooks</td>
+</tr>
+<tr>
+<td>1353</td>
+<td>11</td>
+<td>Bank data</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>1354</td>
+<td>11</td>
+<td>Document storage</td>
+<td>P1</td>
+<td>Cloudflare R2</td>
+</tr>
+<tr>
+<td>1355</td>
+<td>11</td>
+<td>AI provider</td>
+<td>A1</td>
+<td>Claude API, not OpenAI</td>
+</tr>
+<tr>
+<td>1363</td>
+<td>12</td>
+<td>Completed backend navigation</td>
+<td>Reference</td>
+<td></td>
+</tr>
+<tr>
+<td>1381</td>
+<td>13</td>
+<td>Implementation priorities</td>
+<td>Reference</td>
+<td>Matches P1–P8 order</td>
+</tr>
+<tr>
+<td>1404</td>
+<td>14</td>
+<td>Checklist: register sources, scheduled scraper jobs, provenance, dedupe</td>
+<td>P3</td>
+<td>Source registry is New</td>
+</tr>
+<tr>
+<td>1408</td>
+<td>14</td>
+<td>Checklist: enrich companies and contacts, score leads</td>
+<td>P3</td>
+<td>Contact providers Later</td>
+</tr>
+<tr>
+<td>1413</td>
+<td>14</td>
+<td>Checklist: company and contact records, ownership, activities, pipeline</td>
+<td>P2</td>
+<td></td>
+</tr>
+<tr>
+<td>1416</td>
+<td>14</td>
+<td>Checklist: approved outreach, response capture</td>
+<td>P5</td>
+<td></td>
+</tr>
+<tr>
+<td>1418</td>
+<td>14</td>
+<td>Checklist: schedule and track meetings</td>
+<td>New</td>
+<td>Add to P2</td>
+</tr>
+<tr>
+<td>1422</td>
+<td>14</td>
+<td>Checklist: estimates, proposals, versions</td>
+<td>P7</td>
+<td>Estimation is New</td>
+</tr>
+<tr>
+<td>1424</td>
+<td>14</td>
+<td>Checklist: SOWs, contracts, signatures</td>
+<td>New</td>
+<td>Add to P7</td>
+</tr>
+<tr>
+<td>1426</td>
+<td>14</td>
+<td>Checklist: onboarding records</td>
+<td>P6</td>
+<td></td>
+</tr>
+<tr>
+<td>1430</td>
+<td>14</td>
+<td>Checklist: projects from agreements, milestones</td>
+<td>P6</td>
+<td></td>
+</tr>
+<tr>
+<td>1431</td>
+<td>14</td>
+<td>Checklist: billable time</td>
+<td>P8</td>
+<td></td>
+</tr>
+<tr>
+<td>1432</td>
+<td>14</td>
+<td>Checklist: invoices, payments, overdue receivables</td>
+<td>P7</td>
+<td></td>
+</tr>
+<tr>
+<td>1435</td>
+<td>14</td>
+<td>Checklist: reconcile bank deposits</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>1439</td>
+<td>14</td>
+<td>Checklist: audit trails, tenant and agent permissions</td>
+<td>P1 / A1</td>
+<td></td>
+</tr>
+<tr>
+<td>1441</td>
+<td>14</td>
+<td>Checklist: agent costs and execution</td>
+<td>A1</td>
+<td></td>
+</tr>
+<tr>
+<td>1442</td>
+<td>14</td>
+<td>Checklist: suppression and privacy</td>
+<td>P5 / P4</td>
+<td></td>
+</tr>
+<tr>
+<td>1443</td>
+<td>14</td>
+<td>Checklist: sales and financial dashboards</td>
+<td>P8</td>
+<td></td>
+</tr>
+<tr>
+<td>1444</td>
+<td>14</td>
+<td>Checklist: backup and restore</td>
+<td>P8</td>
+<td></td>
+</tr>
+<tr>
+<td>1448</td>
+<td>15</td>
+<td>Final recommendation</td>
+<td>Reference</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 </article>
 </body>
 </html>

@@ -1465,3 +1465,124 @@ One additional strategic decision: Design the platform so that every stage is us
 The result is a system that can operate as your company's internal business development department and, eventually, become a product in its own right.
 
 My recommended next deliverable is a technical implementation specification containing the complete PostgreSQL schema, Laravel module structure, API endpoints, scraper architecture, MCP tool contracts, agent definitions, event catalog, and development tickets. That would turn this blueprint into an executable software development project.
+
+---
+
+## Development phase by line
+
+Each feature above is tagged with the phase it is built in, using the phases in the platform plan (PLAN.md section 6), not the roadmap in section 10 of this doc. Line numbers refer to `business-development.md` and shift if the text above is edited; the section number is given as well.
+
+**Phase key**
+
+- **P1** Foundation + leads · **P2** CRM core · **P3** Prospecting · **P4** Compliance · **P5** Campaigns · **P6** Client portal + projects · **P7** Financials · **P8** Polish
+- **A1 / A2 / A3** AI track, built alongside P2 / P3 / P4–P7
+- **New** not in the plan yet; the note says where it would go
+- **Later** after P8
+
+| Line | Section | Feature | Phase | Note |
+|---|---|---|---|---|
+| 17 | 1 | Business process flow | Reference | |
+| 34 | 2 | System architecture | Reference | |
+| 54 | 1.1 | Sources: search results, company websites | P3 | Google Places scrape jobs |
+| 54 | 1.1 | Sources: technology intelligence (BuiltWith, Wappalyzer) | P3 | Part of website enrichment |
+| 54 | 1.1 | Sources: directories, LinkedIn, procurement, startup databases, job boards, news, associations | Later | |
+| 73 | 1.2 | Scraper architecture | P3 | |
+| 79 | 1.3 A | Source registry | New | Add to P3 |
+| 79 | 1.3 B | Search and website workers | P3 | |
+| 79 | 1.3 B | Directory, procurement, news, job posting and technology workers | Later | |
+| 79 | 1.3 C | Parsing and extraction | P3 | |
+| 79 | 1.3 D | Normalisation, deduplication, source provenance | P3 | CRM dedupe in P2 |
+| 160 | 1.4 | Lead acquisition dashboard | P3 | |
+| 181 | 2 | Company data to collect | P3 | Website enrichment |
+| 196 | 2 | Technology opportunity detection | P3 | |
+| 220 | 2 | Company Research Agent | A2 | Account researcher |
+| 263 | 3 | Target positions | P2 | Contact roles |
+| 275 | 3 | Contact data | P2 | |
+| 292 | 3 | Contact data providers (Apollo, Hunter) | Later | Off by default |
+| 306 | 4 | Lead scoring model (rules) | New | Add to P3; AI triage is A1 |
+| 361 | 5 | CRM data structure | P2 | |
+| 382 | 5 | Sales pipeline stages | P2 | |
+| 403 | 5 | CRM functionality | P2 | |
+| 427 | 6 | Channels: email | P5 | |
+| 427 | 6 | Channels: LinkedIn, phone, SMS | Later | |
+| 438 | 6 | Campaign engine | P5 | |
+| 454 | 6 | Outreach sequences | P5 | |
+| 460 | 6 | Outreach AI agent | A3 | Every send approved |
+| 476 | 7 | Meeting and requirements management | New | Add to P2 |
+| 489 | 7 | Discovery meeting intelligence | New | Add to A3 |
+| 512 | 8 | Requirements analysis, solution design, estimation, pricing | New | Add to P7 |
+| 512 | 8 | Proposal generation and versions | P7 | Quotes with online accept |
+| 595 | 9 | Contracts: MSA, SOW, NDA, DPA, SLA, e-signature, renewals | New | Add to P7 |
+| 614 | 9 | Client onboarding workflow | P6 | |
+| 637 | 10 | Project registry, tasks, milestones | P6 | |
+| 637 | 10 | Change management, acceptance (client sign-off) | New | Add to P6 |
+| 637 | 10 | Timesheets, expense tracking | P8 | |
+| 637 | 10 | Resource allocation | Later | |
+| 637 | 10 | Delivery reporting | P8 | |
+| 651 | 10 | Commercial delivery controls (billable, margin) | P8 | |
+| 671 | 11 | Invoice types | P7 | |
+| 682 | 11 | Invoice life cycle | P7 | |
+| 690 | 11 | Invoice fields | P7 | |
+| 731 | 11 | Payment methods (card, ACH) | P7 | Through Stripe |
+| 757 | 12 | Collections workflow | P7 | |
+| 761 | 12 | Automated collections | A3 | Payment chaser |
+| 772 | 12 | Accounts receivable aging | P7 | |
+| 796 | 13 | Bank integration (Plaid, bank feeds) | Later | |
+| 808 | 13 | Reconciliation of Stripe payouts | P7 | |
+| 808 | 13 | Reconciliation of bank deposits | Later | |
+| 850 | 14 | Client intelligence | Later | |
+| 866 | 14 | Expansion opportunities | Later | |
+| 879 | 14 | Account health score | P8 | |
+| 900 | 15 | Website lead capture, contact and demo forms | P1 | |
+| 900 | 15 | Landing pages, SEO, blog and case studies, newsletter, social publishing | New | Content & SEO phase, alongside P5 |
+| 900 | 15 | Paid campaign tracking, lead attribution, campaign analytics | P5 | Reports in P8 |
+| 913 | 15 | Inbound workflow | P1 | Leads, then A1 triage |
+| 935 | 16 | Executive metrics | P8 | Basic dashboard in P2 |
+| 963 | 4 | Agent hierarchy | A1–A3 | |
+| 969 | 4 | Agent responsibilities and permissions | A1 | |
+| 989 | 5 | MCP server ecosystem | New | Our own MCP server after A2 |
+| 1015 | 5 | MCP design decision | New | External connectors one at a time |
+| 1036 | 6 | Technical stack | Decided | Laravel + Filament, not Next.js |
+| 1054 | 6 | Overall application layout | Reference | |
+| 1109 | 7 | Database design | P1 onward | Covered by the schema doc |
+| 1138 | 7 | Database principles | P1 | |
+| 1148 | 8 | Event-driven workflows | A1 | Automation rules in P8 |
+| 1176 | 8 | Agent execution framework | A1 | |
+| 1195 | 9 | Authentication, roles, tenant separation, audit, secrets | P1 | |
+| 1195 | 9 | Payments, immutable financial records | P7 | |
+| 1195 | 9 | Separation of finance permissions | P7 | |
+| 1195 | 9 | Banking read-only access | Later | |
+| 1195 | 9 | Backups and recovery testing | P8 | |
+| 1230 | 10 | Development roadmap | Reference | Replaced by PLAN.md phases |
+| 1339 | 11 | Web search, scraping, technology detection | P3 | |
+| 1342 | 11 | Company information, contact intelligence | Later | |
+| 1345 | 11 | Email, calendar | P5 | Calendar in P2 if meetings are added |
+| 1346 | 11 | Telephone (Twilio) | Later | |
+| 1348 | 11 | Procurement (SAM.gov) | Later | |
+| 1349 | 11 | E-signature | New | With contracts in P7 |
+| 1350 | 11 | Project management (Jira, GitHub, Linear) | Later | |
+| 1351 | 11 | Payments (Stripe) | P7 | |
+| 1352 | 11 | Accounting (QuickBooks, Xero) | Out | Plan: no accounting sync, never QuickBooks |
+| 1353 | 11 | Bank data | Later | |
+| 1354 | 11 | Document storage | P1 | Cloudflare R2 |
+| 1355 | 11 | AI provider | A1 | Claude API, not OpenAI |
+| 1363 | 12 | Completed backend navigation | Reference | |
+| 1381 | 13 | Implementation priorities | Reference | Matches P1–P8 order |
+| 1404 | 14 | Checklist: register sources, scheduled scraper jobs, provenance, dedupe | P3 | Source registry is New |
+| 1408 | 14 | Checklist: enrich companies and contacts, score leads | P3 | Contact providers Later |
+| 1413 | 14 | Checklist: company and contact records, ownership, activities, pipeline | P2 | |
+| 1416 | 14 | Checklist: approved outreach, response capture | P5 | |
+| 1418 | 14 | Checklist: schedule and track meetings | New | Add to P2 |
+| 1422 | 14 | Checklist: estimates, proposals, versions | P7 | Estimation is New |
+| 1424 | 14 | Checklist: SOWs, contracts, signatures | New | Add to P7 |
+| 1426 | 14 | Checklist: onboarding records | P6 | |
+| 1430 | 14 | Checklist: projects from agreements, milestones | P6 | |
+| 1431 | 14 | Checklist: billable time | P8 | |
+| 1432 | 14 | Checklist: invoices, payments, overdue receivables | P7 | |
+| 1435 | 14 | Checklist: reconcile bank deposits | Later | |
+| 1439 | 14 | Checklist: audit trails, tenant and agent permissions | P1 / A1 | |
+| 1441 | 14 | Checklist: agent costs and execution | A1 | |
+| 1442 | 14 | Checklist: suppression and privacy | P5 / P4 | |
+| 1443 | 14 | Checklist: sales and financial dashboards | P8 | |
+| 1444 | 14 | Checklist: backup and restore | P8 | |
+| 1448 | 15 | Final recommendation | Reference | |

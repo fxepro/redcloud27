@@ -621,3 +621,61 @@ These are targets for system design, not guaranteed daily results.
 The most important distinction is that you are building an AI-powered sales organization, not merely a collection of chatbots.
 
 I would start by defining the database schema, MCP tool contracts, agent responsibilities, and orchestration workflows together. That will prevent you from building disconnected agents that duplicate research or maintain conflicting client records.
+
+---
+
+## Development phase by line
+
+Each agent and MCP server above is tagged with the phase it is built in, using the phases in the platform plan (PLAN.md section 6), not the three phases in section 6 of this doc. Line numbers refer to `agentic-development.md` and shift if the text above is edited.
+
+**Phase key**
+
+- **P1** Foundation + leads · **P2** CRM core · **P3** Prospecting · **P4** Compliance · **P5** Campaigns · **P6** Client portal + projects · **P7** Financials · **P8** Polish
+- **A1 / A2 / A3** AI track, built alongside P2 / P3 / P4–P7
+- **New** not in the plan yet; the note says where it would go
+- **Later** after P8
+
+| Line | Section | Agent / feature | Phase | Note |
+|---|---|---|---|---|
+| 24 | 1 A | Market Intelligence Agent | Later | |
+| 29 | 1 A | Opportunity Discovery Agent (RFPs) | Later | Needs procurement sources |
+| 34 | 1 A | Competitor Intelligence Agent | Later | |
+| 41 | 1 B | Lead Generation Agent | A2 | With P3 prospecting |
+| 45 | 1 B | Decision-Maker Identification Agent | Later | Needs a contact data provider |
+| 50 | 1 B | Lead Qualification and Scoring Agent | A1 | Lead triage |
+| 57 | 1 C | Outreach Agent | A3 | With P5; every send approved |
+| 61 | 1 C | Sales Engagement Agent | A1 | Reply drafter |
+| 64 | 1 C | Proposal and RFP Agent | A3 | With P7 |
+| 72 | 1 D | Account Intelligence Agent | A2 | Account researcher |
+| 73 | 1 D | Client Expansion Agent | Later | |
+| 74 | 1 D | Client Relationship Agent | Later | |
+| 75 | 1 D | Upselling and Cross-selling Agent | Later | |
+| 76 | 1 D | Client Retention Agent | Later | |
+| 80 | 1 E | Content Intelligence Agent | New | Content & SEO phase, alongside P5 |
+| 81 | 1 E | Content Creation Agent | New | Content & SEO phase |
+| 82 | 1 E | SEO Agent | New | Content & SEO phase |
+| 83 | 1 E | Campaign Management Agent | A3 | Campaign copywriter |
+| 84 | 1 E | Performance Analytics Agent | P8 | |
+| 88 | 1 F | Business Development Director Agent | Later | |
+| 89 | 1 F | Sales Forecasting Agent | P8 | |
+| 90 | 1 F | Pricing and Estimation Agent | New | With estimation in P7 |
+| 91 | 1 F | Partnership Development Agent | Later | |
+| 114 | 2 | Web Research MCP | P3 | Search and fetch connector |
+| 118 | 2 | Outreach MCP | A3 | Our Campaigns tools |
+| 130 | 3.1 | Company Intelligence MCP | Later | Our enrichment data is P3 |
+| 168 | 3.2 | Contact Intelligence MCP | Later | |
+| 198 | 3.3 | CRM MCP | New | Our own MCP server, after A2 |
+| 238 | 3.4 | Communication MCP | Later | Mail stays in the platform |
+| 271 | 3.5 | Opportunity Intelligence MCP | Later | |
+| 304 | 3.6 | Proposal and Estimation MCP | New | Our own MCP server, after P7 |
+| 340 | 3.7 | Project Intelligence MCP | New | Our own MCP server, after P6 |
+| 371 | 3.8 | Marketing MCP | New | With the Content & SEO phase |
+| 399 | 3.9 | Document Intelligence MCP | Later | Files on R2 |
+| 417 | 3.10 | Sales Analytics MCP | P8 | Through our own MCP server |
+| 439 | 4 | Example: acquiring a new client | Reference | |
+| 463 | 5 | Architecture | Reference | |
+| 483 | 5 | Technology stack | Decided | Laravel + Filament, Claude API |
+| 504 | 6 | What to build first | Reference | Replaced by PLAN.md phases |
+| 571 | 7 | Command centre dashboard | P2 | Extended in P8 |
+| 584 | 8 | Reusable MCP for other companies | Later | app.businesssystems.com |
+| 597 | 8 | Per-server API, permissions, logging, versions | New | With our own MCP server |
