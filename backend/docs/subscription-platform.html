@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription platform · Redcloud Platform docs</title>
+<style>
+  :root { --text:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#fff; --soft:#f1f5f9; --navy:#1d3557; --brand:#dc2836; --link:#457b9d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  article { max-width:960px; margin:0 auto; padding:40px 32px 80px; }
+  .src { font-size:12px; color:var(--muted); margin-bottom:24px; }
+  h1, h2, h3 { color:var(--navy); letter-spacing:-0.02em; line-height:1.25; }
+  h1 { font-size:32px; margin:0 0 12px; }
+  h2 { font-size:23px; margin:44px 0 12px; padding-top:20px; border-top:1px solid var(--line); }
+  h3 { font-size:18px; margin:30px 0 8px; }
+  a { color:var(--link); }
+  code { font:13px/1.4 ui-monospace, "Cascadia Code", Consolas, monospace; background:var(--soft); padding:2px 5px; border-radius:4px; }
+  pre { background:#0f172a; color:#e2e8f0; padding:16px 18px; border-radius:10px; overflow-x:auto; }
+  pre code { background:none; padding:0; color:inherit; }
+  table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:14px; }
+  th, td { text-align:left; vertical-align:top; padding:9px 12px; border-bottom:1px solid var(--line); }
+  th { background:var(--soft); color:var(--navy); font-weight:600; }
+  blockquote { margin:16px 0; padding:8px 16px; border-left:3px solid var(--brand); background:#fdecee; }
+  hr { border:0; border-top:1px solid var(--line); margin:32px 0; }
+  li { margin:3px 0; }
+  figure.fig { margin:18px 0 26px; border:1px solid var(--line); border-radius:12px; padding:12px; background:#fcfdfe; overflow-x:auto; }
+  figure.fig svg { display:block; width:100%; min-width:760px; height:auto; }
+  figure.fig img { display:block; max-width:100%; max-height:1100px; margin:0 auto; }
+  figure.ref img { max-height:460px; }
+  figure.wide img { max-width:none; max-height:none; height:420px; width:auto; margin:0; }
+  .example { position:relative; margin:22px 0 26px; padding:22px 22px 8px; border:1px solid #bcd3e0; border-left:4px solid var(--link); border-radius:12px; background:#f5f9fc; }
+  .example table { background:#fff; }
+  .example h4 { color:var(--navy); margin:20px 0 6px; }
+  .example-tag { position:absolute; top:-11px; left:16px; background:var(--link); color:#fff; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:2px 9px; border-radius:999px; }
+  article.wide { max-width:1500px; }
+  td.prog { white-space:nowrap; width:190px; }
+  .pct { font-size:13px; font-weight:600; color:var(--navy); }
+  .bar { display:inline-block; width:120px; height:8px; border-radius:4px; background:var(--soft); vertical-align:middle; margin-right:8px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:#16a34a; }
+  figcaption { font-size:13px; color:var(--muted); margin-top:8px; }
+</style>
+</head>
+<body>
+<article>
+<div class="src">Generated from <code>backend/SUBSCRIPTION-PLATFORM.md</code> — edit the Markdown, then run <code>python backend/docs/build.py</code>.</div>
+<h1 id="subscription-platform-tools-to-build-and-integrate">Subscription platform: tools to build and integrate</h1>
+<p>Status: <strong>draft list for review</strong> (2026-12-17). Nothing is built.</p>
+<p>The third login. A separate stack from the back office (<code>/admin</code>) and the client portal
+(<code>/portal</code>). Customers sign up, buy subscriptions and use the tools themselves.</p>
+<p>Source: <code>backend/docs/recurring-revenue/recurring-revenue.md</code> (sections 5–11 and 14–15). The free
+tools in Phase 1 are the one-time versions of the paid monitoring subscriptions in that doc. Each
+free tool leads to the subscription that runs the same check every day.</p>
+<p><strong>Phases are ordered by development size. The smallest is done first.</strong></p>
+<hr />
+<h2 id="phase-1-free-tools-promotion-no-login">Phase 1: Free tools (promotion, no login)</h2>
+<p>Each tool is a single check on one domain or page, run once. No account and no billing. The
+visitor can enter an email to get the report, which arrives in the back office as a lead.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Free tool</th>
+<th>What it checks</th>
+<th>Built with</th>
+<th>Leads to (paid)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Website speed test</td>
+<td>Load speed and Core Web Vitals, mobile and desktop</td>
+<td>Google PageSpeed Insights API</td>
+<td>Website Care (performance monitoring)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>SSL checker</td>
+<td>Certificate valid, expiry date, chain</td>
+<td>Direct TLS check</td>
+<td>Website Care (SSL monitoring)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>DNS checker</td>
+<td>A, MX, CNAME, NS records</td>
+<td>DNS lookups</td>
+<td>Domain and DNS management</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Domain expiry check</td>
+<td>Registrar and expiry date</td>
+<td>RDAP / WHOIS</td>
+<td>Domain and DNS management</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Website up/down check</td>
+<td>Is the site responding, response time</td>
+<td>HTTP check</td>
+<td>Website Care (uptime monitoring)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Email setup check</td>
+<td>SPF, DKIM, DMARC, MX</td>
+<td>DNS lookups</td>
+<td>Email security</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Security headers check</td>
+<td>HTTPS redirect, security headers</td>
+<td>HTTP check</td>
+<td>Cybersecurity subscription</td>
+</tr>
+<tr>
+<td>8</td>
+<td>SEO check (one page)</td>
+<td>Title, meta description, headings, sitemap, robots.txt, broken links</td>
+<td>Page fetch and parse</td>
+<td>SEO and Website Growth</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Accessibility quick scan (one page)</td>
+<td>Automated WCAG 2.2 checks</td>
+<td>axe-core in a headless browser</td>
+<td>Accessibility Monitoring</td>
+</tr>
+</tbody>
+</table>
+<p>Shared work for Phase 1:</p>
+<ul>
+<li>One tools page and one report layout for all nine.</li>
+<li>Rate limits and bot protection on every tool.</li>
+<li>Email-the-report form, sent to the back office lead API (<code>POST /api/forms/{formKey}</code>).</li>
+<li>The accessibility scan states that automated scanning is not certification or a guarantee of
+  legal compliance (from the doc, section 5.6).</li>
+</ul>
+<hr />
+<h2 id="phase-2-platform-core-monitoring-subscriptions">Phase 2: Platform core + monitoring subscriptions</h2>
+<p>The third login and the subscription engine, then the Phase 1 checks run on a schedule as paid
+products. Most of the checking code already exists from Phase 1.</p>
+<h3 id="2a-platform-core-build-internally-per-doc-section-15">2a. Platform core (build internally, per doc section 15)</h3>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sign-up and login</td>
+<td>The third login: account, email verification, password reset</td>
+</tr>
+<tr>
+<td>Organization</td>
+<td>Users, permissions, locations</td>
+</tr>
+<tr>
+<td>Service catalog</td>
+<td>Browse available subscriptions</td>
+</tr>
+<tr>
+<td>Checkout and billing</td>
+<td>Stripe payments, invoices, cards, payment history</td>
+</tr>
+<tr>
+<td>Subscription manager</td>
+<td>Add, upgrade, downgrade, cancel</td>
+</tr>
+<tr>
+<td>Onboarding wizard</td>
+<td>Enter domain, business or device details</td>
+</tr>
+<tr>
+<td>Provisioning engine</td>
+<td>Common lifecycle: subscription created → payment confirmed → provisioning → activated → usage → renewal</td>
+</tr>
+<tr>
+<td>Alerts</td>
+<td>Email when a check fails</td>
+</tr>
+<tr>
+<td>Reports</td>
+<td>Monthly service report per subscription</td>
+</tr>
+<tr>
+<td>Support</td>
+<td>Tickets, incidents, requests</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2b-monitoring-subscriptions-self-service">2b. Monitoring subscriptions (self-service)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Subscription</th>
+<th>Uses Phase 1 tools</th>
+<th>Doc price band</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>Domain and DNS Monitoring</td>
+<td>3, 4</td>
+<td>$5–$25/domain</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Website Monitoring (uptime, SSL, speed)</td>
+<td>1, 2, 5</td>
+<td>Part of Website Care, $29–$199</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Accessibility Monitoring (scheduled scans, regression alerts, monthly report)</td>
+<td>9</td>
+<td>$19–$149</td>
+</tr>
+<tr>
+<td>13</td>
+<td>SEO Monitoring (technical rescans, keyword tracking, Search Console)</td>
+<td>8</td>
+<td>Part of SEO and Website Growth, $99–$499</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Email and Website Security Posture</td>
+<td>6, 7</td>
+<td>Part of Email security, $3–$15/user</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="phase-3-subscriptions-that-connect-to-outside-providers">Phase 3: Subscriptions that connect to outside providers</h2>
+<p>Each needs a provider integration or our own AI orchestration. Bigger than Phase 2, but still
+self-service.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Subscription</th>
+<th>What we build</th>
+<th>Integrate / partner (doc section 15)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15</td>
+<td>Website Care (full)</td>
+<td>Connect hosting, CMS and plugin updates, malware scanning, backups</td>
+<td>Hosting provider APIs, website monitoring providers</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Business Backup</td>
+<td>Website, database, Microsoft 365 / Google Workspace backup; verification; restore tests</td>
+<td>White-label backup provider</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Online Reputation</td>
+<td>Review monitoring, Google Business Profile, directory consistency, review response help</td>
+<td>Google Business Profile API, review sources</td>
+</tr>
+<tr>
+<td>18</td>
+<td>AI Customer Support</td>
+<td>Website chat, company knowledge base, lead capture, tickets, human handover</td>
+<td>Our own orchestration (the site chat is a start)</td>
+</tr>
+<tr>
+<td>19</td>
+<td>AI Receptionist</td>
+<td>Answer calls, book appointments, FAQs, call summaries</td>
+<td>Our own orchestration; voice/telephony provider; usage billed separately</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Usage billing</td>
+<td>Metered charges for voice minutes and AI use</td>
+<td>Stripe metered billing</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="phase-4-larger-operational-subscriptions">Phase 4: Larger operational subscriptions</h2>
+<p>Deep integrations, agents on customer devices or accounts, and more support behind them.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Subscription</th>
+<th>Integrate / partner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21</td>
+<td>Cybersecurity subscription (endpoint protection, vulnerability monitoring, MFA monitoring)</td>
+<td>Established security providers</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Microsoft 365 / Google Workspace administration</td>
+<td>Microsoft Graph, Google Admin APIs</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Endpoint and device monitoring</td>
+<td>Device management provider</td>
+</tr>
+<tr>
+<td>24</td>
+<td>CloudOps (cloud health, cost anomaly alerts, patching)</td>
+<td>AWS, Azure, Google Cloud APIs; cloud monitoring providers</td>
+</tr>
+<tr>
+<td>25</td>
+<td>FinOps (spend, waste, forecasts, SaaS licence waste)</td>
+<td>Cloud billing APIs</td>
+</tr>
+<tr>
+<td>26</td>
+<td>SaaS license management</td>
+<td>SaaS and identity provider APIs</td>
+</tr>
+<tr>
+<td>27</td>
+<td>API and integration monitoring (uptime, failed transactions, webhooks)</td>
+<td>Build internally</td>
+</tr>
+<tr>
+<td>28</td>
+<td>AI Operations (agent uptime, API cost, output checks)</td>
+<td>Build internally</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Data Operations (pipeline and data quality monitoring)</td>
+<td>Customer data platforms</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Compliance Operations (control monitoring, evidence, policies)</td>
+<td>Build internally; shares the compliance module in the back office</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="not-tools-delivered-by-people">Not tools: delivered by people</h2>
+<p>These subscriptions from the doc are services, not software. They are sold through the platform
+but run by staff through the back office and client portal: Managed IT help desk, Managed SOC/MDR,
+Virtual CTO, dedicated engineering.</p>
+<hr />
+<h2 id="to-decide">To decide</h2>
+<ol>
+<li><strong>Separate stack vs PLAN.md decision 1.</strong> PLAN.md section 2 says one user system with two
+   portals. This list assumes a third login on a separate stack, as asked. Decide whether its users
+   are fully separate, or whether a subscriber who becomes a project client is linked to the same
+   account in the back office.</li>
+<li><strong>Where it lives.</strong> A domain or subdomain for the tools and the subscriber login.</li>
+<li><strong>Stack.</strong> The back office is Laravel + Filament. The subscription platform's stack is open.</li>
+<li><strong>Prices.</strong> The doc says the price bands are hypotheses to test, not verified market averages.</li>
+</ol>
+</article>
+</body>
+</html>
