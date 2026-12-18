@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup · Sign in · Redcloud Tools</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/admin.css?v=5">
+<style>
+  body { background:#f4f7fb; }
+  .wrap { min-height:100%; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .brand { background:linear-gradient(150deg, var(--navy-950), var(--navy) 65%, #284259); color:#fff; padding:44px 52px; display:flex; flex-direction:column; position:relative; overflow:hidden; }
+  .brand::after { content:""; position:absolute; right:-140px; bottom:-160px; width:480px; height:480px; border-radius:50%; background:radial-gradient(circle, rgba(220,40,54,.35), transparent 65%); }
+  .brand img { width:150px; } .brand .tag { margin-top:6px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-200); font-weight:700; }
+  .brand h1 { font-size:34px; line-height:1.15; margin-top:auto; max-width:460px; } .brand p { color:#c7d6e6; max-width:440px; }
+  .brand ul { list-style:none; padding:0; margin:18px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:460px; position:relative; z-index:1; }
+  .brand li { display:flex; align-items:center; gap:8px; color:#e2ecf5; font-size:13.5px; }
+  .brand li::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--brand); }
+  .formside { display:grid; place-items:center; padding:40px 24px; }
+  .box { width:100%; max-width:400px; }
+  .box h2 { font-size:24px; } .box > p { color:var(--ink-500); margin:6px 0 22px; }
+  label { display:block; font-size:13px; font-weight:600; margin:14px 0 6px; }
+  input.f { width:100%; height:42px; border:1px solid var(--ink-200); border-radius:10px; padding:0 12px; font:inherit; background:#fff; outline:none; }
+  input.f:focus { border-color:var(--accent); }
+  .row { display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:13px; }
+  .btn.wide { width:100%; justify-content:center; height:44px; margin-top:20px; }
+  .note { margin-top:22px; padding:12px 14px; border-radius:10px; background:var(--accent-50); border:1px solid var(--accent-100); font-size:13px; color:var(--navy); }
+  .code { display:flex; gap:8px; } .code input { width:48px; height:54px; text-align:center; font:700 22px Sora, sans-serif; border:1px solid var(--ink-200); border-radius:10px; }
+  .rules { font-size:12.5px; color:var(--ink-500); margin:8px 0 0; padding-left:18px; }
+  .invite { display:flex; gap:10px; align-items:center; padding:12px; border:1px solid var(--ink-200); border-radius:12px; background:#fff; margin-bottom:6px; }
+  .invite b { display:block; } .invite small { color:var(--ink-500); }
+  [data-s] { display:none; }
+  body[data-show="signin"] [data-s~="signin"], body[data-show="invite"] [data-s~="invite"], body[data-show="code"] [data-s~="code"], body[data-show="forgot"] [data-s~="forgot"] { display:block; }
+  @media (max-width:900px) { .wrap { grid-template-columns:1fr; } .brand { display:none; } }
+</style>
+</head>
+<body data-show="signin">
+<div class="wrap">
+  <section class="brand">
+    <img src="assets/logo-white.png" alt="Redcloud Systems"><div class="tag">Tools</div>
+    <h1>Your website, security and AI tools in one place.</h1>
+    <p>Monitoring, reports and AI assistants for the subscriptions on your Redcloud plan.</p>
+    <ul><li>Speed and uptime</li><li>SSL and domains</li><li>SEO audit</li><li>Reviews</li><li>Email security</li><li>Backups</li><li>AI receptionist</li><li>Tickets</li></ul>
+  </section>
+  <section class="formside"><div class="box">
+
+    <div data-s="signin">
+      <h2>Sign in to Tools</h2><p>Use the email your account manager set up for you.</p>
+      <label>Work email</label><input class="f" value="marcus@elliscpa.example">
+      <label>Password</label><input class="f" type="password" value="password123">
+      <div class="row"><label style="margin:0;font-weight:500"><input type="checkbox" checked> Keep me signed in on this device</label><a href="#" onclick="go('forgot');return false">Forgot password?</a></div>
+      <button class="btn primary wide" onclick="go('code')">Sign in</button>
+      <div class="note"><b>No sign-up here.</b> Your Redcloud account manager creates your login in the client portal and emails you an invite. Need access? Ask your company's owner or email hello@redcloudsystems.com.</div>
+    </div>
+
+    <div data-s="invite">
+      <h2>Set up your login</h2><p>You were invited by your Redcloud account manager.</p>
+      <div class="invite"><div class="avatar" style="background:var(--navy)">JA</div><div><b>Jordan Avery invited you</b><small>Ellis & Co. CPAs · Member · AI receptionist, Reviews</small></div></div>
+      <label>Work email</label><input class="f" value="tom@elliscpa.example" disabled>
+      <label>Your name</label><input class="f" value="Tom Reyes">
+      <label>Choose a password</label><input class="f" type="password" value="••••••••••••">
+      <ul class="rules"><li>At least 12 characters</li><li>Not found in known data breaches</li></ul>
+      <button class="btn primary wide" onclick="go('code')">Set password and continue</button>
+      <p class="muted small" style="font-size:12.5px">Invite links expire after 7 days. Next you can turn on two-step sign-in.</p>
+    </div>
+
+    <div data-s="code">
+      <h2>Check your phone</h2><p>Enter the 6-digit code from your authenticator app.</p>
+      <div class="code"><input value="4"><input value="1"><input value="9"><input value="2"><input><input></div>
+      <button class="btn primary wide" onclick="location.href='tools.html#home'">Verify and open Tools</button>
+      <div class="row"><a href="#">Use a backup code</a><span class="muted">Required for owners</span></div>
+    </div>
+
+    <div data-s="forgot">
+      <h2>Reset your password</h2><p>We will email a reset link if the address has a Tools login.</p>
+      <label>Work email</label><input class="f" value="marcus@elliscpa.example">
+      <button class="btn primary wide">Send reset link</button>
+      <div class="row"><a href="#" onclick="go('signin');return false">Back to sign in</a></div>
+    </div>
+
+  </div></section>
+</div>
+<div class="mock-bar"><span>Mockup state</span><button data-go="signin">Sign in</button><button data-go="invite">First sign-in (invite)</button><button data-go="code">Two-step code</button><button data-go="forgot">Forgot password</button></div>
+<script>
+  const btns = document.querySelectorAll('.mock-bar button');
+  function go(s) { document.body.dataset.show = s; btns.forEach((b) => b.classList.toggle('on', b.dataset.go === s)); }
+  btns.forEach((b) => b.addEventListener('click', () => go(b.dataset.go)));
+  go(document.body.dataset.show);
+</script>
+</body>
+</html>
