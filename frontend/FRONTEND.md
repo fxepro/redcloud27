@@ -131,6 +131,103 @@ from the doc's Managed Technology list. Since no pages are created, they are cov
 
 ---
 
+
+## Menu: headings restored to the redcloud26 menu
+
+2026-12-17: the division menu (Digital, Managed IT & Security, AI, Enterprise, Industries, Results) is withdrawn. The top menu and footer use the redcloud26 headings again: **Solutions, Services, Industries, AI, Compliance, Portfolio, Blog, About**, with the same pages under each heading as before. Menu labels use the approved page names. Campaign landing pages are not added to the menu; they are reached from ads, email and campaigns. **Not connected** = no menu link reaches the page.
+
+| Page | Name | Menu heading |
+|---|---|---|
+| `/solutions` | Results we deliver | Solutions |
+| `/solutions/ai-transformation` | AI at work | Solutions |
+| `/solutions/cost-optimization` | Lower costs | Solutions |
+| `/solutions/digital-modernization` | Modern systems | Solutions |
+| `/solutions/digital-workforce` | Digital workforce | Solutions |
+| `/solutions/executive-intelligence` | Better decisions | Solutions |
+| `/solutions/healthcare-transformation` | Better healthcare | Solutions |
+| `/solutions/innovation` | New products | Solutions |
+| `/solutions/revenue-growth` | More revenue | Solutions |
+| `/solutions/risk-security-compliance` | Less risk | Solutions |
+| `/services/ai-transformation` | AI employees for your business | Services |
+| `/services/compliance-security` | Continuous security and compliance | Services |
+| `/services/digital-marketing` | More visitors and leads, every month | Services |
+| `/services` | What we take care of for you | Services |
+| `/services/custom-software-development` | Software built for how you work | Services |
+| `/services/erp-implementation` | One system for finance, operations and inventory | Services |
+| `/services/executive-intelligence` | Your business numbers in one place | Services |
+| `/services/cloud-infrastructure` | Managed cloud with monthly cost control | Services |
+| `/services/ongoing-support` | Your IT department, taken care of | Services |
+| `/industries` | Technology services for your industry | Industries |
+| `/industries/automotive` | Automotive | Industries |
+| `/industries/education` | Education | Industries |
+| `/industries/entertainment` | Entertainment | Industries |
+| `/industries/finance` | Finance | Industries |
+| `/industries/healthcare` | Healthcare | Industries |
+| `/industries/hospitality` | Hospitality | Industries |
+| `/industries/logistics` | Logistics | Industries |
+| `/industries/manufacturing` | Manufacturing | Industries |
+| `/industries/not-for-profits` | Nonprofits | Industries |
+| `/industries/real-estate` | Real estate | Industries |
+| `/industries/sports-management` | Sports | Industries |
+| `/industries/startups` | Startups | Industries |
+| `/ai-solutions/automotive-ai` | Automotive AI | AI |
+| `/ai-solutions/education-ai` | Education AI | AI |
+| `/ai-solutions/entertainment-ai` | Entertainment AI | AI |
+| `/ai-solutions/finance-ai` | Finance AI | AI |
+| `/ai-solutions/healthcare-ai` | Healthcare AI | AI |
+| `/ai-solutions/hospitality-ai` | Hospitality AI | AI |
+| `/ai-solutions/logistics-ai` | Logistics AI | AI |
+| `/ai-solutions/manufacturing-ai` | Manufacturing AI | AI |
+| `/ai-solutions/non-for-profit-ai` | Nonprofit AI | AI |
+| `/ai-solutions/real-estate-ai` | Real estate AI | AI |
+| `/ai-solutions/sports-management-ai` | Sports AI | AI |
+| `/ai-solutions/start-ups-ai` | Startup AI | AI |
+| `/ai-development` | Custom AI, built and kept running | AI |
+| `/landing/startup-mvp` | Launch a startup product in 30–60 days | AI |
+| `/landing/ai-compliance` | Regulation alerts | Compliance |
+| `/compliance` | Pass audits and stay compliant every month | Compliance |
+| `/compliance/cmmc` | CMMC | Compliance |
+| `/compliance/hipaa` | HIPAA | Compliance |
+| `/compliance/iso27001` | ISO 27001 | Compliance |
+| `/compliance/nist` | NIST | Compliance |
+| `/compliance/pci-dss` | PCI DSS | Compliance |
+| `/compliance/soc2` | SOC 2 | Compliance |
+| `/landing/ongoing-compliance-support` | Stay compliant every month | Compliance |
+| `/landing/policy-documentation` | Policies written for you | Compliance |
+| `/landing/security-assessments` | Find your security gaps before someone else does | Compliance |
+| `/about` | About | Top links |
+| `/blog` | Blog | Top links |
+| `/contact` | Contact | Top links |
+| `/portfolio` | Our work | Top links |
+| `/quote` | Get a quote | Top links |
+| `/` | Home | Logo |
+| `/appointment` | Book a call | **Not connected** |
+| `/cookie-policy` | Cookie policy | **Not connected** |
+| `/free-demo` | Free demo | **Not connected** |
+| `/privacy-policy` | Privacy policy | **Not connected** |
+| `/website-terms-of-use` | Terms of use | **Not connected** |
+| `/ai-solutions` | AI by industry | **Not connected** |
+| `/landing/ai-customer-service` | AI customer support, day and night | Not connected (campaign page) |
+| `/landing/ai-knowledge` | Answers from your documents in seconds | Not connected (campaign page) |
+| `/landing/ai-operations` | Answers from your business data | Not connected (campaign page) |
+| `/landing/ai-sales` | AI sales assistant | Not connected (campaign page) |
+| `/landing/ai-voice` | AI receptionist | Not connected (campaign page) |
+| `/landing/ai-workforce` | AI employees that take repetitive work off your team | Not connected (campaign page) |
+| `/landing/automation` | Automate repetitive work | Not connected (campaign page) |
+| `/landing/ai-content` | Content every week, written and published for you | Not connected (campaign page) |
+| `/landing/care-growth` | Website care plan | Not connected (campaign page) |
+| `/landing/free-audit` | Free website check | Not connected (campaign page) |
+| `/landing/free-website` | Free website offer | Not connected (campaign page) |
+| `/landing/performance` | Faster website and applications | Not connected (campaign page) |
+| `/landing/wordpress` | WordPress care and rebuilds | Not connected (campaign page) |
+| `/landing/executive-intelligence` | Leadership dashboard | Not connected (campaign page) |
+| `/landing/legacy` | Replace outdated systems without disruption | Not connected (campaign page) |
+| `/services/project-management` | Project management | **Not connected** |
+| `/services/technical-consulting` | Technical consulting | **Not connected** |
+| `/landing/cloud-cost` | Lower cloud bills | Not connected (campaign page) |
+
+**Not connected:** 24 pages. 17 are campaign landing pages, by design; the rest are the 2 newer service pages (project management, technical consulting), `/ai-solutions`, booking and legal pages.
+
 ## 4. Monthly plans on existing pages
 
 The doc's six flagship subscriptions, each hosted on the closest existing page.
@@ -403,6 +500,7 @@ but not linked from any menu or the Services page: `/services/project-management
 
 | Date | Change |
 |---|---|
+| 2026-12-17 | Menu and footer headings restored to the redcloud26 menu (Solutions, Services, Industries, AI, Compliance, Portfolio, Blog, About); division menu withdrawn; labels use approved page names; campaign landing pages kept out of the menu. Top bar shows "Technology that runs your business / For less, and better." |
 | 2026-12-17 | Restored as proposed results: "Cut your AWS bill by up to 80%" (headline, card, stat, chat answer) and 60–80% ticket deflection (card, After panel, stat). |
 | 2026-12-17 | Rule clarified: before/after figures are proposed results and stay. Figures stated as facts about us with no purpose (e.g. "20+ years experience") can be removed. |
 | 2026-12-17 | Removed unsourced result claims site-wide: 80% cloud savings (headline, card, stat, chat answer), 40–80% audit savings, 60–80% ticket deflection, 80/20 lines, 85% callers, 100x lead response, "0 disruptions", and "250+ installations" (home page and seven landing pages). Stat boxes resized to what is left. |

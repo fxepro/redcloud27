@@ -7,7 +7,7 @@ export function TopBar() {
     <div className="bg-gradient-to-r from-accent-950 via-accent-900 to-accent-700 text-white">
       <div className="container flex h-10 items-center justify-center gap-3 text-sm xl:justify-between">
         <span className="hidden font-semibold uppercase tracking-[0.18em] text-white/70 xl:block">
-          Our technology runs your business: for less, and better
+          Higher standard, higher purpose
         </span>
         <nav className="flex items-center gap-5 font-medium">
           {companyLinks.map((l) => (

@@ -52,15 +52,14 @@ export default async function HomePage() {
       <CampaignHero gradient="mist" orbPreset="site-home">
         <div className="container relative grid items-center gap-14 py-20 lg:grid-cols-12 lg:py-28">
           <div className="lg:col-span-7">
-            <p className="eyebrow">Technology that runs your business</p>
+            <p className="eyebrow">Monthly plans</p>
             <h1 className="mt-5 text-5xl leading-[1.1] sm:text-6xl lg:text-7xl">
-              Pick a plan.<br />
-              We run it.<br />
-              <span className="text-brand-600">You run your business.</span>
+              Technology that runs your business,{" "}
+              <span className="text-brand-600">for less.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-600">
-              Monthly plans that keep your website, phones, security, cloud, AI and compliance
-              working every day. Our systems do the daily work; our engineers check it and stay
+              Pick the monthly plans you need for your website, phones, security, cloud, AI and
+              compliance. We keep them working every day. Our systems do the daily work; our engineers check it and stay
               accountable. Need something built? We still deliver projects.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
@@ -162,9 +161,9 @@ export default async function HomePage() {
               <h3 className="mt-5 text-xl">{p.name}</h3>
               <p className="mt-1 text-sm text-ink-500">{p.forWho}</p>
               <p className="mt-5 text-xs font-bold uppercase tracking-[0.14em] text-accent-700">Every month</p>
-              <ul className="mt-3 grid flex-1 grid-cols-1 gap-2 text-sm text-ink-700 sm:grid-cols-2">
+              <ul className="mt-3 grid flex-1 grid-cols-1 gap-y-2 text-sm text-ink-700">
                 {p.monthly.map((m) => (
-                  <li key={m} className="flex gap-2">
+                  <li key={m} className="flex gap-2 whitespace-nowrap">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
                     {m}
                   </li>

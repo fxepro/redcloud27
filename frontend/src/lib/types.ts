@@ -14,6 +14,8 @@ export interface ServiceOffering {
   description: string;
   bullets: string[];
   href?: string;
+  /** Optional anchor id, so menu links can jump to this card. */
+  id?: string;
 }
 
 export interface Service {

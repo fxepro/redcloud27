@@ -9,7 +9,7 @@ import type { ServiceOffering } from "@/lib/types";
 export function OfferingCard({ offering, index = 0 }: { offering: ServiceOffering; index?: number }) {
   const icon = iconForText(offering.title + " " + offering.description);
   return (
-    <div className="group overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-soft transition hover:-translate-y-1 hover:shadow-lift">
+    <div id={offering.id} className="group scroll-mt-28 overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-soft transition hover:-translate-y-1 hover:shadow-lift">
       <PatternPanel index={index} className="flex min-h-[7.5rem] items-end gap-3 px-6 pb-5 pt-8">
         <Icon
           name={icon}

@@ -33,6 +33,7 @@ const features = [
 
 const offerings: ServiceOffering[] = [
   {
+    id: "agentic",
     title: "AI that completes tasks from start to finish",
     description: "AI that plans and carries out multi-step work end to end, then is kept running every month.",
     bullets: [
@@ -42,6 +43,7 @@ const offerings: ServiceOffering[] = [
     ],
   },
   {
+    id: "integration",
     title: "AI Integration",
     description: "Plug AI directly into the platforms you already run.",
     bullets: [
@@ -51,6 +53,7 @@ const offerings: ServiceOffering[] = [
     ],
   },
   {
+    id: "custom-models",
     title: "Custom Models & RAG",
     description: "Domain-specific assistants grounded in your own data.",
     bullets: [
@@ -60,6 +63,7 @@ const offerings: ServiceOffering[] = [
     ],
   },
   {
+    id: "automation",
     title: "AI Automation & Ops",
     description: "Keep AI reliable, measured, and cost-aware in production.",
     bullets: [
