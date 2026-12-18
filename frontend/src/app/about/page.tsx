@@ -8,7 +8,7 @@ import { PageBanner } from "@/components/page-banner";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Redcloud Systems is a boutique firm committed to creating high-impact digital assets in the cloud, on-premise, and on mobile devices.",
+    "Redcloud Systems is a technology services company. Monthly plans keep your website, IT, security, cloud, AI and compliance running, and our engineers build software for how you work.",
 };
 
 const r2 = "https://pub-c1b896623cec4178be9c45516dbfacfb.r2.dev/uploads";
@@ -16,23 +16,23 @@ const r2 = "https://pub-c1b896623cec4178be9c45516dbfacfb.r2.dev/uploads";
 const successCards = [
   {
     img: `${r2}/2024/11/rodion-kutsaiev-0VGG7cqTwCo-unsplash.jpg`,
-    title: "Accelerated Time-to-Market",
-    body: "With our streamlined processes and expert team, clients launch products faster, staying ahead of competitors.",
+    title: "Launch sooner",
+    body: "Products and websites go live faster, so you start earning from them sooner.",
   },
   {
     img: `${r2}/2024/11/christina-wocintechchat-com-UTw3j_aoIKM-unsplash.jpg`,
-    title: "Enhanced Operational Efficiency",
-    body: "We use task automation and improved workflows, allowing clients to focus on core business activities.",
+    title: "Less routine work",
+    body: "Repetitive tasks are automated, so your team spends its time on the business.",
   },
   {
     img: `${r2}/2024/11/thisisengineering-mvbtVeRVJzg-unsplash.jpg`,
-    title: "Improved Scalability and Flexibility",
-    body: "Our solutions are designed to grow with your business, making it easy to adapt to changing demands.",
+    title: "Room to grow",
+    body: "Systems that grow with you, and plans you can add to as you need more.",
   },
   {
     img: `${r2}/2024/11/thisisengineering-32PpagSzeGs-unsplash.jpg`,
-    title: "Stronger Security and Compliance",
-    body: "Clients benefit from robust security practices, ensuring applications meet industry standards.",
+    title: "Safer and audit-ready",
+    body: "Devices, data and systems protected, with the evidence ready when an auditor or customer asks.",
   },
 ];
 
@@ -89,7 +89,7 @@ export default function AboutPage() {
       <PageBanner
         icon="Users"
         title="About Redcloud Systems"
-        tagline="Engineering partners for ambitious businesses — building what's next since 2013."
+        tagline="Your technology department, taken care of. Building and running technology since 2013."
         breadcrumbs={[{ label: "About" }]}
         cta={{ label: "Talk to us", href: "/contact", icon: <ArrowRight className="h-4 w-4" /> }}
       />
@@ -100,18 +100,16 @@ export default function AboutPage() {
           <div className="lg:col-span-2">
             <p className="eyebrow">Our Mission</p>
             <h2 className="mt-4 text-3xl sm:text-4xl">
-              We are committed to creating the technologies and products of tomorrow.
+              We run the technology, so you can run the business.
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
-              Redcloud Systems is a boutique firm committed to creating high-impact digital assets
-              that run on-premise, in the cloud, and on mobile devices. Our mission is to help you
-              bring your ideas to life through visionary design, cutting-edge development, and
-              end-to-end support.
+              Your complete technology department, without the cost of building one. Websites,
+              security, cloud, AI and business software, kept running by one team for a monthly fee.
             </p>
             <p className="mt-4 leading-relaxed text-ink-600">
-              We make ideas come to life through the greatest consumer and business enabler of this
-              century — technology. We transform innovative concepts into tangible, functional
-              solutions that solve real-world challenges.
+              Since 2013 we have built websites, CRM systems, cloud platforms and custom software for
+              nonprofits, startups and enterprises. Now we also keep them running: monthly plans,
+              worked every day by our systems and checked by our engineers, with a report every month.
             </p>
           </div>
           <div className="flex items-start justify-center lg:justify-end">
@@ -145,14 +143,12 @@ export default function AboutPage() {
           <div className="px-8 py-16 lg:px-14 lg:py-20">
             <p className="eyebrow !text-brand-300">Together We Rise</p>
             <h2 className="mt-4 text-balance text-3xl !text-cream sm:text-4xl lg:text-5xl">
-              We Help Businesses Grow 10x Through The Smartest Combinations And Boldest Strokes Of
-              New Century Technology.
+              Technology that runs your business: for less, and better.
             </h2>
             <p className="mt-6 leading-relaxed text-ink-300">
-              By leveraging technology — the most powerful tool of this century — we enable both
-              consumers and businesses to achieve their goals with efficiency, scalability, and
-              precision. Our mission is to bridge the gap between vision and reality, creating
-              impactful digital experiences that drive growth and innovation.
+              Our plans do the routine work every day: checks, backups, updates and answers. Our
+              engineers stay accountable for the result. You spend less on technology, and less time
+              thinking about it.
             </p>
             <Link href="/contact" className="btn-primary mt-8 inline-flex">
               Contact Us <ArrowRight className="h-4 w-4" />
@@ -163,8 +159,8 @@ export default function AboutPage() {
 
       {/* Customer Growth and Success */}
       <section className="container py-20">
-        <p className="eyebrow text-center">Software Engineering for Everyone</p>
-        <h2 className="mt-4 text-center text-3xl sm:text-4xl">Customer Growth and Success</h2>
+        <p className="eyebrow text-center">What customers get</p>
+        <h2 className="mt-4 text-center text-3xl sm:text-4xl">Results our customers can see</h2>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {successCards.map((card) => (
             <div
@@ -195,7 +191,7 @@ export default function AboutPage() {
           <div>
             <p className="eyebrow">How We Work</p>
             <h2 className="mt-4 text-3xl sm:text-4xl">
-              Software development transforms industries.
+              One team for your whole technology.
             </h2>
             <p className="mt-5 leading-relaxed text-ink-600">
               From{" "}
@@ -262,16 +258,16 @@ export default function AboutPage() {
       <section className="bg-accent-950 py-20">
         <div className="container max-w-2xl text-center">
           <p className="eyebrow justify-center !text-brand-300">Get Involved</p>
-          <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">Join Us In Our Mission</h2>
+          <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">Talk to the team</h2>
           <p className="mx-auto mt-4 max-w-lg text-ink-300">
-            Together We Rise: Software Engineering for Everyone. Send us a message and let&apos;s
-            build something great.
+            Tell us what you want taken care of, or what you want built. We&apos;ll come back with
+            the plan that fits.
           </p>
           <LeadForm
             formKey="about-mission"
             tone="dark"
             className="mt-10 text-left"
-            submitLabel="Join the Mission"
+            submitLabel="Send message"
             fields={[
               { name: "first_name", label: "First name", required: true },
               { name: "last_name", label: "Last name", required: true },

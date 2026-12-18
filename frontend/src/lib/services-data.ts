@@ -76,7 +76,7 @@ export const serviceCatalog: ServiceCatalogItem[] = [
     title: "Custom Software Development",
     excerpt: "Bespoke web, mobile, and platform engineering built around your business.",
     description:
-      "From discovery through launch — web apps, mobile products, APIs, and legacy modernization with modern stacks and CI/CD from day one.",
+      "Web apps, mobile apps and integrations built around how your business works, then kept running after launch.",
     includes: [
       { label: "Web Application Development", href: "/services/custom-software-development" },
       { label: "Mobile Application Development", href: "/services/custom-software-development" },
@@ -126,7 +126,7 @@ export const serviceCatalog: ServiceCatalogItem[] = [
     title: "Digital Marketing",
     excerpt: "Performance marketing that compounds with your product and revenue goals.",
     description:
-      "SEO, paid acquisition, content, and analytics — tied back to leads, conversion, and measurable ROI.",
+      "Search, ads, content and email that bring more visitors and leads, measured every month.",
     includes: [
       { label: "Search Engine Optimization (SEO)", href: "/services/digital-marketing" },
       { label: "Pay-Per-Click (PPC) Advertising", href: "/services/digital-marketing" },
@@ -140,13 +140,15 @@ export const serviceCatalog: ServiceCatalogItem[] = [
     id: "managed-services",
     icon: "LifeBuoy",
     title: "Managed Services",
-    excerpt: "Proactive monitoring, maintenance, and ongoing support after launch.",
+    excerpt: "Your systems, devices, email and data kept running and protected, every month.",
     description:
-      "SLA-backed support, security patching, performance monitoring, and continuous improvement — so your systems stay healthy long after go-live.",
+      "Monitoring, backups, help desk, Microsoft 365 / Google Workspace and security, taken care of every month.",
     includes: [
-      { label: "Proactive Monitoring", href: "/services/ongoing-support" },
+      { label: "We spot problems before you do", href: "/services/ongoing-support" },
       { label: "Maintenance & Updates", href: "/services/ongoing-support" },
       { label: "Help Desk & Support", href: "/services/ongoing-support" },
+      { label: "Backups and recovery tests", href: "/services/ongoing-support" },
+      { label: "Microsoft 365 / Google Workspace", href: "/services/ongoing-support" },
       { label: "Website Care & Growth", href: "/landing/care-growth" },
     ],
     href: "/services/ongoing-support",

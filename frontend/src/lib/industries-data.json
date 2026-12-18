@@ -1,26 +1,16 @@
 {
  "not-for-profits": {
   "needs": [
-   "Streamlined donor management.",
-   "Increased operational efficiency.",
-   "Data-driven insights for better decision-making.",
-   "Budget-friendly business and technical solutions."
+   "Donors, volunteers and campaigns in one place",
+   "Less time on admin",
+   "Reports that show your impact",
+   "Technology that fits a nonprofit budget"
   ],
-  "intro": "https://pub-c1b896623cec4178be9c45516dbfacfb.r2.dev/uploads/2024/07/about-1.jpghttps://pub-c1b896623cec4178be9c45516dbfacfb.r2.dev/uploads/2024/07/about-2.jpg",
-  "stats": [
-   {
-    "value": "40%",
-    "label": "Increased donations"
-   },
-   {
-    "value": "25%",
-    "label": "Reduced administrative time"
-   }
-  ],
+  "intro": "Nonprofits have to do more with less. We set up the donor system, website and reporting you need, connect them together, and keep them secure and running, so more of your time and money goes to the mission.",
   "coreServices": [
    {
-    "title": "CRM Implementation for Non-Profits",
-    "description": "Build and implement a CRM system to manage donors, volunteers, and campaigns seamlessly",
+    "title": "Donor management (CRM)",
+    "description": "One system for donors, volunteers and campaigns.",
     "bullets": [
      "Centralize donor information to track contributions and engagement history",
      "Automate donor follow-ups with personalized email campaigns",
@@ -28,26 +18,26 @@
     ]
    },
    {
-    "title": "Website Development and Optimization",
-    "description": "Create user-friendly, responsive websites designed to increase online visibility and maximize fundraising efforts",
+    "title": "A website that raises money",
+    "description": "An easy-to-use website that gets you found and brings in donations.",
     "bullets": [
      "Design secure donation portals to simplify the giving process",
      "Implement SEO strategies to improve search rankings and attract more visitors",
-     "Optimize website loading speeds and mobile usability for a seamless experience"
+     "Optimize website loading speeds and mobile usability for a smooth experience"
     ]
    },
    {
-    "title": "Data Analytics and Reporting",
-    "description": "Leverage data to make informed decisions and demonstrate the impact of your organization’s efforts",
+    "title": "Reports that show your impact",
+    "description": "Use your data to decide well and show donors what their money achieved.",
     "bullets": [
      "Analyze donor trends to identify high-value supporters and retention strategies",
      "Track campaign performance metrics like conversion rates and ROI",
-     "Visualize impact reports to share with stakeholders and potential funders"
+     "Visualize impact reports to share with everyone involved and potential funders"
     ]
    },
    {
-    "title": "IT Support and Security",
-    "description": "Provide ongoing technical support and ensure the security of sensitive donor and organizational data",
+    "title": "IT support and security",
+    "description": "Ongoing help for your team, and donor data kept safe.",
     "bullets": [
      "Set up regular backups and disaster recovery protocols for critical systems",
      "Protect donor information with advanced cybersecurity measures",
@@ -58,26 +48,16 @@
  },
  "automotive": {
   "needs": [
-   "Optimized inventory and supply chain management.",
-   "Enhanced customer engagement and retention.",
-   "Predictive maintenance to reduce downtime.",
-   "Technical solutions for operational efficiency."
+   "Stock and parts managed well",
+   "Customers who come back",
+   "Maintenance spotted before breakdowns",
+   "Day-to-day work that runs smoothly"
   ],
-  "intro": "The automotive industry thrives on efficiency and customer satisfaction. Tailored technical services can streamline operations, optimize inventory management, and enhance customer engagement through data-driven insights. By leveraging advanced technologies, automotive businesses can reduce downtime, improve profitability, and deliver an exceptional customer experience.",
-  "stats": [
-   {
-    "value": "30%",
-    "label": "Faster service delivery"
-   },
-   {
-    "value": "20%",
-    "label": "Customer retention increase"
-   }
-  ],
+  "intro": "Automotive businesses win on efficiency and customer satisfaction. We connect your dealership, stock and customer systems so you spend less time on admin, reduce downtime and give customers a better experience, which means more profit.",
   "coreServices": [
    {
-    "title": "Dealership Management System",
-    "description": "Streamline dealership operations with integrated systems that optimize inventory, sales, and relationships",
+    "title": "Dealership system",
+    "description": "Stock, sales and customer relationships in one connected system.",
     "bullets": [
      "Automate inventory tracking to reduce stock shortages",
      "Manage sales processes and customer interactions in one platform",
@@ -85,8 +65,8 @@
     ]
    },
    {
-    "title": "Predictive Maintenance Solutions",
-    "description": "Use advanced analytics and IoT to anticipate vehicle maintenance needs and minimize downtime",
+    "title": "Maintenance before breakdowns",
+    "description": "Sensors and data that tell you a vehicle needs service before it fails.",
     "bullets": [
      "Monitor vehicle performance in real-time to predict part failures",
      "Schedule preventive maintenance to reduce repair costs",
@@ -94,8 +74,8 @@
     ]
    },
    {
-    "title": "Customer Relationship Management",
-    "description": "Enhance customer engagement with tailored CRM solutions designed for the automotive industry",
+    "title": "Customer management (CRM)",
+    "description": "Keep in touch with every customer, set up for the automotive trade.",
     "bullets": [
      "Personalize marketing campaigns to increase customer loyalty",
      "Track customer purchase history and preferences for upselling opportunities",
@@ -103,8 +83,8 @@
     ]
    },
    {
-    "title": "Supply Chain and Logistics Optimization",
-    "description": "Improve supply chain visibility and efficiency with data-driven solutions tailored to the automotive sector",
+    "title": "Parts and supply chain",
+    "description": "See where parts are and keep supply running smoothly.",
     "bullets": [
      "Implement real-time tracking of parts and vehicles during transit",
      "Optimize supply chain workflows to reduce lead times and costs",
@@ -115,26 +95,16 @@
  },
  "sports-management": {
   "needs": [
-   "Efficient team and player management",
-   "Enhanced event and facility operations",
-   "Data-driven insights for performance analysis",
-   "solutions for fan engagement and revenue growth"
+   "Teams and players managed easily",
+   "Events and venues that run smoothly",
+   "Performance data you can use",
+   "More fans and more revenue"
   ],
-  "intro": "The sports management industry demands a combination of operational efficiency and high fan engagement. Technical solutions can streamline team and event management, provide actionable performance insights, and deliver personalized fan experiences. By leveraging these innovations, organizations can boost profitability, optimize resources, and enhance the overall sports experience for players, fans, and stakeholders alike.",
-  "stats": [
-   {
-    "value": "30%",
-    "label": "Improvement in operational efficiency"
-   },
-   {
-    "value": "25%",
-    "label": "Increase in fan engagement"
-   }
-  ],
+  "intro": "Sports organisations need smooth operations and engaged fans. We connect team management, events and fan engagement, and give you performance data you can act on, so you make more money and use your resources better.",
   "coreServices": [
    {
-    "title": "Team and Player Performance Analytics",
-    "description": "Provide detailed performance analysis for teams and players using data-driven insights",
+    "title": "Team and player performance",
+    "description": "Clear performance data for every team and player.",
     "bullets": [
      "Track player stats and fitness metrics to enhance game strategies",
      "Use video analysis tools to review and improve team performance",
@@ -142,17 +112,17 @@
     ]
    },
    {
-    "title": "Event and Facility Management",
-    "description": "Optimize planning and operations for sports events and facilities",
+    "title": "Events and venues",
+    "description": "Plan and run events and venues with less effort.",
     "bullets": [
-     "Automate ticketing and seating arrangements for seamless event organization",
+     "Automate ticketing and seating arrangements for smooth event organization",
      "Monitor facility maintenance and scheduling through a centralized platform",
      "Manage vendor coordination and logistics for large-scale events"
     ]
    },
    {
-    "title": "Fan Engagement Solutions",
-    "description": "Enhance fan experiences with interactive and personalized engagement strategies",
+    "title": "Fan engagement",
+    "description": "Personal, interactive experiences that keep fans coming back.",
     "bullets": [
      "Develop mobile apps for live updates, ticket purchases, and merchandise",
      "Use AR/VR for immersive fan experiences during games and private events",
@@ -160,8 +130,8 @@
     ]
    },
    {
-    "title": "Sponsorship and Revenue Optimization",
-    "description": "Maximize sponsorship opportunities and streamline revenue generation",
+    "title": "Sponsorship and revenue",
+    "description": "Make the most of sponsors and simplify how money comes in.",
     "bullets": [
      "Analyze sponsorship performance metrics to demonstrate ROI to partners",
      "Integrate e-commerce solutions for merchandising and digital sales",
@@ -172,26 +142,16 @@
  },
  "real-estate": {
   "needs": [
-   "Efficient property and tenant management",
-   "Enhanced marketing for property listings",
-   "Data-driven market insights for better decisions",
-   "Scalable technology solutions for growth"
+   "Properties and tenants managed easily",
+   "Listings that get seen",
+   "Market data for better decisions",
+   "Technology that grows with you"
   ],
-  "intro": "The real estate industry thrives on efficiency and informed decision-making. Tailored technical solutions can streamline property management, optimize marketing efforts, and provide actionable market insights. By adopting the right technology, real estate businesses can improve operational efficiency, increase sales, and deliver superior experiences to clients and tenants.",
-  "stats": [
-   {
-    "value": "35%",
-    "label": "Faster property sales cycles"
-   },
-   {
-    "value": "20%",
-    "label": "Improved tenant satisfaction"
-   }
-  ],
+  "intro": "Real estate runs on speed and good decisions. We connect property management, listings marketing and market data, so you spend less time on admin, sell more and give clients and tenants a better experience.",
   "coreServices": [
    {
-    "title": "Property Management Systems (PMS)",
-    "description": "Implement integrated solutions for seamless property and tenant management",
+    "title": "Property management system",
+    "description": "Properties and tenants managed in one connected system.",
     "bullets": [
      "Automate rent collection and lease tracking",
      "Manage maintenance requests and service scheduling efficiently",
@@ -199,8 +159,8 @@
     ]
    },
    {
-    "title": "Real Estate Marketing Solutions",
-    "description": "Enhance visibility and reach for property listings with innovative marketing strategies",
+    "title": "Listings that get seen",
+    "description": "Marketing that puts your listings in front of more buyers.",
     "bullets": [
      "Develop dynamic websites with advanced search capabilities for listings",
      "SEO/PPC campaigns to attract potential buyers/tenants",
@@ -208,8 +168,8 @@
     ]
    },
    {
-    "title": "Market Analytics and Insights",
-    "description": "Provide actionable data to guide investment and sales strategies",
+    "title": "Market data you can act on",
+    "description": "Data that guides what to buy, sell and invest in.",
     "bullets": [
      "Analyze market trends to identify profitable investment",
      "Evaluate pricing strategies based on historical data and predictive modeling",
@@ -217,8 +177,8 @@
     ]
    },
    {
-    "title": "CRM for Real Estate",
-    "description": "Streamline client interactions and lead management with customized CRM systems",
+    "title": "Client management (CRM)",
+    "description": "Every client and lead followed up, in a system built for you.",
     "bullets": [
      "Track potential buyers and renters throughout the sales funnel",
      "Automate follow-ups and reminders for property viewings",
@@ -229,26 +189,16 @@
  },
  "startups": {
   "needs": [
-   "Streamlined product development processes",
-   "Enhanced operational and financial efficiency",
-   "Data-driven strategies for scaling",
-   "Cost-effective, scalable technology solutions"
+   "A product built and tested fast",
+   "Money and time used well",
+   "Clear data on what's working",
+   "Technology that grows with you"
   ],
-  "intro": "Startups face unique challenges of limited resources, rapid iteration, and scaling demands. Tailored technical services help streamline product development, manage operations efficiently, and provide data-driven strategies for growth. By leveraging agile and scalable technology solutions, startups can focus on innovation and market penetration without compromising their budget or timeline.",
-  "stats": [
-   {
-    "value": "50%",
-    "label": "Faster product launch"
-   },
-   {
-    "value": "20%",
-    "label": "Reduced operational costs"
-   }
-  ],
+  "intro": "Startups have little money, need to move fast and must be ready to grow. We build your first product quickly, run the project in short steps, and set up cloud and marketing that grow with you, so you can focus on customers without blowing your budget or timeline.",
   "coreServices": [
    {
-    "title": "MVP Development and Prototyping",
-    "description": "Turn ideas into actionable prototypes and Minimum Viable Products (MVPs) to test and validate in the market",
+    "title": "Your first product (MVP)",
+    "description": "Turn the idea into a working product you can test with real customers.",
     "bullets": [
      "Rapid prototyping to iterate on product ideas efficiently and repetitively",
      "Develop functional MVPs to gather feedback from early adopters",
@@ -256,8 +206,8 @@
     ]
    },
    {
-    "title": "Agile and Project Management",
-    "description": "Utilize agile methodologies to manage product development and ensure timely delivery of goals",
+    "title": "Project management",
+    "description": "Short, steady delivery cycles so goals are met on time.",
     "bullets": [
      "Break projects into sprints for iterative progress and regular feedback",
      "Use collaborative tools to align cross-functional teams",
@@ -265,8 +215,8 @@
     ]
    },
    {
-    "title": "Scalable Cloud Infrastructure",
-    "description": "Build robust, cloud-based infrastructures that grow with your business",
+    "title": "Cloud that grows with you",
+    "description": "Reliable cloud systems that grow as you do.",
     "bullets": [
      "Deploy scalable serverless architectures to handle traffic surges",
      "Ensure data security with advanced cloud-based solutions",
@@ -274,8 +224,8 @@
     ]
    },
    {
-    "title": "Data-Driven Marketing Solutions",
-    "description": "Leverage data and analytics to craft marketing strategies that drive growth and customer acquisition",
+    "title": "Marketing that finds customers",
+    "description": "Data-led marketing that brings in customers.",
     "bullets": [
      "Use customer insights to create targeted campaigns and boost conversions",
      "Optimize marketing spend with ROI-focused analytics",
@@ -286,26 +236,16 @@
  },
  "healthcare": {
   "needs": [
-   "Efficient patient and appointment management",
-   "Enhanced data security and compliance",
-   "Actionable insights for better decision-making",
-   "Scalable, cost-effective healthcare solutions"
+   "Patients and appointments managed easily",
+   "Patient data kept secure and compliant",
+   "Information that helps you decide",
+   "Technology that is affordable and grows with you"
   ],
-  "intro": "The healthcare industry demands precision, efficiency, and security. Tailored technical solutions can streamline patient care management, ensure data compliance, and provide actionable insights to enhance outcomes. By adopting innovative technologies, healthcare providers can improve operational efficiency, protect sensitive patient information, and focus on delivering high-quality care.",
-  "stats": [
-   {
-    "value": "30%",
-    "label": "Faster patient care processes"
-   },
-   {
-    "value": "30%",
-    "label": "Reduced administrative costs"
-   }
-  ],
+  "intro": "Healthcare needs precision, efficiency and security. We connect patient care systems, keep data compliant and give you information you can act on, so you run more efficiently, protect patient information and focus on care.",
   "coreServices": [
    {
-    "title": "Patient Management Systems",
-    "description": "Centralized systems to manage patient records, appointments, and communications efficiently",
+    "title": "Patient management",
+    "description": "Patient records, appointments and messages in one place.",
     "bullets": [
      "Automate appointment scheduling and reminders to reduce no-shows",
      "Maintain accurate, secure patient records with cloud-based solutions",
@@ -313,8 +253,8 @@
     ]
    },
    {
-    "title": "Telemedicine and Virtual Care Solutions",
-    "description": "Enable remote consultations and improve accessibility with secure telehealth platforms",
+    "title": "Telehealth and virtual care",
+    "description": "Secure video visits that make care easier to reach.",
     "bullets": [
      "Facilitate video consultations for better patient access to care",
      "Integrate virtual monitoring devices for real-time health tracking",
@@ -322,8 +262,8 @@
     ]
    },
    {
-    "title": "Data Analytics and Reporting",
-    "description": "Utilize analytics to gain insights into patient care and operational performance",
+    "title": "Reports on care and operations",
+    "description": "See how patient care and operations are performing.",
     "bullets": [
      "Analyze patient demographics to improve treatment plans",
      "Track operational KPIs to optimize resource allocation",
@@ -331,8 +271,8 @@
     ]
    },
    {
-    "title": "Cybersecurity and Compliance",
-    "description": "Protect sensitive patient data and ensure compliance with healthcare regulations",
+    "title": "Security and compliance",
+    "description": "Patient data protected and healthcare rules met.",
     "bullets": [
      "Implement advanced encryption to secure medical records",
      "Conduct regular security audits to maintain compliance",
@@ -343,26 +283,16 @@
  },
  "manufacturing": {
   "needs": [
-   "Enhanced production planning and scheduling",
-   "Streamlined supply chain operations",
-   "Predictive maintenance for reduced downtime",
-   "Data-driven decision-making for growth"
+   "Better production planning",
+   "A smoother supply chain",
+   "Breakdowns spotted before they happen",
+   "Data that helps you grow"
   ],
-  "intro": "The manufacturing industry relies on efficiency, precision, and innovation to remain competitive. Tailored technical solutions help optimize production workflows, improve supply chain visibility, and reduce equipment downtime through predictive maintenance. By leveraging advanced technologies, manufacturers can boost operational efficiency, meet demand, and maximize profitability.",
-  "stats": [
-   {
-    "value": "30%",
-    "label": "Increased production efficiency"
-   },
-   {
-    "value": "25%",
-    "label": "Reduced operational costs"
-   }
-  ],
+  "intro": "Manufacturers compete on efficiency and precision. We help you plan production, see your whole supply chain and spot equipment problems before they cause downtime, so you meet demand and make more profit.",
   "coreServices": [
    {
-    "title": "Production Planning and Automation",
-    "description": "Implement intelligent systems to optimize production schedules and automate workflows",
+    "title": "Production planning and automation",
+    "description": "Smarter production schedules and automated work.",
     "bullets": [
      "Use real-time data to adjust production schedules dynamically",
      "Automate repetitive tasks to reduce manual errors and labor costs",
@@ -370,17 +300,17 @@
     ]
    },
    {
-    "title": "Supply Chain and Inventory Management",
-    "description": "Enhance visibility and efficiency across supply chain operations with integrated solutions",
+    "title": "Supply chain and inventory",
+    "description": "See and manage your whole supply chain in one place.",
     "bullets": [
      "Optimize inventory levels with real-time demand forecasting",
      "Track shipments and raw materials with IoT-enabled monitoring",
-     "Centralize supplier communications for seamless collaboration"
+     "Centralize supplier communications for smooth collaboration"
     ]
    },
    {
-    "title": "Predictive Maintenance Solutions",
-    "description": "Use advanced analytics to predict and prevent equipment failures",
+    "title": "Breakdowns prevented",
+    "description": "Data that warns you before equipment fails.",
     "bullets": [
      "Monitor machine performance with IoT sensors to anticipate maintenance needs",
      "Schedule proactive repairs to avoid costly unplanned downtime",
@@ -388,8 +318,8 @@
     ]
    },
    {
-    "title": "Data Analytics for Manufacturing",
-    "description": "Leverage data insights to optimize operations and support strategic decisions",
+    "title": "Data for better decisions",
+    "description": "Insight from your own data to run operations better.",
     "bullets": [
      "Analyze production data to identify inefficiencies",
      "Use dashboards to monitor overall equipment effectiveness (OEE)",
@@ -400,26 +330,16 @@
  },
  "education": {
   "needs": [
-   "Effective classroom and curriculum management",
-   "Enhanced student engagement and retention",
-   "Data-driven decision-making for academic success",
-   "Scalable solutions for growth and accessibility"
+   "Classes and courses managed easily",
+   "Students who stay engaged",
+   "Data that helps students succeed",
+   "Technology that grows and is easy to access"
   ],
-  "intro": "Educational institutions face growing demands for personalized learning, efficient administration, and data-driven insights. Tailored technical solutions can streamline classroom management, improve student engagement, and optimize institutional operations. By leveraging modern technology, schools and universities can provide better educational experiences, make informed decisions, and foster an environment for academic excellence.",
-  "stats": [
-   {
-    "value": "50%",
-    "label": "Improvement in administrative efficiency"
-   },
-   {
-    "value": "30%",
-    "label": "Increase in student engagement"
-   }
-  ],
+  "intro": "Schools and universities need personal learning, efficient administration and good information. We connect classroom tools, student records and reporting, so you give students a better experience, decide with better information and help everyone do well.",
   "coreServices": [
    {
-    "title": "Learning Management Systems (LMS)",
-    "description": "Centralized platforms for managing courses, tracking progress, and enhancing online or hybrid learning experiences",
+    "title": "Learning management (LMS)",
+    "description": "Courses, progress and online or hybrid learning in one place.",
     "bullets": [
      "Create and manage digital course content for accessible learning",
      "Automate grading and feedback to save instructor time",
@@ -427,8 +347,8 @@
     ]
    },
    {
-    "title": "Student Information Systems (SIS)",
-    "description": "Streamline student data management, from enrollment to graduation",
+    "title": "Student records (SIS)",
+    "description": "Student information managed from enrollment to graduation.",
     "bullets": [
      "Automate enrollment, scheduling, and grade reporting",
      "Centralize student profiles for better administrative oversight",
@@ -436,8 +356,8 @@
     ]
    },
    {
-    "title": "Data-Driven Academic Insights",
-    "description": "Leverage analytics to track and improve institutional and student performance",
+    "title": "Data on student success",
+    "description": "Track and improve how students and the institution are doing.",
     "bullets": [
      "Identify at-risk students and provide targeted interventions",
      "Analyze exam results to refine curriculum strategies",
@@ -445,8 +365,8 @@
     ]
    },
    {
-    "title": "Collaborative and Remote Learning Tools",
-    "description": "Equip educators and students with tools to foster collaboration and accessibility",
+    "title": "Collaboration and remote learning",
+    "description": "Tools that help teachers and students work together from anywhere.",
     "bullets": [
      "Enable video-based remote classes with interactive tools",
      "Use digital whiteboards for collaborative problem-solving and interactive learning",
@@ -457,26 +377,16 @@
  },
  "entertainment": {
   "needs": [
-   "Efficient content management systems",
-   "Enhanced audience engagement and insights",
-   "Scalable solutions for global reach",
-   "Data-driven strategies for growth"
+   "Content managed in one place",
+   "Audiences you understand",
+   "Reach that grows worldwide",
+   "Data that helps you grow"
   ],
-  "intro": "The entertainment industry thrives on delivering compelling content, engaging audiences, and managing operations effectively. Tailored technical solutions can simplify content management, analyze audience behavior, and scale for growing demand. By leveraging advanced technologies, entertainment businesses can focus on creativity while ensuring seamless delivery and a better audience experience.",
-  "stats": [
-   {
-    "value": "45%",
-    "label": "Improved content delivery speed"
-   },
-   {
-    "value": "35%",
-    "label": "Increased audience engagement"
-   }
-  ],
+  "intro": "Entertainment is about great content, engaged audiences and smooth operations. We make content easier to manage, help you understand your audience and handle growing demand, so you can focus on creating while delivery runs smoothly.",
   "coreServices": [
    {
-    "title": "Content Management and Distribution",
-    "description": "Centralized systems for organizing, managing, and distributing content across multiple platforms",
+    "title": "Content management and distribution",
+    "description": "Organise and deliver your content across every platform.",
     "bullets": [
      "Streamline media file workflows for faster publishing",
      "Automate metadata tagging for better content organization",
@@ -484,8 +394,8 @@
     ]
    },
    {
-    "title": "Audience Analytics and Insights",
-    "description": "Leverage data to understand audience preferences and optimize content strategies",
+    "title": "Audience insight",
+    "description": "Understand what your audience wants and plan content around it.",
     "bullets": [
      "Analyze viewer habits to inform programming decisions",
      "Use real-time data to personalize recommendations for users",
@@ -493,17 +403,17 @@
     ]
    },
    {
-    "title": "Digital Rights Management (DRM)",
-    "description": "Secure content with robust rights management systems to protect intellectual property",
+    "title": "Content protected (DRM)",
+    "description": "Your content and rights protected.",
     "bullets": [
-     "Implement end-to-end encryption to prevent piracy of digital content",
+     "Implement full encryption to prevent piracy of digital content",
      "Manage licensing agreements and track usage rights for multiple video, audio formats",
      "Enable secure streaming for premium content"
     ]
    },
    {
-    "title": "Event Management and Ticketing",
-    "description": "Simplify event planning and ticket sales with integrated platforms",
+    "title": "Events and ticketing",
+    "description": "Plan events and sell tickets in one connected system.",
     "bullets": [
      "Enable online and mobile ticket purchasing with real-time availability updates",
      "Track attendance/audience preferences for future",
@@ -514,26 +424,16 @@
  },
  "hospitality": {
   "needs": [
-   "Seamless guest management systems",
-   "Increased operational efficiency and cost savings",
-   "Data-driven insights to improve services",
-   "Scalable solutions for growing demands"
+   "Guests managed smoothly",
+   "Lower running costs",
+   "Information that improves service",
+   "Technology that handles busy times"
   ],
-  "intro": "In the competitive hospitality industry, delivering outstanding guest experiences while maintaining operational efficiency is critical. Tailored technical solutions can optimize bookings, streamline management processes, and provide actionable insights to improve service quality. With the right technology, hotels, resorts, and hospitality providers can exceed guest expectations and drive long-term success.",
-  "stats": [
-   {
-    "value": "45%",
-    "label": "Improved content delivery speed"
-   },
-   {
-    "value": "35%",
-    "label": "Increased audience engagement"
-   }
-  ],
+  "intro": "Hospitality is competitive: guests expect a great experience and margins are tight. We connect bookings, management and point of sale, and give you information that improves service, so you exceed guest expectations and grow.",
   "coreServices": [
    {
-    "title": "Property Management Systems (PMS)",
-    "description": "Centralized systems to manage reservations, check-ins, and operational workflows",
+    "title": "Property management system",
+    "description": "Reservations, check-ins and daily work in one place.",
     "bullets": [
      "Automate room bookings with real-time availability updates",
      "Streamline front desk operations to reduce check-in times and increase customer satisfaction",
@@ -541,8 +441,8 @@
     ]
    },
    {
-    "title": "Guest Engagement and Personalization",
-    "description": "Enhance guest experiences with personalized services and communication tools",
+    "title": "Guest engagement",
+    "description": "Personal service and communication guests remember.",
     "bullets": [
      "Use CRM systems to tailor offers based on guest preferences",
      "Enable mobile apps for self-check-ins and concierge services",
@@ -550,8 +450,8 @@
     ]
    },
    {
-    "title": "Revenue Management and Analytics",
-    "description": "Use advanced analytics to optimize pricing strategies and maximize revenue",
+    "title": "Pricing and revenue",
+    "description": "Set the right price and make the most of every room.",
     "bullets": [
      "Implement dynamic pricing based on occupancy trends and market data",
      "Monitor key performance metrics (e.g., RevPAR, ADR) in real-time",
@@ -559,8 +459,8 @@
     ]
    },
    {
-    "title": "Integrated Point of Sale (POS) Systems",
-    "description": "Streamline transactions across dining, retail, and other on-site services",
+    "title": "Point of sale",
+    "description": "One checkout across dining, retail and other services.",
     "bullets": [
      "Enable mobile and contactless payment options",
      "Centralize billing for room charges, dining, and spa services",
@@ -571,26 +471,16 @@
  },
  "logistics": {
   "needs": [
-   "Real-time shipment tracking",
-   "Streamlined warehouse and inventory management",
-   "Data-driven supply chain decisions",
-   "Scalable solutions for growth and demand surges"
+   "Shipments tracked as they move",
+   "Warehouse and stock managed well",
+   "Supply chain decisions based on data",
+   "Technology that handles busy periods"
   ],
-  "intro": "https://pub-c1b896623cec4178be9c45516dbfacfb.r2.dev/uploads/2024/07/about-1.jpghttps://pub-c1b896623cec4178be9c45516dbfacfb.r2.dev/uploads/2024/07/about-2.jpg",
-  "stats": [
-   {
-    "value": "40%",
-    "label": "Reduction in delivery delays"
-   },
-   {
-    "value": "30%",
-    "label": "Increase in operational efficiency"
-   }
-  ],
+  "intro": "Logistics customers expect to know where their goods are and to get them on time. We connect shipment tracking, warehouse and stock management, fleet routing and supply chain data, so you deliver reliably, cut transport costs and handle busy periods.",
   "coreServices": [
    {
-    "title": "Real-Time Shipment Tracking",
-    "description": "Ensure transparency and enhance customer trust with end-to-end tracking systems",
+    "title": "Shipment tracking",
+    "description": "Tracking from pickup to delivery that builds customer trust.",
     "bullets": [
      "Monitor shipments across geographies with GPS-enabled solutions",
      "Provide customers with real-time updates and notifications",
@@ -598,8 +488,8 @@
     ]
    },
    {
-    "title": "Warehouse and Inventory Management",
-    "description": "Optimize storage, streamline processes, and minimize waste with intelligent systems",
+    "title": "Warehouse and inventory",
+    "description": "Use space well, work faster and waste less.",
     "bullets": [
      "Implement automated inventory replenishment systems",
      "Use AI to optimize warehouse layouts for faster order picking",
@@ -607,8 +497,8 @@
     ]
    },
    {
-    "title": "Route Optimization and Fleet Management",
-    "description": "Maximize fleet efficiency and reduce transportation costs with smart routing solutions",
+    "title": "Routes and fleet",
+    "description": "Better routes and lower transport costs.",
     "bullets": [
      "Plan the most efficient delivery routes using AI algorithms",
      "Monitor driver performance and fuel consumption for cost savings",
@@ -616,8 +506,8 @@
     ]
    },
    {
-    "title": "Supply Chain Analytics",
-    "description": "Leverage data to improve decision-making and anticipate market trends",
+    "title": "Supply chain data",
+    "description": "Use your data to decide well and see trends coming.",
     "bullets": [
      "Analyze delivery data to identify and eliminate inefficiencies",
      "Use predictive analytics to prepare for seasonal demand spikes",
@@ -628,35 +518,25 @@
  },
  "finance": {
   "needs": [
-   "Robust data security and compliance solutions",
-   "Streamlined transaction and payment systems",
-   "Data-driven decision-making tools",
-   "Personalized customer engagement platforms"
+   "Data kept secure and compliant",
+   "Payments that run smoothly",
+   "Tools that help you decide",
+   "Personal service for every customer"
   ],
-  "intro": "The finance industry requires cutting-edge technology to manage risks, ensure compliance, and meet the growing demand for seamless digital services. Tailored software solutions enable financial institutions to enhance operational efficiency, secure sensitive data, and deliver personalized experiences to customers. By adopting advanced tools, businesses can maintain their competitive edge in a rapidly evolving landscape.",
-  "stats": [
-   {
-    "value": "30%",
-    "label": "Faster transaction processing times"
-   },
-   {
-    "value": "40%",
-    "label": "Improved customer satisfaction"
-   }
-  ],
+  "intro": "Financial firms must manage risk, stay compliant and offer easy digital service. We build secure payment, compliance, reporting and customer systems, so you run efficiently, protect sensitive data and give customers a personal experience.",
   "coreServices": [
    {
-    "title": "Secure Payment/Transaction Systems",
-    "description": "Build reliable and scalable payment platforms to meet customer demands",
+    "title": "Payments and transactions",
+    "description": "Reliable payment systems that keep up with demand.",
     "bullets": [
-     "Integrate payment gateways for seamless online transactions",
+     "Integrate payment gateways for smooth online transactions",
      "Implement fraud detection systems to secure transactions",
      "Develop mobile banking apps with secure, real-time updates"
     ]
    },
    {
-    "title": "Risk and Compliance Management",
-    "description": "Ensure regulatory compliance and minimize financial risks",
+    "title": "Risk and compliance",
+    "description": "Meet regulations and reduce financial risk.",
     "bullets": [
      "Automate compliance reporting to meet global regulations",
      "Implement systems for KYC (Know Your Customer) and AML (Anti-Money Laundering)",
@@ -664,8 +544,8 @@
     ]
    },
    {
-    "title": "Data Analytics and Financial Insights",
-    "description": "Leverage data for smarter decision-making and trend analysis",
+    "title": "Financial data and insight",
+    "description": "Use data to decide better and spot trends.",
     "bullets": [
      "Build dashboards for real-time performance monitoring",
      "Use predictive analytics for investment and loan decisions",
@@ -673,8 +553,8 @@
     ]
    },
    {
-    "title": "CRM for Finance",
-    "description": "Enhance customer engagement and retention with tailored solutions",
+    "title": "Customer management (CRM)",
+    "description": "Engage and keep customers with systems built for finance.",
     "bullets": [
      "Develop CRM systems for personalized financial advice",
      "Enable automated reminders for payments and renewals",

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/content";
-import { divisions } from "@/lib/divisions";
-import { solutionDetails } from "@/lib/solutions-detail-data";
+import { divisions, FOOTER_LABELS } from "@/lib/divisions";
 import { Logo } from "./logo";
 
 interface FooterLink {
@@ -62,11 +61,21 @@ const companyLinks: FooterLink[] = [
 ];
 
 /** Every link in a division, in menu order. */
+/** Menu items left out of the footer because another footer link already covers them. */
+const FOOTER_SKIP = [
+  "/compliance", // same ground as "Monthly compliance", and each program is listed
+  "/landing/executive-intelligence", // same as "Business numbers"
+];
+
+
 function divisionLinks(title: string): { href: string; links: FooterLink[] } {
   const d = divisions.find((x) => x.title === title)!;
   return {
     href: d.href,
-    links: d.groups.flatMap((g) => g.items.map((i) => ({ label: i.title, href: i.href }))),
+    links: d.groups
+      .flatMap((g) => g.items)
+      .filter((i) => !FOOTER_SKIP.includes(i.href))
+      .map((i) => ({ label: FOOTER_LABELS[i.href] ?? i.title, href: i.href })),
   };
 }
 
@@ -75,6 +84,7 @@ const managed = divisionLinks("Managed IT & Security");
 const ai = divisionLinks("AI");
 const enterprise = divisionLinks("Enterprise");
 const industryLinks = divisionLinks("Industries");
+const results = divisionLinks("Results");
 
 export function SiteFooter() {
   return (
@@ -116,7 +126,7 @@ export function SiteFooter() {
           title="Results"
           overviewHref="/solutions"
           colSpan={2}
-          links={solutionDetails.map((s) => ({ label: s.title, href: `/solutions/${s.slug}` }))}
+          links={results.links}
         />
       </div>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { submitLead } from "@/lib/api";
 
@@ -11,6 +11,8 @@ export interface Field {
   required?: boolean;
   options?: string[];
   full?: boolean;
+  /** Pre-select this field from a URL query value: maps the value to an option. */
+  fromQuery?: { param: string; map: Record<string, string> };
 }
 
 const fieldClass = {
@@ -35,6 +37,16 @@ export function LeadForm({
 }) {
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
   const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    for (const f of fields) {
+      const v = f.fromQuery && q.get(f.fromQuery.param);
+      const option = v ? f.fromQuery!.map[v] : undefined;
+      const el = option ? (document.getElementById(f.name) as HTMLSelectElement | null) : null;
+      if (el && option) el.value = option;
+    }
+  }, [fields]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();

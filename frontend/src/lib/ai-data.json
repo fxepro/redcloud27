@@ -2,33 +2,33 @@
  "real-estate-ai": {
   "useCases": [
    {
-    "category": "CRM & Lead Management",
+    "category": "Leads and clients (CRM)",
     "tools": [
      "Salesforce",
      "HubSpot",
      "Zoho CRM"
     ],
     "capabilities": [
-     "AI-driven insights for deal predictions",
-     "SEO/PPC campaigns to attract potential buyers/tenants",
+     "Shows which deals are likely to close",
+     "Search and paid ads that bring in buyers and tenants",
      "Tracks customer interactions across platforms"
     ]
    },
    {
-    "category": "Website & IDX Integration",
+    "category": "Your website and live listings",
     "tools": [
      "WordPress + Realtyna IDX Plugin",
      "Wix with MLS Integration",
      "Squarespace + IDX Broker"
     ],
     "capabilities": [
-     "Provides real-time MLS listings on your website",
-     "Enhances SEO for organic traffic",
+     "Live MLS listings on your website",
+     "Helps your site get found in search",
      "Integrates lead capture features"
     ]
    },
    {
-    "category": "Marketing & Automation",
+    "category": "Marketing that runs itself",
     "tools": [
      "Google Ads & Facebook Ads",
      "Mailchimp / ActiveCampaign",
@@ -36,21 +36,21 @@
     ],
     "capabilities": [
      "Automates engagement with potential buyers",
-     "AI-driven ad optimization for better ROI",
+     "Ads tuned to get more from your budget",
      "Consistent brand presence across social platforms"
     ]
    },
    {
-    "category": "AI & Chatbots for Lead Conversion",
+    "category": "Chat that turns visitors into leads",
     "tools": [
      "ChatGPT API",
      "Drift / Intercom",
      "ManyChat"
     ],
     "capabilities": [
-     "24/7 customer engagement without human agents",
-     "AI-driven responses improve lead conversion",
-     "Helps in scheduling property visits automatically"
+     "Answers enquiries day and night",
+     "Quick replies that turn more enquiries into leads",
+     "Books property viewings automatically"
     ]
    }
   ]
@@ -58,7 +58,7 @@
  "non-for-profit-ai": {
   "useCases": [
    {
-    "category": "Donor & Fundraising Management",
+    "category": "Donors and fundraising",
     "tools": [
      "Salesforce Nonprofit Cloud",
      "Bloomerang",
@@ -66,12 +66,12 @@
     ],
     "capabilities": [
      "Tracks donor interactions and automates follow-ups",
-     "AI-powered insights for donor retention",
-     "Streamlines grant applications and funding opportunities"
+     "Shows which donors may stop giving",
+     "Simplifies grant applications and funding opportunities"
     ]
    },
    {
-    "category": "Website & Donation Processing",
+    "category": "Your website and online giving",
     "tools": [
      "WordPress + GiveWP",
      "Wix / Squarespace + PayPal or Stripe",
@@ -84,7 +84,7 @@
     ]
    },
    {
-    "category": "Digital Marketing & Community Engagement",
+    "category": "Marketing and community",
     "tools": [
      "Google Ad Grants",
      "Canva / Adobe Express",
@@ -92,12 +92,12 @@
     ],
     "capabilities": [
      "Maximizes outreach with free Google Ads",
-     "AI-generated visuals for compelling campaigns",
+     "Campaign images created for you",
      "Automates multi-channel engagement (email, social, SMS)"
     ]
    },
    {
-    "category": "AI Chatbots & Volunteer Coordination",
+    "category": "Chat and volunteer scheduling",
     "tools": [
      "ChatGPT API / ManyChat",
      "Golden / VolunteerMatch",
@@ -106,7 +106,7 @@
     "capabilities": [
      "Automates responses for FAQs and donation queries",
      "Matches volunteers based on skills & availability",
-     "Streamlines volunteer scheduling & engagement"
+     "Simplifies volunteer scheduling & engagement"
     ]
    }
   ]
@@ -114,46 +114,46 @@
  "automotive-ai": {
   "useCases": [
    {
-    "category": "AI-Driven CRM & Lead Management",
+    "category": "Leads and customers (CRM)",
     "tools": [
      "Salesforce Automotive Cloud",
      "HubSpot CRM",
      "VinSolutions"
     ],
     "capabilities": [
-     "AI predicts customer purchase intent & preferences",
+     "Predicts customer purchase intent & preferences",
      "Automates follow-ups & personalized engagement",
      "Integrates with dealership inventory & financing options"
     ]
    },
    {
-    "category": "Website & Online Sales Platforms",
+    "category": "Your website and online sales",
     "tools": [
      "Dealer.com",
      "CarNow / Roadster",
      "Magento / Shopify + Automotive Add-ons"
     ],
     "capabilities": [
-     "AI-driven recommendations for buyers",
-     "Streamlined online car purchases & financing",
+     "Suggests the right car to each buyer",
+     "Simpler online car purchases & financing",
      "Inventory visibility with real-time updates"
     ]
    },
    {
-    "category": "AI-Powered Marketing & Customer Engagement",
+    "category": "Marketing and customer contact",
     "tools": [
      "Google Ads AI + Meta Ads",
      "Drift / Intercom",
      "Canva / Adobe Express"
     ],
     "capabilities": [
-     "AI improves ad spend efficiency & personalization",
+     "Improves ad spend efficiency & personalization",
      "Chatbots handle inquiries & schedule test drives",
      "Automates social media & email marketing"
     ]
    },
    {
-    "category": "Predictive Maintenance & IoT-Connected Vehicles",
+    "category": "Maintenance before breakdowns",
     "tools": [
      "Otonomo",
      "Uptake / Samsara",
@@ -161,7 +161,7 @@
     ],
     "capabilities": [
      "Predicts vehicle maintenance needs to prevent breakdowns",
-     "AI-driven diagnostics for faster repairs",
+     "Faster fault finding for quicker repairs",
      "Connected fleet tracking for logistics & ride-sharing"
     ]
    }
@@ -170,46 +170,46 @@
  "healthcare-ai": {
   "useCases": [
    {
-    "category": "AI-Powered Patient Management & CRM",
+    "category": "Patients and follow-up",
     "tools": [
      "Salesforce Health Cloud",
      "Epic / Cerner",
      "Zoho CRM for Healthcare"
     ],
     "capabilities": [
-     "AI predicts patient needs and recommends personalized care",
+     "Predicts patient needs and recommends personalized care",
      "Automates patient communication and follow-ups",
      "Integrates with EHR for real-time patient tracking"
     ]
    },
    {
-    "category": "Telemedicine & Virtual Care Platforms",
+    "category": "Telehealth and virtual care",
     "tools": [
      "Teladoc Health",
      "Doxy.me / Amwell",
      "Babylon Health"
     ],
     "capabilities": [
-     "AI triages symptoms and suggests next steps",
+     "Triages symptoms and suggests next steps",
      "Expands healthcare access with remote consultations",
      "Reduces in-person visits for non-critical cases"
     ]
    },
    {
-    "category": "AI-Powered Medical Imaging & Diagnostics",
+    "category": "Medical imaging and diagnosis support",
     "tools": [
      "Qure.ai / Aidoc",
      "IBM Watson Health",
      "PathAI"
     ],
     "capabilities": [
-     "Enhances accuracy in diagnosing diseases",
+     "Improves accuracy in diagnosing diseases",
      "Speeds up radiology and pathology workflows",
      "Reduces diagnostic errors"
     ]
    },
    {
-    "category": "AI Chatbots & Virtual Health Assistants",
+    "category": "Patient questions and reminders",
     "tools": [
      "Infermedica",
      "Florence / Ada Health",
@@ -217,7 +217,7 @@
     ],
     "capabilities": [
      "Provides instant responses to patient queries",
-     "AI automates appointment scheduling and reminders",
+     "Automates appointment scheduling and reminders",
      "Improves efficiency in hospital front-desk operations"
     ]
    }
@@ -226,54 +226,54 @@
  "manufacturing-ai": {
   "useCases": [
    {
-    "category": "AI-Driven ERP & Supply Chain Management",
+    "category": "Supply chain and planning (ERP)",
     "tools": [
      "SAP S/4HANA",
      "Oracle SCM Cloud",
      "Infor CloudSuite Industrial"
     ],
     "capabilities": [
-     "AI predicts supply chain disruptions and demand fluctuations",
+     "Predicts supply chain disruptions and demand fluctuations",
      "Automates procurement, inventory, and logistics",
-     "Enhances visibility and efficiency across the supply chain"
+     "Improves visibility and efficiency across the supply chain"
     ]
    },
    {
-    "category": "AI for Predictive Maintenance & Industrial IoT (IIoT)",
+    "category": "Machines and sensors watched",
     "tools": [
      "Uptake / Augury",
      "PTC ThingWorx / GE Predix",
      "Siemens MindSphere"
     ],
     "capabilities": [
-     "AI detects early signs of machine failures to reduce downtime",
+     "Detects early signs of machine failures to reduce downtime",
      "Monitors real-time data from sensors & IoT devices",
      "Reduces maintenance costs and increases equipment lifespan"
     ]
    },
    {
-    "category": "Smart Manufacturing Execution Systems (MES)",
+    "category": "Production scheduling",
     "tools": [
      "Rockwell Automation / Siemens Opcenter",
      "AVEVA / Plex Systems",
      "Tulip"
     ],
     "capabilities": [
-     "AI improves production scheduling and process efficiency",
-     "Real-time data insights for production line optimization",
-     "Enhances compliance and quality control"
+     "Improves production scheduling and process efficiency",
+     "Live production data to run the line better",
+     "Improves compliance and quality control"
     ]
    },
    {
-    "category": "AI-Based Quality Control & Defect Detection",
+    "category": "Quality checks and defects",
     "tools": [
      "IBM Watson Visual Inspector",
      "Landing AI / Neurala",
      "Microsoft AI for Manufacturing"
     ],
     "capabilities": [
-     "AI detects defects in real-time with high accuracy",
-     "Reduces waste and enhances product quality",
+     "Detects defects in real-time with high accuracy",
+     "Reduces waste and improves product quality",
      "Automates quality assurance processes"
     ]
    }
@@ -282,53 +282,53 @@
  "sports-management-ai": {
   "useCases": [
    {
-    "category": "AI-Powered Athlete Performance & Injury Prevention",
+    "category": "Player performance and injuries",
     "tools": [
      "Catapult / STATSports",
      "Zone7 / Kitman Labs",
      "Hudl / Second Spectrum"
     ],
     "capabilities": [
-     "AI tracks real-time player performance & fatigue levels",
-     "Predicts injury risks and optimizes training programs",
+     "Tracks real-time player performance & fatigue levels",
+     "Predicts injury risks and improves training programs",
      "Provides coaches with tactical insights to improve strategy"
     ]
    },
    {
-    "category": "AI for Team & League Operations",
+    "category": "Teams, leagues and fans",
     "tools": [
      "SAP Sports One",
      "Teamworks / Edge10",
      "Microsoft AI for Sports"
     ],
     "capabilities": [
-     "AI delivers personalized fan experiences in apps & websites",
+     "Delivers personalized fan experiences in apps & websites",
      "Automates fan interactions through chatbots & virtual assistants",
-     "AI curates highlights and personalized content for fans"
+     "Curates highlights and personalized content for fans"
     ]
    },
    {
-    "category": "AI in Ticketing, Pricing, & Sales Optimization",
+    "category": "Ticketing and pricing",
     "tools": [
      "SeatGeek / StubHub AI",
      "Ticketmaster Smart Pricing",
      "SAP Customer Data Cloud"
     ],
     "capabilities": [
-     "AI adjusts ticket prices based on real-time demand",
-     "Predicts fan attendance patterns and optimizes promotions",
+     "Adjusts ticket prices based on real-time demand",
+     "Predicts fan attendance patterns and improves promotions",
      "Personalizes ticket offers based on fan preferences"
     ]
    },
    {
-    "category": "AI-Powered Sponsorship & Revenue Optimization",
+    "category": "Sponsorship and revenue",
     "tools": [
      "Blinkfire Analytics / GumGum Sports",
      "Relo Metrics",
      "IBM Watson Sponsorship Analytics"
     ],
     "capabilities": [
-     "AI measures sponsorship ROI in real-time",
+     "Shows what each sponsorship returns, as it happens",
      "Tracks brand exposure across digital and broadcast channels",
      "Recommends high-value sponsorship opportunities"
     ]
@@ -338,54 +338,54 @@
  "start-ups-ai": {
   "useCases": [
    {
-    "category": "AI-Driven Market Research & Product-Market Fit",
+    "category": "Market research and product fit",
     "tools": [
      "ChatGPT / Perplexity AI",
      "Crayon / AlphaSense",
      "Surfer SEO / AnswerThePublic"
     ],
     "capabilities": [
-     "AI identifies market gaps and startup opportunities",
-     "Provides data-driven insights on competitor strategies",
+     "Identifies market gaps and startup opportunities",
+     "Shows what competitors are doing",
      "Predicts trends and demand shifts in real-time"
     ]
    },
    {
-    "category": "AI for Startup Fundraising & Investor Outreach",
+    "category": "Fundraising and investors",
     "tools": [
      "Hum Capital / Equidam",
      "PitchBook / Crunchbase Pro",
      "Affinda / DocuSign AI"
     ],
     "capabilities": [
-     "AI helps startups find the right investors based on funding stage",
+     "Helps startups find the right investors based on funding stage",
      "Automates pitch deck personalization for different investors",
      "Predicts funding success based on market trends"
     ]
    },
    {
-    "category": "AI-Powered Sales & Customer Acquisition",
+    "category": "Sales and finding customers",
     "tools": [
      "Apollo.io / HubSpot AI",
      "Seamless.AI / Clearbit",
      "Gong / Chorus AI"
     ],
     "capabilities": [
-     "AI optimizes lead scoring & outreach strategies",
+     "Improves lead scoring & outreach strategies",
      "Provides real-time sales coaching to close deals faster",
      "Automates prospecting and follow-ups for higher conversion"
     ]
    },
    {
-    "category": "AI for Startup Growth & Marketing Automation",
+    "category": "Growth and marketing",
     "tools": [
      "Jasper AI / Copy.ai",
      "Surfer SEO / MarketMuse",
      "AdCreative.ai / Persado"
     ],
     "capabilities": [
-     "AI generates high-performing content and ad creatives",
-     "Automates growth marketing campaigns for maximum ROI",
+     "Generates high-performing content and ad creatives",
+     "Runs marketing campaigns automatically to get more from your budget",
      "Predicts which marketing channels drive the best conversion"
     ]
    }
@@ -394,46 +394,46 @@
  "education-ai": {
   "useCases": [
    {
-    "category": "AI-Powered Personalized Learning & Adaptive Education",
+    "category": "Learning at each student's pace",
     "tools": [
      "Knewton / DreamBox",
      "Squirrel AI / Century Tech",
      "Carnegie Learning AI"
     ],
     "capabilities": [
-     "AI tailors lessons to each student’s pace & learning style",
+     "Tailors lessons to each student’s pace & learning style",
      "Detects knowledge gaps and adjusts content dynamically",
-     "Enhances student retention and comprehension"
+     "Improves student retention and comprehension"
     ]
    },
    {
-    "category": "AI for Smart Content Creation & E-Learning Development",
+    "category": "Course content and e-learning",
     "tools": [
      "Jasper AI / Copy.ai",
      "Synthesia / Pictory AI",
      "ChatGPT API / Grammarly AI"
     ],
     "capabilities": [
-     "AI automates the creation of textbooks, quizzes, and assessments",
+     "Automates the creation of textbooks, quizzes, and assessments",
      "Generates interactive and engaging video-based learning content",
      "Saves time for educators by automating content development"
     ]
    },
    {
-    "category": "AI-Driven Student Engagement & Virtual Tutoring",
+    "category": "Student engagement and tutoring",
     "tools": [
      "Google Bard / ChatGPT Tutor",
      "Socratic by Google / Photomath",
      "Eedi / Querium"
     ],
     "capabilities": [
-     "AI provides 24/7 personalized tutoring support",
-     "Enhances student engagement through real-time feedback",
-     "AI-powered Q&A systems answer student queries instantly"
+     "Provides 24/7 personalized tutoring support",
+     "Improves student engagement through real-time feedback",
+     "Q&A systems answer student queries instantly"
     ]
    },
    {
-    "category": "AI in Administrative Automation & School Management",
+    "category": "School admin and records",
     "tools": [
      "PowerSchool / Blackboard AI",
      "Ellucian / Infinite Campus",
@@ -441,8 +441,8 @@
     ],
     "capabilities": [
      "Automates grading, scheduling, and student record management",
-     "Enhances administrative efficiency and reduces manual workload",
-     "AI chatbots assist with admissions and student inquiries"
+     "Improves administrative efficiency and reduces manual workload",
+     "Chatbots assist with admissions and student inquiries"
     ]
    }
   ]
@@ -450,55 +450,55 @@
  "entertainment-ai": {
   "useCases": [
    {
-    "category": "AI-Powered Content Creation & Scriptwriting",
+    "category": "Content and scripts",
     "tools": [
      "ChatGPT / Jasper AI",
      "DeepStory AI / Sudowrite",
      "Runway ML / Pika Labs"
     ],
     "capabilities": [
-     "AI generates scripts, dialogues, and storylines dynamically",
-     "Assists in screenplay development with AI-enhanced creativity",
-     "Speeds up content production through AI-assisted ideation"
+     "Generates scripts, dialogues, and storylines dynamically",
+     "Helps develop screenplays",
+     "Speeds up production with help coming up with ideas"
     ]
    },
    {
-    "category": "AI-Driven Video Editing & Special Effects (VFX)",
+    "category": "Video editing and effects",
     "tools": [
      "Runway ML / Adobe Sensei",
      "DeepFake AI / FaceSwap",
      "Nvidia Omniverse AI / Stable Diffusion Video"
     ],
     "capabilities": [
-     "AI automates video editing and visual effects",
-     "Enhances CGI, de-aging, and digital character creation",
-     "Saves time in post-production with AI-powered rendering"
+     "Automates video editing and visual effects",
+     "Improves CGI, de-aging, and digital character creation",
+     "Saves time in post-production"
     ]
    },
    {
-    "category": "AI for Music Composition & Sound Design",
+    "category": "Music and sound",
     "tools": [
      "AIVA / Amper Music",
      "LANDR / iZotope Neutron AI",
      "Boomy AI / Soundraw"
     ],
     "capabilities": [
-     "AI generates royalty-free music and soundtracks",
-     "Automates audio mastering & enhances sound quality",
-     "Assists musicians with AI-driven composition tools"
+     "Generates royalty-free music and soundtracks",
+     "Automates audio mastering & improves sound quality",
+     "Assists musicians with composition tools"
     ]
    },
    {
-    "category": "AI-Powered Audience Engagement & Fan Personalization",
+    "category": "Audiences and fans",
     "tools": [
      "Persado / Cortex AI",
      "ChatGPT AI / Drift AI",
      "Synthesia / Hour One AI"
     ],
     "capabilities": [
-     "AI tailors content recommendations for personalized experiences",
-     "Automates audience interactions with AI chatbots",
-     "Enhances fan engagement through hyper-personalized marketing"
+     "Tailors content recommendations for personalized experiences",
+     "Replies to audiences automatically",
+     "Marketing personal to each fan"
     ]
    }
   ]
@@ -506,55 +506,55 @@
  "hospitality-ai": {
   "useCases": [
    {
-    "category": "AI-Driven Personalized Guest Experience",
+    "category": "Personal guest experience",
     "tools": [
      "HiJiffy / ChatGPT for Hospitality",
      "Revinate / Amadeus AI",
      "Crystal Knows / Nudge AI"
     ],
     "capabilities": [
-     "AI customizes hotel services based on guest preferences",
+     "Customizes hotel services based on guest preferences",
      "Automates personalized greetings, room settings, and itineraries",
-     "Enhances guest satisfaction through predictive personalization"
+     "Remembers what each guest likes"
     ]
    },
    {
-    "category": "AI-Powered Smart Booking & Reservations",
+    "category": "Booking and reservations",
     "tools": [
      "Avvio AI / Asksuite",
      "Sabre AI / RateGain",
      "Mindtree AI / Hopper AI"
     ],
     "capabilities": [
-     "AI optimizes booking flow for higher conversion rates",
-     "Predicts peak demand & suggests optimal pricing strategies",
+     "Improves booking flow for higher conversion rates",
+     "Predicts peak demand & suggests best pricing strategies",
      "Automates reservation management and upselling opportunities"
     ]
    },
    {
-    "category": "AI for Revenue Management & Dynamic Pricing",
+    "category": "Pricing and revenue",
     "tools": [
      "Duetto / IDeaS AI",
      "Cloudbeds AI / Pace Revenue",
      "Smith Travel Research (STR) AI"
     ],
     "capabilities": [
-     "AI maximizes revenue through demand-based pricing",
-     "Predicts occupancy trends and optimizes promotions",
+     "Maximizes revenue through demand-based pricing",
+     "Predicts occupancy trends and improves promotions",
      "Adjusts rates in real-time based on competitor & market data"
     ]
    },
    {
-    "category": "AI-Enhanced Customer Service & Chatbots",
+    "category": "Guest service and chat",
     "tools": [
      "HiJiffy / Asksuite",
      "Roxy AI / Bebot AI",
      "Zendesk AI / Freshdesk AI"
     ],
     "capabilities": [
-     "AI handles guest queries instantly via chat & voice assistants",
+     "Handles guest queries instantly via chat & voice assistants",
      "Reduces dependency on human staff for repetitive inquiries",
-     "Enhances multilingual communication for international travelers"
+     "Improves multilingual communication for international travelers"
     ]
    }
   ]
@@ -562,7 +562,7 @@
  "finance-ai": {
   "useCases": [
    {
-    "category": "AI-Powered Fraud Detection & Risk Management",
+    "category": "Fraud and risk",
     "tools": [
      "Darktrace AI / Feedzai",
      "Forter AI / Sift AI",
@@ -570,46 +570,46 @@
     ],
     "capabilities": [
      "Detects fraudulent transactions in real time",
-     "Uses AI to identify high-risk customers and behaviors",
-     "Reduces false positives and enhances security"
+     "Identifies high-risk customers and behaviors",
+     "Reduces false positives and improves security"
     ]
    },
    {
-    "category": "AI for Automated Wealth & Investment Management",
+    "category": "Wealth and investments",
     "tools": [
      "Wealthfront AI / Betterment AI",
      "Kavout / EquBot AI",
      "SigFig AI / Qplum"
     ],
     "capabilities": [
-     "AI provides automated financial advice & investment strategies",
-     "Optimizes portfolios based on market trends & risk appetite",
-     "Enhances wealth management with predictive insights"
+     "Provides automated financial advice & investment strategies",
+     "Adjusts portfolios to market trends and risk appetite",
+     "Improves wealth management with predictive insights"
     ]
    },
    {
-    "category": "AI-Driven Customer Service & Chatbots for Banking",
+    "category": "Customer service and chat",
     "tools": [
      "Kasisto AI / Clinc AI",
      "Amelia AI / Nuance AI",
      "Haptik AI / Kore.ai"
     ],
     "capabilities": [
-     "AI automates customer support via chat & voice assistants",
+     "Automates customer support via chat & voice assistants",
      "Reduces call center costs while improving response times",
-     "Enhances banking accessibility with 24/7 AI chatbots"
+     "Banking help available any time"
     ]
    },
    {
-    "category": "AI for Financial Market Analysis & Trading",
+    "category": "Market analysis",
     "tools": [
      "Bloomberg Terminal AI / Kensho AI",
      "Trade Ideas AI / Tickeron",
      "Numerai / Aidyia AI"
     ],
     "capabilities": [
-     "AI analyzes market trends for smarter trading decisions",
-     "Uses NLP to assess financial news impact on stocks",
+     "Analyzes market trends for smarter trading decisions",
+     "Reads financial news to judge its effect on stocks",
      "Provides algorithmic trading strategies for high-frequency traders"
     ]
    }
@@ -618,55 +618,55 @@
  "logistics-ai": {
   "useCases": [
    {
-    "category": "AI-Driven Supply Chain Optimization",
+    "category": "Supply chain planning",
     "tools": [
      "Llamasoft AI / Kinaxis AI",
      "SAP IBP AI / Oracle SCM AI",
      "Blue Yonder AI / Coupa AI"
     ],
     "capabilities": [
-     "AI predicts supply and demand fluctuations",
-     "Optimizes supplier selection and procurement processes",
-     "Reduces bottlenecks and enhances end-to-end supply chain visibility"
+     "Predicts supply and demand fluctuations",
+     "Helps choose suppliers and simplifies buying",
+     "Reduces bottlenecks and shows the whole supply chain"
     ]
    },
    {
-    "category": "AI-Powered Route Optimization & Delivery Scheduling",
+    "category": "Routes and delivery scheduling",
     "tools": [
      "Trimble AI / Routific",
      "Google AI / OptimoRoute",
      "Locus AI / Onfleet AI"
     ],
     "capabilities": [
-     "AI minimizes fuel consumption and optimizes delivery routes",
-     "Enhances on-time deliveries with real-time re-routing",
+     "Minimizes fuel consumption and improves delivery routes",
+     "Improves on-time deliveries with real-time re-routing",
      "Reduces logistics costs through predictive route planning"
     ]
    },
    {
-    "category": "AI for Warehouse Automation & Robotics",
+    "category": "Warehouse automation",
     "tools": [
      "GreyOrange AI / Locus Robotics",
      "6 River Systems AI / Fetch Robotics",
      "Zebra AI / Honeywell AI"
     ],
     "capabilities": [
-     "AI-powered robots improve picking speed and accuracy",
-     "Enhances warehouse efficiency with autonomous sorting & packing",
+     "Robots improve picking speed and accuracy",
+     "Improves warehouse efficiency with autonomous sorting & packing",
      "Reduces dependency on manual labor for repetitive tasks"
     ]
    },
    {
-    "category": "AI-Enhanced Fleet Management & Predictive Maintenance",
+    "category": "Fleet and maintenance",
     "tools": [
      "Samsara AI / Geotab AI",
      "Pitstop AI / Uptake AI",
      "Nauto AI / KeepTruckin AI"
     ],
     "capabilities": [
-     "AI predicts vehicle failures before breakdowns occur",
-     "Optimizes fuel efficiency and reduces maintenance costs",
-     "Enhances driver performance monitoring & risk assessment"
+     "Predicts vehicle failures before breakdowns occur",
+     "Improves fuel use and reduces maintenance costs",
+     "Improves driver performance monitoring & risk assessment"
     ]
    }
   ]

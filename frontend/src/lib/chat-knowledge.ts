@@ -5,6 +5,8 @@
 import { site, services, industries, aiSolutions } from "@/lib/content";
 import { compliancePrograms } from "@/lib/compliance-data";
 import { solutionDetails } from "@/lib/solutions-detail-data";
+import { plans } from "@/lib/plans";
+import { pageName } from "@/lib/page-names";
 
 /** Campaign programs (generated from each /landing page's metadata). */
 const landingPrograms = [
@@ -45,11 +47,20 @@ Locations: based in ${site.locations.join(" and ")}. Serves clients nationwide: 
 Phone: not published — direct people to email or /appointment.`);
 
   parts.push(
+    "## How we work\n" +
+      "Two ways to work with us. 1) Monthly plans: pick a plan and we run it every day; our systems do the routine work and our engineers check it, with a report every month. A customer can add several plans to one account. Prices are confirmed on a call (not published yet). Start a plan at /quote?plan=<plan id> or book a call at /appointment. 2) Projects: custom software, business systems (ERP), replacing outdated systems, custom AI, startup products and project management; get a quote at /quote.\n\n" +
+      "## Monthly plans\n" +
+      plans
+        .map((p) => `- ${p.name} (plan id ${p.slug}, details at ${p.href}): ${p.forWho} Every month: ${p.monthly.join(", ")}.`)
+        .join("\n"),
+  );
+
+  parts.push(
     "## Services\n" +
       services
         .map(
           (s) =>
-            `- ${s.title} (/services/${s.slug}): ${s.tagline ?? s.excerpt}\n` +
+            `- ${pageName(`/services/${s.slug}`, s.title)} (/services/${s.slug}): ${s.tagline ?? s.excerpt}\n` +
             offeringLines(s.offerings),
         )
         .join("\n"),

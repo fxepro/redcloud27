@@ -5,6 +5,7 @@ import { LeadForm } from "@/components/lead-form";
 import { CampaignHero } from "@/components/decorative";
 import { StepGrid } from "@/components/step-grid";
 import { pageName } from "@/lib/page-names";
+import { MatchingPlans } from "@/components/matching-plans";
 export const metadata: Metadata = {
   title: pageName("/landing/ai-workforce", "AI Workforce Program"),
   description:
@@ -259,6 +260,8 @@ export default function AiWorkforceLandingPage() {
       </section>
 
       {/* ── Section 9: CTA + Form ── */}
+      <MatchingPlans />
+
       <section id="audit" className="container py-28">
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 lg:items-start">
           <div>

@@ -29,13 +29,13 @@ export function SiteHeader() {
         <div className="flex h-16 items-center justify-between gap-4">
           <Logo />
 
-          <nav className="hidden items-center gap-1 lg:flex">
+          <nav className="hidden items-center gap-0 lg:flex xl:gap-1">
             {divisions.map((d) => (
               <div key={d.title} onMouseEnter={() => openMenu(d.title)} onMouseLeave={scheduleClose}>
                 <Link
                   href={d.href}
                   className={cn(
-                    "flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition",
+                    "flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-2 text-sm font-medium transition xl:px-3",
                     open === d.title ? "text-brand-600" : "text-ink-700 hover:text-brand-600",
                   )}
                 >
@@ -47,7 +47,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="hidden items-center gap-3 lg:flex">
-            <Link href="/quote" className="btn-primary">
+            <Link href="/quote" className="btn-primary whitespace-nowrap">
               Get a Quote
             </Link>
           </div>

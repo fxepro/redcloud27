@@ -8,10 +8,18 @@ import { Icon } from "@/components/icon";
 import { serviceCatalog } from "@/lib/services-data";
 import { pageName } from "@/lib/page-names";
 
+/** Services grouped by the five divisions (FRONTEND.md section 3). */
+const GROUPS = [
+  { title: "Digital", line: "More visitors and leads, and a website that keeps running", ids: ["digital-marketing"] },
+  { title: "Managed IT & Security", line: "Your IT, cloud and compliance, taken care of every month", ids: ["managed-services", "cloud-infrastructure", "compliance-security"] },
+  { title: "AI", line: "AI that answers customers and gets work done", ids: ["ai-transformation"] },
+  { title: "Enterprise", line: "Software and systems built for how you work", ids: ["custom-software-development", "erp-business-systems", "executive-intelligence"] },
+];
+
 export const metadata: Metadata = {
   title: pageName("/services", "Services"),
   description:
-    "AI transformation, compliance, cloud infrastructure, custom software, ERP, executive intelligence, marketing, and managed services.",
+    "Everything Redcloud takes care of: websites and marketing, IT and security, cloud, compliance, AI, and software built for how you work.",
 };
 
 export default function ServicesPage() {
@@ -20,19 +28,24 @@ export default function ServicesPage() {
       <PageBanner
         icon="Layers"
         title={pageName("/services", "Services")}
-        tagline="Eight core service lines — from AI and compliance to cloud, software, ERP, and ongoing support."
+        tagline="Monthly plans keep your technology running. Projects build what you don't have yet."
         breadcrumbs={[{ label: "Services" }]}
         cta={{ label: "Get a Quote", href: "/quote", icon: <ArrowRight className="h-4 w-4" /> }}
       />
 
       <SubtextBar>
-        We deliver full-lifecycle engineering across AI, security, infrastructure, and business systems —
-        one team that owns the outcome from strategy through launch and beyond.
+        We build it, run it and keep improving it: one team for your website, IT, security, cloud, AI and
+        business software.
       </SubtextBar>
 
-      <section className="container py-20">
+      {GROUPS.map((group) => (
+      <section key={group.title} className="container pt-16 last-of-type:pb-20">
+        <div className="mb-8 max-w-2xl">
+          <p className="eyebrow">{group.title}</p>
+          <h2 className="mt-3 text-balance text-2xl sm:text-3xl">{group.line}</h2>
+        </div>
         <div className="grid gap-8 md:grid-cols-2">
-          {serviceCatalog.map((service) => (
+          {group.ids.map((id) => serviceCatalog.find((x) => x.id === id)!).map((service) => (
             <article
               key={service.id}
               id={service.id}
@@ -44,7 +57,7 @@ export default function ServicesPage() {
                 </span>
                 <h2 className="text-base font-semibold text-white">
                   <Link href={service.href} className="hover:underline">
-                    {service.title}
+                    {pageName(service.href, service.title)}
                   </Link>
                 </h2>
               </div>
@@ -86,20 +99,26 @@ export default function ServicesPage() {
           ))}
         </div>
       </section>
+      ))}
+
+      <div className="pb-20" />
 
       <section className="bg-ink-50">
         <div className="container py-14 text-center">
-          <p className="eyebrow">Need a combination?</p>
+          <p className="eyebrow">One account, several plans</p>
           <h2 className="mt-4 text-balance text-3xl sm:text-4xl">
-            Most engagements span two or three service lines
+            Start with one. Add more as you grow.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-ink-600">
-            AI transformation often pairs with compliance. Modernization usually needs managed services.
-            Tell us your priority and we&apos;ll scope the right mix.
+            Website care often leads to business protection; AI tools need AI operations; audits need
+            compliance every month. Every plan sits on the same account.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link href="/quote" className="btn-primary">
-              Get a quote <ArrowRight className="h-4 w-4" />
+            <Link href="/#plans" className="btn-primary">
+              See the plans <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link href="/quote" className="btn-ghost">
+              Get a quote for a project
             </Link>
             <Link href="/contact" className="btn-ghost">
               Talk to us

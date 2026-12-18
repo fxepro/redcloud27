@@ -33,8 +33,8 @@ const features = [
 
 const offerings: ServiceOffering[] = [
   {
-    title: "Agentic AI Workflows",
-    description: "Autonomous agents that plan and execute multi-step tasks end to end.",
+    title: "AI that completes tasks from start to finish",
+    description: "AI that plans and carries out multi-step work end to end, then is kept running every month.",
     bullets: [
       "Plan, act, and self-verify across steps",
       "Trigger from events, schedules, or chat",

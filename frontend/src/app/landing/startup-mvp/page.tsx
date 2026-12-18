@@ -14,6 +14,7 @@ import {
 import { LeadForm } from "@/components/lead-form";
 import { CampaignHero } from "@/components/decorative";
 import { pageName } from "@/lib/page-names";
+import { MatchingPlans } from "@/components/matching-plans";
 export const metadata: Metadata = {
   title: pageName("/landing/startup-mvp", "Startup MVP Program"),
   description:
@@ -325,6 +326,8 @@ export default function StartupMVPPage() {
       </section>
 
       {/* ── Section 9: CTA + Form ── */}
+      <MatchingPlans />
+
       <section id="scope" className="container py-28">
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 lg:items-start">
           <div>

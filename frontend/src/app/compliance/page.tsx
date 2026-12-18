@@ -14,7 +14,7 @@ import { pageName } from "@/lib/page-names";
 export const metadata: Metadata = {
   title: pageName("/compliance", "Compliance Solutions"),
   description:
-    "Reduce risk, improve security, and prepare for audits. HIPAA, SOC 2, ISO 27001, PCI DSS, NIST, and CMMC readiness programs plus AI-powered compliance automation.",
+    "Pass audits and stay compliant every month: HIPAA, SOC 2, ISO 27001, PCI DSS, NIST and CMMC, plus alerts when the rules change.",
 };
 
 const heroImage =
@@ -23,10 +23,10 @@ const heroImage =
 const features = [
   "Reduce risk and close compliance gaps",
   "Build the documentation auditors require",
-  "Implement technical controls that satisfy frameworks",
+  "Put in place the security controls each standard asks for",
   "Prepare for certification without expensive consultants",
-  "Automate regulatory monitoring so nothing slips through",
-  "Maintain compliance posture continuously — not just at audit time",
+  "Get an alert when a rule changes, so nothing slips through",
+  "Stay compliant all year, not just at audit time",
 ];
 
 const compliancePrograms: ServiceOffering[] = [
@@ -41,16 +41,16 @@ const compliancePrograms: ServiceOffering[] = [
   },
   {
     title: "SOC 2 Readiness",
-    description: "Demonstrate security, availability, and operational maturity to enterprise customers.",
+    description: "Show large customers your security is real.",
     bullets: [
-      "Trust service criteria gap analysis",
+      "Gap check against the SOC 2 criteria",
       "Control design and implementation",
       "Evidence collection and audit prep",
     ],
   },
   {
     title: "ISO 27001",
-    description: "Build a structured information security management system.",
+    description: "Build an information security system (ISMS) that earns certification.",
     bullets: [
       "ISMS design and documentation",
       "Risk treatment planning",
@@ -61,18 +61,18 @@ const compliancePrograms: ServiceOffering[] = [
     title: "PCI DSS Readiness",
     description: "Protect payment card data and secure your payment environment.",
     bullets: [
-      "Cardholder data environment scoping",
+      "Find which systems handle card data",
       "Control gap assessment",
-      "Remediation and QSA prep",
+      "Fixes and help preparing for the assessor (QSA)",
     ],
   },
   {
     title: "NIST Cybersecurity Framework",
-    description: "Implement best-practice security controls and strengthen cyber resilience.",
+    description: "A security program built on a proven standard.",
     bullets: [
-      "Framework tier assessment",
-      "Core function implementation",
-      "Continuous improvement roadmap",
+      "Where you stand today",
+      "The core security controls put in place",
+      "A plan to keep improving",
     ],
   },
   {
@@ -80,8 +80,8 @@ const compliancePrograms: ServiceOffering[] = [
     description: "Prepare for DoD cybersecurity requirements for defense contractors.",
     bullets: [
       "CMMC level scoping and gap analysis",
-      "Practice and process implementation",
-      "C3PAO assessment preparation",
+      "Required practices put in place",
+      "Ready for the official assessor (C3PAO)",
     ],
   },
 ];
@@ -89,29 +89,29 @@ const compliancePrograms: ServiceOffering[] = [
 const automationServices = [
   {
     icon: Bell,
-    name: "AI Compliance Monitoring",
-    desc: "AI monitors every relevant regulatory body around the clock and alerts you the moment a change affects your business — with a plain-English summary and risk rating.",
+    name: "Regulation alerts",
+    desc: "We watch the regulators that matter to you around the clock and alert you the moment a change affects your business, with a plain-English summary and risk rating.",
     href: "/landing/ai-compliance",
     cta: "Learn more",
   },
   {
     icon: Search,
     name: "Security Assessments",
-    desc: "A comprehensive review of your environment, systems, and operations — delivered as a risk summary, gap analysis, and prioritized remediation roadmap.",
+    desc: "A full review of your systems and operations, with a risk summary, the gaps we found and a plan to fix them in order.",
     href: "/landing/security-assessments",
     cta: "Learn more",
   },
   {
     icon: FileText,
     name: "Policy & Documentation",
-    desc: "We write and implement the policies, procedures, and operational controls required by your compliance framework — ready for auditor review.",
+    desc: "We write the policies and procedures your standard requires and help put them into practice, ready for the auditor.",
     href: "/landing/policy-documentation",
     cta: "Learn more",
   },
   {
     icon: RefreshCw,
     name: "Ongoing Compliance Support",
-    desc: "Monthly monitoring, security improvements, documentation maintenance, and continuous improvement — so compliance doesn't decay after certification.",
+    desc: "Monitoring, security improvements and document updates every month, so you stay compliant after the audit.",
     href: "/landing/ongoing-compliance-support",
     cta: "Learn more",
   },
@@ -120,26 +120,26 @@ const automationServices = [
 const steps = [
   {
     n: "01",
-    title: "Discovery Assessment",
+    title: "Review",
     body: "We review your environment, systems, policies, and operations.",
     delivers: ["Risk summary", "Gap analysis", "Recommended roadmap"],
   },
   {
     n: "02",
-    title: "Remediation & Implementation",
-    body: "We implement required controls, documentation, and technical improvements.",
+    title: "Fix",
+    body: "We put the required controls, documents and technical fixes in place.",
     delivers: ["MFA & identity management", "Access controls & logging", "Encryption & backups"],
   },
   {
     n: "03",
-    title: "Readiness Review",
-    body: "Before audits or assessments, we validate readiness and close remaining gaps.",
+    title: "Check before the audit",
+    body: "Before the audit, we check you are ready and close the last gaps.",
     delivers: ["Pre-audit checklist", "Evidence package", "Gap closure plan"],
   },
   {
     n: "04",
-    title: "Continuous Improvement",
-    body: "Compliance is ongoing — we help you maintain and improve your posture over time.",
+    title: "Keep it up every month",
+    body: "Compliance doesn't stop after the audit. We keep it up and improve it over time.",
     delivers: ["Monthly monitoring", "Policy updates", "Quarterly reviews"],
   },
 ];
@@ -151,7 +151,7 @@ const faqs = [
   },
   {
     q: "How long does compliance readiness take?",
-    a: "It depends on organizational size, complexity, and current maturity. Most projects show significant progress within 30–90 days.",
+    a: "It depends on your size, how complex your systems are and where you start. Most projects make major progress within 30 to 90 days.",
   },
   {
     q: "Do we need expensive compliance software?",
@@ -178,33 +178,32 @@ export default function CompliancePage() {
       <PageBanner
         icon="Shield"
         title={pageName("/compliance", "Compliance Solutions")}
-        tagline="Reduce risk, improve security, and prepare for audits — HIPAA, SOC 2, ISO 27001, PCI DSS, NIST, and CMMC."
+        tagline="Get ready for HIPAA, SOC 2, ISO 27001, PCI DSS, NIST or CMMC, then stay compliant with one monthly plan."
         breadcrumbs={[{ label: "Compliance" }]}
-        cta={{ label: "Schedule Free Assessment", href: "#contact", icon: <ArrowRight className="h-4 w-4" /> }}
+        cta={{ label: "Book a free review", href: "#contact", icon: <ArrowRight className="h-4 w-4" /> }}
       />
 
       <SubtextBar>
-        Whether you handle patient data, process payments, manage customer records, or prepare
-        for enterprise contracts — we implement the technical controls, policies, and documentation
-        needed to pass audits and build lasting confidence with customers and regulators.
+        Whether you handle patient data, take card payments, keep customer records or are bidding
+        for large contracts, we put the security controls, policies and documents in place to pass
+        audits, and keep them current every month.
       </SubtextBar>
 
       <MediaSplit image={heroImage} alt="Compliance and audit readiness" priority>
         <p className="eyebrow">Why it matters</p>
         <h2 className="mt-3 text-balance text-3xl sm:text-4xl">
-          Compliance is a competitive advantage
+          Compliance wins you business
         </h2>
         <div className="mt-4 space-y-4 leading-relaxed text-ink-600">
           <p>
-            Organizations that invest in compliance win faster. Customers trust them more.
-            Enterprise buyers close deals with them sooner. Regulators treat them better.
-            Most businesses know they need to improve — they just don&apos;t know where to start
-            or how to do it without breaking the budget.
+            Businesses that take compliance seriously win faster. Customers trust them more,
+            large buyers sign sooner and regulators treat them better. Most businesses know
+            they need to improve; they just don&apos;t know where to start or how to do it
+            without breaking the budget.
           </p>
           <p>
-            Red Cloud Systems provides practical compliance programs that align technology,
-            processes, and documentation — without unnecessary complexity or expensive
-            software licenses.
+            We bring your technology, processes and documents into line, without needless
+            complexity or expensive software.
           </p>
         </div>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -224,10 +223,10 @@ export default function CompliancePage() {
       <CoreServices
         items={compliancePrograms}
         eyebrow="Compliance solutions"
-        title="Framework-specific readiness programs"
+        title="Pick your standard"
         action={
           <Link href="#contact" className="btn-primary">
-            Schedule a free assessment
+            Book a free review
           </Link>
         }
       />
@@ -236,8 +235,8 @@ export default function CompliancePage() {
       <section className="container section">
         <SectionHeading
           eyebrow="Compliance automation"
-          title="Reduce manual work. Maintain continuously."
-          description="Compliance doesn't end at certification. These services keep your posture strong through automation, monitoring, and ongoing documentation support."
+          title="Stay compliant every month"
+          description="Compliance doesn't end at the audit. These services keep you compliant with alerts, monitoring and up-to-date documents."
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2">
           {automationServices.map((s) => (
@@ -261,7 +260,7 @@ export default function CompliancePage() {
         <div className="container">
           <SectionHeading
             eyebrow="Our approach"
-            title="Four steps to a stronger compliance posture"
+            title="Four steps to passing, and staying compliant"
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-2">
             {steps.map((s) => (
@@ -312,8 +311,8 @@ export default function CompliancePage() {
             <div>
               <SectionHeading
                 eyebrow="Free assessment"
-                title="Schedule your free compliance assessment"
-                description="Understand your risks. Identify your gaps. Build a practical roadmap — whether you're beginning your compliance journey or preparing for a major audit."
+                title="Book your free compliance review"
+                description="See your risks, find your gaps and get a practical plan, whether you are just starting or preparing for a major audit."
               />
               <ul className="mt-10 space-y-4">
                 {[
@@ -333,14 +332,14 @@ export default function CompliancePage() {
                 <p className="mt-1 text-sm text-ink-600">
                   See our{" "}
                   <Link href="/landing/ai-compliance" className="text-accent-700 underline">
-                    AI Compliance & Policy Monitoring
+                    Regulation alerts
                   </Link>{" "}
                   — real-time alerts when regulations change.
                 </p>
               </div>
             </div>
             <div className="rounded-2xl border border-ink-200 bg-white p-10 shadow-lift lg:sticky lg:top-8">
-              <h3 className="text-2xl font-semibold text-ink-900">Schedule a Free Assessment</h3>
+              <h3 className="text-2xl font-semibold text-ink-900">Book a free review</h3>
               <p className="mt-1 text-sm text-ink-500">We respond within 1 business day.</p>
               <div className="mt-6">
                 <LeadForm

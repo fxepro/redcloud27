@@ -11,6 +11,9 @@ import { CtaBanner } from "@/components/cta";
 import { getService, getServices, getPosts } from "@/lib/api";
 import { pageName, shortName } from "@/lib/page-names";
 
+/** Services sold mainly as a monthly plan: their main button goes to the plan on the page. */
+const PLAN_SERVICES = ["ongoing-support", "digital-marketing", "cloud-infrastructure", "compliance-security", "ai-transformation"];
+
 export async function generateStaticParams() {
   return (await getServices()).map((s) => ({ slug: s.slug }));
 }
@@ -34,6 +37,10 @@ export default async function ServiceDetail({
   const { slug } = await params;
   const [service, posts] = await Promise.all([getService(slug), getPosts()]);
   if (!service) notFound();
+  const isPlan = PLAN_SERVICES.includes(service.slug);
+  const cta = isPlan
+    ? { label: "See the monthly plan", href: "#plan" }
+    : { label: "Get a Quote", href: "/quote" };
 
   return (
     <>
@@ -42,14 +49,14 @@ export default async function ServiceDetail({
         title={pageName(`/services/${service.slug}`, service.title)}
         tagline={service.tagline ?? service.excerpt}
         breadcrumbs={[{ label: "Services", href: "/services" }, { label: shortName(`/services/${service.slug}`, service.title) }]}
-        cta={{ label: "Get a Quote", href: "/quote", icon: <ArrowRight className="h-4 w-4" /> }}
+        cta={{ ...cta, icon: <ArrowRight className="h-4 w-4" /> }}
         tone="light"
       />
 
       {service.subtext && <SubtextBar>{service.subtext}</SubtextBar>}
 
       <MediaSplit image={service.heroImage} alt={service.title} priority>
-        <p className="eyebrow">The service</p>
+        <p className="eyebrow">What you get</p>
         <h2 className="mt-3 text-balance text-3xl sm:text-4xl">
           {service.tagline ?? service.title}
         </h2>
@@ -66,12 +73,12 @@ export default async function ServiceDetail({
             </li>
           ))}
         </ul>
-        <Link href="/quote" className="btn-primary mt-8">
-          Get a Quote <ArrowRight className="h-4 w-4" />
+        <Link href={cta.href} className="btn-primary mt-8">
+          {cta.label} <ArrowRight className="h-4 w-4" />
         </Link>
       </MediaSplit>
 
-      {service.offerings && <CoreServices items={service.offerings} />}
+      {service.offerings && <CoreServices items={service.offerings} eyebrow="What's included" title={isPlan ? "Taken care of for you" : "What we build and deliver"} />}
 
       <LatestArticles posts={posts} />
 

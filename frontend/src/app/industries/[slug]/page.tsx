@@ -10,6 +10,8 @@ import { LatestArticles } from "@/components/latest-articles";
 import { CtaBanner } from "@/components/cta";
 import { getIndustries, getIndustry, getPosts } from "@/lib/api";
 import { pageName, shortName } from "@/lib/page-names";
+import { RelatedPage } from "@/components/related-page";
+import { industryAi, aiSolutions } from "@/lib/content";
 
 export async function generateStaticParams() {
   return (await getIndustries()).map((i) => ({ slug: i.slug }));
@@ -42,16 +44,16 @@ export default async function IndustryDetail({
         title={pageName(`/industries/${industry.slug}`, industry.title)}
         tagline={industry.tagline ?? industry.excerpt}
         breadcrumbs={[{ label: "Industries", href: "/industries" }, { label: shortName(`/industries/${industry.slug}`, industry.title) }]}
-        cta={{ label: "Book an appointment", href: "/appointment", icon: <CalendarCheck className="h-4 w-4" /> }}
+        cta={{ label: "Book a call", href: "/appointment", icon: <CalendarCheck className="h-4 w-4" /> }}
         tone="light"
       />
 
       {industry.subtext && <SubtextBar>{industry.subtext}</SubtextBar>}
 
       <MediaSplit image={industry.heroImage} alt={industry.title} priority>
-        <p className="eyebrow">Why it matters</p>
+        <p className="eyebrow">What you need</p>
         <h2 className="mt-3 text-balance text-3xl sm:text-4xl">
-          Every {industry.title} business needs…
+          What every {industry.title.toLowerCase()} business needs
         </h2>
         {industry.needs && (
           <ul className="mt-6 space-y-3">
@@ -81,15 +83,33 @@ export default async function IndustryDetail({
       {industry.coreServices && (
         <CoreServices
           items={industry.coreServices}
-          eyebrow="What we build"
-          title={`Core services for ${industry.title.toLowerCase()}`}
+          eyebrow="What we do for you"
+          title={`Built and run for ${industry.title.toLowerCase()}`}
           action={
-            <Link href="/quote" className="btn-primary">
-              Discuss your {industry.title.toLowerCase()} project
-            </Link>
+            <div className="flex flex-wrap justify-center gap-4">
+              <Link href="#plan" className="btn-primary">
+                See the monthly plans
+              </Link>
+              <Link href="/appointment" className="btn-ghost">
+                Book a call
+              </Link>
+            </div>
           }
         />
       )}
+
+      {(() => {
+        const ai = aiSolutions.find((a) => a.slug === industryAi[industry.slug]);
+        return ai ? (
+          <RelatedPage
+            eyebrow="AI for your industry"
+            icon="Cpu"
+            title={pageName(`/ai-solutions/${ai.slug}`, ai.title)}
+            desc={ai.excerpt}
+            href={`/ai-solutions/${ai.slug}`}
+          />
+        ) : null;
+      })()}
 
       <LatestArticles posts={posts} />
 

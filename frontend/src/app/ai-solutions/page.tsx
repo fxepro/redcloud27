@@ -15,39 +15,39 @@ import { pageName } from "@/lib/page-names";
 export const metadata: Metadata = {
   title: pageName("/ai-solutions", "AI Solutions"),
   description:
-    "Agentic AI and automation tailored to twelve industries — grounded in your data, integrated with your tools, and measured on real outcomes.",
+    "AI set up for twelve industries: it works inside the tools you already use, uses your own data, and is measured on time and money saved.",
 };
 
 const heroImage =
   "https://images.unsplash.com/photo-1677756119517-756a188d2d94?auto=format&fit=crop&w=1200&q=80";
 
 const valueProps = [
-  "Industry-specific, not one-size-fits-all",
-  "Plugs into your existing stack",
-  "Grounded in your own data (RAG)",
-  "Production-grade, not pilots",
+  "Set up for your industry",
+  "Works with the tools you already use",
+  "Answers from your own information",
+  "Running for real, not a trial",
 ];
 
 const pillars: ServiceOffering[] = [
   {
-    title: "Built for your vertical",
-    description: "Every solution is shaped by your industry's workflows, data, and compliance needs.",
-    bullets: ["Sector-specific models and prompts", "Workflow mapping with your team", "Compliance-aware by design"],
+    title: "Built for your industry",
+    description: "Set up around how your industry works, its data and its rules.",
+    bullets: ["Set up for your sector", "We map your work with your team", "Your industry's rules built in"],
   },
   {
-    title: "Integrated, not bolted on",
-    description: "Agents work inside the tools you already run.",
-    bullets: ["Connects to CRM, ERP, and data systems", "API-first integration", "No rebuild required"],
+    title: "Works inside your tools",
+    description: "It works inside the tools you already use.",
+    bullets: ["Connects to your CRM, ERP and other systems", "Nothing to rebuild", "Your team keeps its tools"],
   },
   {
-    title: "Measured on outcomes",
-    description: "We target ROI you can see — not demos.",
-    bullets: ["Clear success metrics up front", "Track time and cost saved", "Iterate on real usage"],
+    title: "Measured on results",
+    description: "We measure the time and money it saves, not demos.",
+    bullets: ["Agree what success looks like first", "Track time and cost saved", "Improve it based on real use"],
   },
   {
-    title: "Production-grade & secure",
-    description: "Reliable AI you can trust in day-to-day operations.",
-    bullets: ["Monitoring, evals, and guardrails", "Private, secure deployments", "Ongoing support and optimization"],
+    title: "Reliable and secure",
+    description: "AI you can rely on for daily work.",
+    bullets: ["Monitored and checked by people", "Private and secure", "Supported and improved every month"],
   },
 ];
 
@@ -59,31 +59,31 @@ export default async function AiSolutionsPage() {
       <PageBanner
         icon="Cpu"
         title={pageName("/ai-solutions", "AI Solutions")}
-        tagline="AI automation tuned to the way your industry actually works."
-        breadcrumbs={[{ label: "AI Solutions" }]}
+        tagline="AI that takes routine work off your team, set up for how your industry works."
+        breadcrumbs={[{ label: "AI by industry" }]}
         cta={{ label: "Book a free demo", href: "/free-demo", icon: <ArrowRight className="h-4 w-4" /> }}
       />
 
       <SubtextBar>
-        We build agentic AI and automation for twelve industries — grounded in your
-        data, plugged into your tools, and measured on real outcomes.
+        We build AI that completes tasks from start to finish for twelve industries, grounded in your
+        data, plugged into your tools, and kept running every month.
       </SubtextBar>
 
       <MediaSplit image={heroImage} alt="AI solutions" priority>
-        <p className="eyebrow">The approach</p>
+        <p className="eyebrow">How we do it</p>
         <h2 className="mt-3 text-balance text-3xl sm:text-4xl">
-          AI built around your business — and your industry
+          AI set up for your business and your industry
         </h2>
         <div className="mt-4 space-y-4 leading-relaxed text-ink-600">
           <p>
-            Generic AI tools don&apos;t know your business. We build AI that does —
-            trained on your data, mapped to your workflows, and integrated with the
-            systems your team already uses every day.
+            Off-the-shelf AI tools don&apos;t know your business. We set AI up so it does:
+            using your own information, following how your team works, and connected to
+            the systems you already use every day.
           </p>
           <p>
-            From lead qualification to document processing to predictive insights, our
-            solutions take on the repetitive, high-volume work that slows your team
-            down — so your people can focus on what matters.
+            From answering new leads to reading documents to spotting what&apos;s coming,
+            it takes on the repetitive work that slows your team down, so your people can
+            focus on the work that needs them.
           </p>
         </div>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -99,15 +99,15 @@ export default async function AiSolutionsPage() {
         </Link>
       </MediaSplit>
 
-      <CoreServices items={pillars} eyebrow="Why Redcloud" title="What sets our AI apart" />
+      <CoreServices items={pillars} eyebrow="Why Redcloud" title="How we set AI up" />
 
       {/* Verticals — lead into the individual industry AI pages */}
       <section className="container section">
         <SectionHeading
           center
           eyebrow="By industry"
-          title="AI solutions by industry"
-          description="Explore how we apply AI in your sector — each with tailored agents, automations, and outcomes."
+          title="Pick your industry"
+          description="See what AI does in your sector and what you get from it."
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {ai.map((a, i) => (

@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CtaPanel } from "./decorative";
+import { MatchingPlans } from "./matching-plans";
 
 export function CtaBanner() {
   return (
+    <>
+    <MatchingPlans />
     <section className="container py-20">
       <CtaPanel>
         <div className="mx-auto max-w-2xl text-center">
@@ -26,5 +29,6 @@ export function CtaBanner() {
         </div>
       </CtaPanel>
     </section>
+    </>
   );
 }

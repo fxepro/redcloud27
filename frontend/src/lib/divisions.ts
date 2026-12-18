@@ -1,10 +1,11 @@
 /**
- * The site's five commercial divisions (approved 2026-12-17, see frontend/FRONTEND.md section 3).
+ * The site's five commercial divisions plus Results (approved 2026-12-17, see frontend/FRONTEND.md section 3).
  * Shared by the header menu and the footer. Every link points to a page that already exists.
  */
 import { compliancePrograms } from "./compliance-data";
 import { industries } from "./content";
 import { pageName, shortName } from "./page-names";
+import { solutionDetails } from "./solutions-detail-data";
 
 export interface DivisionLink {
   icon?: string;
@@ -27,6 +28,50 @@ export interface Division {
   cols: string;
   groups: DivisionGroup[];
 }
+
+/** Two- or three-word labels for the footer, where the full menu wording is too long. */
+export const FOOTER_LABELS: Record<string, string> = {
+  "/landing/care-growth": "Website care",
+  "/landing/performance": "Website speed",
+  "/landing/wordpress": "WordPress",
+  "/services/digital-marketing": "Marketing",
+  "/landing/ai-content": "Content",
+  "/landing/free-audit": "Free website check",
+  "/landing/free-website": "Free website",
+  "/services/ongoing-support": "IT support",
+  "/services/cloud-infrastructure": "Managed cloud",
+  "/landing/cloud-cost": "Lower cloud bills",
+  "/landing/security-assessments": "Security check",
+  "/landing/ongoing-compliance-support": "Monthly compliance",
+  "/landing/policy-documentation": "Policies",
+  "/compliance": "Compliance programs",
+  "/landing/ai-voice": "AI receptionist",
+  "/landing/ai-customer-service": "AI support",
+  "/landing/ai-sales": "AI sales",
+  "/landing/ai-workforce": "AI employees",
+  "/landing/automation": "Automation",
+  "/landing/ai-operations": "Data answers",
+  "/landing/ai-knowledge": "Document answers",
+  "/landing/ai-compliance": "Regulation alerts",
+  "/ai-development": "Custom AI",
+  "/ai-solutions": "AI by industry",
+  "/services/custom-software-development": "Custom software",
+  "/services/erp-implementation": "ERP",
+  "/landing/legacy": "Replace old systems",
+  "/services/executive-intelligence": "Business numbers",
+  "/landing/executive-intelligence": "Leadership dashboard",
+  "/landing/startup-mvp": "Startup launch",
+};
+
+
+/** Results pages (the /solutions pages), in the order and wording used by the menu and footer. */
+const RESULTS: { group: string; items: [slug: string, title: string, icon: string][] }[] = [
+  { group: "Grow", items: [["revenue-growth", "More revenue", "BarChart3"], ["innovation", "New products", "Rocket"], ["healthcare-transformation", "Better healthcare", "Stethoscope"]] },
+  { group: "Save", items: [["cost-optimization", "Lower costs", "PiggyBank"], ["digital-modernization", "Modern systems", "RefreshCw"], ["executive-intelligence", "Better decisions", "Activity"]] },
+  { group: "Protect and automate", items: [["risk-security-compliance", "Less risk", "ShieldCheck"], ["ai-transformation", "AI at work", "Cpu"], ["digital-workforce", "Digital workforce", "Users"]] },
+];
+
+const tagline = (slug: string) => solutionDetails.find((x) => x.slug === slug)?.tagline.replace(/\.$/, "");
 
 export const divisions: Division[] = [
   {
@@ -139,6 +184,8 @@ export const divisions: Division[] = [
           { icon: "Code2", title: "Software built for how you work", desc: "Web, mobile and business applications, built and supported.", href: "/services/custom-software-development" },
           { icon: "Settings", title: "Business systems (ERP)", desc: "One system for finance, operations and inventory.", href: "/services/erp-implementation" },
           { icon: "RefreshCw", title: "Replace outdated systems", desc: "Move off slow, risky old software without disruption.", href: "/landing/legacy" },
+          { icon: "ClipboardList", title: "Project management", desc: "Projects kept on time, on budget and in scope.", href: "/services/project-management" },
+          { icon: "Compass", title: "Technical consulting", desc: "Senior advice on architecture, security and technology choices.", href: "/services/technical-consulting" },
         ],
       },
       {
@@ -169,6 +216,17 @@ export const divisions: Division[] = [
         })),
       },
     ],
+  },
+  {
+    title: "Results",
+    href: "/solutions",
+    tagline: "Start from the result you want.",
+    overview: { label: "All results", href: "/solutions" },
+    cols: "lg:grid-cols-3",
+    groups: RESULTS.map((g) => ({
+      title: g.group,
+      items: g.items.map(([slug, title, icon]) => ({ icon, title, desc: tagline(slug), href: `/solutions/${slug}` })),
+    })),
   },
 ];
 

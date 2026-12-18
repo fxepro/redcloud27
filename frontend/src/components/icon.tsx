@@ -42,6 +42,14 @@ import {
   RefreshCw,
   Search,
   Zap,
+  Bot,
+  Eye,
+  HeartPulse,
+  Lightbulb,
+  Shield,
+  TrendingUp,
+  UserCog,
+  Layers,
   type LucideIcon,
 } from "lucide-react";
 
@@ -51,6 +59,7 @@ const icons: Record<string, LucideIcon> = {
   LifeBuoy, Megaphone, PenTool, Rocket, Settings, ShieldCheck, Sparkles, Stethoscope,
   Target, Trophy, Truck, Users, UtensilsCrossed, Wrench,
   BadgeCheck, Bell, BookOpen, FileText, Gauge, Globe, Headphones, Lock, Phone, PiggyBank, RefreshCw, Search, Zap,
+  Bot, Eye, HeartPulse, Lightbulb, Shield, TrendingUp, UserCog, Layers,
 };
 
 export function Icon({ name, className }: { name: string; className?: string }) {

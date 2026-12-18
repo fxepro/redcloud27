@@ -34,6 +34,8 @@ export default async function ComplianceDetail({
   const program = getComplianceProgram(slug);
   if (!program) notFound();
 
+  const std = program.title.replace(/ (Readiness|Framework)$/, "");
+
   return (
     <>
       {/* Banner — light tone: second-level page */}
@@ -47,7 +49,7 @@ export default async function ComplianceDetail({
         ]}
         cta={{
           label: program.ctaLabel,
-          href: "/contact",
+          href: "/appointment",
           icon: <ArrowRight className="h-4 w-4" />,
         }}
         tone="light"
@@ -58,9 +60,9 @@ export default async function ComplianceDetail({
 
       {/* Challenges + hero image */}
       <MediaSplit image={program.heroImage} alt={program.title} priority>
-        <p className="eyebrow">Common challenges</p>
+        <p className="eyebrow">Where most businesses fall short</p>
         <h2 className="mt-3 text-balance text-3xl sm:text-4xl">
-          What keeps {program.title.split(" ")[0]} teams up at night
+          Common {std} gaps we fix
         </h2>
         <p className="mt-4 leading-relaxed text-ink-600">
           {program.whoWeHelp}
@@ -73,7 +75,7 @@ export default async function ComplianceDetail({
             </li>
           ))}
         </ul>
-        <Link href="/contact" className="btn-primary mt-8">
+        <Link href="/appointment" className="btn-primary mt-8">
           {program.ctaLabel} <ArrowRight className="h-4 w-4" />
         </Link>
       </MediaSplit>
@@ -81,12 +83,17 @@ export default async function ComplianceDetail({
       {/* Services */}
       <CoreServices
         items={program.services}
-        eyebrow="Our services"
-        title={`${program.title} services`}
+        eyebrow="What we do"
+        title={`How we get you ${std}-ready`}
         action={
-          <Link href="/contact" className="btn-primary">
-            Get started <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Link href="#plan" className="btn-primary">
+              See the monthly compliance plan
+            </Link>
+            <Link href="/appointment" className="btn-ghost">
+              Book a call
+            </Link>
+          </div>
         }
       />
 
@@ -94,9 +101,9 @@ export default async function ComplianceDetail({
       <section className="banner-surface">
         <div className="container section">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow text-white/70">Why it matters</p>
+            <p className="eyebrow text-white/70">What you get</p>
             <h2 className="mt-4 text-balance text-3xl text-white sm:text-4xl">
-              What you gain from {program.title}
+              What {std} does for your business
             </h2>
           </div>
           <ul className="mx-auto mt-12 grid max-w-3xl gap-4 sm:grid-cols-2">
@@ -111,7 +118,7 @@ export default async function ComplianceDetail({
             ))}
           </ul>
           <div className="mt-10 text-center">
-            <Link href="/contact" className="btn-light">
+            <Link href="/appointment" className="btn-light">
               {program.ctaLabel} <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

@@ -21,7 +21,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const solution = getSolutionDetail(slug);
   if (!solution) return {};
-  return { title: `${solution.title} Solutions`, description: solution.tagline };
+  return { title: solution.title, description: solution.tagline };
 }
 
 export default async function SolutionDetail({
@@ -40,8 +40,8 @@ export default async function SolutionDetail({
         title={solution.title}
         tagline={solution.tagline}
         breadcrumbs={[
-          { label: "Solutions", href: "/solutions" },
-          { label: solution.title },
+          { label: "Results", href: "/solutions" },
+          { label: solution.title.split(":")[0] },
         ]}
         cta={{
           label: solution.introCtas[0]?.label ?? "Get started",

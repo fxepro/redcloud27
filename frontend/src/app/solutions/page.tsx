@@ -7,9 +7,9 @@ import { CtaBanner } from "@/components/cta";
 import { Icon } from "@/components/icon";
 
 export const metadata: Metadata = {
-  title: "Solutions",
+  title: "Results we deliver",
   description:
-    "Nine outcome-focused solution packs — from AI transformation and revenue growth to compliance, cost optimization, and innovation.",
+    "The results Redcloud delivers: more revenue, lower costs, less risk, and AI that does real work, each backed by a monthly plan.",
 };
 
 interface IncludeItem {
@@ -32,9 +32,9 @@ const solutions: Solution[] = [
   {
     id: "ai-transformation",
     icon: "Bot",
-    title: "AI Transformation",
+    title: "AI at work: practical AI with results you can measure",
     description:
-      "Transform operations through intelligent automation, digital workers, and AI-driven decision making.",
+      "Practical AI that takes work off your team, with results you can measure.",
     includes: [
       { label: "AI Workforce",         href: "/landing/ai-workforce" },
       { label: "AI Operations",        href: "/landing/ai-operations" },
@@ -50,9 +50,9 @@ const solutions: Solution[] = [
   {
     id: "revenue-growth",
     icon: "TrendingUp",
-    title: "Revenue Growth",
+    title: "More revenue: more leads, faster sales",
     description:
-      "Generate more leads, improve conversion rates, and increase customer lifetime value.",
+      "More leads, faster sales and customers who stay.",
     includes: [
       { label: "AI Sales",              href: "/landing/ai-sales" },
       { label: "AI Customer Service",   href: "/landing/ai-customer-service" },
@@ -68,9 +68,9 @@ const solutions: Solution[] = [
   {
     id: "risk-security-compliance",
     icon: "Shield",
-    title: "Risk, Security & Compliance",
+    title: "Less risk: protected, compliant and trusted",
     description:
-      "Reduce risk, improve governance, and prepare for audits, regulations, and customer requirements.",
+      "Find your risks, protect the business and prove it to customers and auditors.",
     includes: [
       { label: "HIPAA",                href: "/compliance/hipaa" },
       { label: "SOC 2",               href: "/compliance/soc2" },
@@ -88,9 +88,9 @@ const solutions: Solution[] = [
   {
     id: "cost-optimization",
     icon: "PiggyBank",
-    title: "Cost Optimization",
+    title: "Lower costs: stop paying for technology you don't use",
     description:
-      "Reduce technology spend while improving performance and reliability.",
+      "Lower technology costs without slowing anything down.",
     includes: [
       { label: "Cloud Cost Reduction",      href: "/landing/cloud-cost" },
       { label: "Infrastructure Optimization" },
@@ -106,9 +106,9 @@ const solutions: Solution[] = [
   {
     id: "executive-intelligence",
     icon: "Eye",
-    title: "Executive Intelligence",
+    title: "Better decisions: the facts leadership needs, sooner",
     description:
-      "Deliver real-time insights, market awareness, and strategic intelligence to leadership teams.",
+      "The facts leadership needs, sooner than your competitors.",
     includes: [
       { label: "Executive Intelligence Platform", href: "/landing/executive-intelligence" },
       { label: "Competitive Intelligence" },
@@ -124,9 +124,9 @@ const solutions: Solution[] = [
   {
     id: "digital-modernization",
     icon: "RefreshCw",
-    title: "Digital Modernization",
+    title: "Modern systems: replace what slows you down",
     description:
-      "Modernize customer experiences, applications, platforms, and business systems.",
+      "Replace slow, outdated systems without disrupting the business.",
     includes: [
       { label: "Custom Software Development", href: "/services/custom-software-development" },
       { label: "ERP Implementation",          href: "/services/erp-implementation" },
@@ -142,9 +142,9 @@ const solutions: Solution[] = [
   {
     id: "healthcare-transformation",
     icon: "HeartPulse",
-    title: "Healthcare Transformation",
+    title: "Better healthcare: less admin, more time with patients",
     description:
-      "Healthcare AI, patient engagement, compliance, and operational modernization.",
+      "Less time on systems and paperwork, more time with patients.",
     includes: [
       { label: "HIPAA Readiness",             href: "/compliance/hipaa" },
       { label: "Healthcare AI Assistants",    href: "/ai-solutions/healthcare-ai" },
@@ -161,9 +161,9 @@ const solutions: Solution[] = [
   {
     id: "digital-workforce",
     icon: "UserCog",
-    title: "Digital Workforce Transformation",
+    title: "Digital workforce: get more done without more hiring",
     description:
-      "Evolve your workforce for an AI-first economy through automation, reengineering, and change management.",
+      "Get more done without hiring more people.",
     includes: [
       { label: "AI Workforce Automation",     href: "/landing/ai-workforce" },
       { label: "AI Operations Center",        href: "/landing/ai-operations" },
@@ -179,9 +179,9 @@ const solutions: Solution[] = [
   {
     id: "innovation",
     icon: "Lightbulb",
-    title: "Innovation & Emerging Technology",
+    title: "New products: new technology that pays off",
     description:
-      "Position your organization to capture future opportunities through AI strategy and emerging tech.",
+      "Use new technology where it brings results, not because it's new.",
     includes: [
       { label: "AI Strategy",                    href: "/ai-development" },
       { label: "Startup MVP Program",            href: "/landing/startup-mvp" },
@@ -202,15 +202,15 @@ export default function SolutionsPage() {
     <>
       <PageBanner
         icon="Layers"
-        title="Solutions"
-        tagline="Nine outcome-focused solution packs designed around the questions executives actually ask."
-        breadcrumbs={[{ label: "Solutions" }]}
-        cta={{ label: "Talk to a strategist", href: "/contact", icon: <ArrowRight className="h-4 w-4" /> }}
+        title="Results we deliver"
+        tagline="Pick the result you want. We bring the plan and the project that get you there."
+        breadcrumbs={[{ label: "Results" }]}
+        cta={{ label: "Book a call", href: "/appointment", icon: <ArrowRight className="h-4 w-4" /> }}
       />
 
       <SubtextBar>
-        Every engagement starts with a business outcome — not a technology. Choose the pack that matches
-        your priority and we&apos;ll map the right capabilities to get you there.
+        Every page here starts with a result, not a technology. Each one shows the monthly plans that
+        keep that result going after the work is done.
       </SubtextBar>
 
       {/* Solution cards */}

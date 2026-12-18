@@ -8,7 +8,7 @@ import { pageName } from "@/lib/page-names";
 
 export const metadata: Metadata = {
   title: pageName("/industries", "Industries"),
-  description: "Software and AI expertise across 12 industries.",
+  description: "Technology services for 12 industries: monthly plans and projects set up for the systems, rules and customers in your sector.",
 };
 
 export default async function IndustriesPage() {
@@ -18,9 +18,9 @@ export default async function IndustriesPage() {
       <PageBanner
         icon="Globe"
         title={pageName("/industries", "Industries")}
-        tagline="We bring patterns, compliance know-how, and integrations specific to your industry."
+        tagline="The same monthly plans and projects, set up for the systems, rules and customers in your sector."
         breadcrumbs={[{ label: "Industries" }]}
-        cta={{ label: "Get a Quote", href: "/quote", icon: <ArrowRight className="h-4 w-4" /> }}
+        cta={{ label: "Book a call", href: "/appointment", icon: <ArrowRight className="h-4 w-4" /> }}
       />
       <section className="container py-16">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
