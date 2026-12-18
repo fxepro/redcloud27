@@ -42,333 +42,945 @@
 </style>
 </head>
 <body>
-<article>
+<article class="wide">
 <div class="src">Generated from <code>backend/SUBSCRIPTION-PLATFORM.md</code> — edit the Markdown, then run <code>python backend/docs/build.py</code>.</div>
 <h1 id="subscription-platform-tools-to-build-and-integrate">Subscription platform: tools to build and integrate</h1>
 <p>Status: <strong>draft list for review</strong> (2026-12-17). Nothing is built.</p>
 <p>The third login. A separate stack from the back office (<code>/admin</code>) and the client portal
 (<code>/portal</code>). Customers sign up, buy subscriptions and use the tools themselves.</p>
-<p>Source: <code>backend/docs/recurring-revenue/recurring-revenue.md</code> (sections 5–11 and 14–15). The free
-tools in Phase 1 are the one-time versions of the paid monitoring subscriptions in that doc. Each
-free tool leads to the subscription that runs the same check every day.</p>
-<p><strong>Phases are ordered by development size. The smallest is done first.</strong></p>
+<p>Source: <a href="recurring-revenue.html">Recurring revenue strategy</a>. Every row has a <strong>Source</strong> column:</p>
+<ul>
+<li><strong>RR §n</strong> — taken from that section of the recurring revenue doc.</li>
+<li><strong>Your request</strong> — you asked for it (SEO, PageSpeed, ticketing, AI Automation).</li>
+<li><strong>Not in doc</strong> — my addition. Each one is a one-time check of something the doc sells as
+  monitoring. Delete any you don't want.</li>
+<li><strong>Site</strong> — an AI offering already on the website (the page is named).</li>
+</ul>
+<p>Groups: Free · Monitoring · Technical · Universal · AI Automation · Verticals/industries.</p>
+<p><strong>Price per seat / subscription:</strong> the doc's price band, in the doc's unit (/mo, /user, /device,
+/domain). <strong>Proposed</strong> means the doc has no price, so a starting band is proposed for you to
+approve; each is set against a doc price for something similar. <strong>TBD</strong> means no price yet. "In
+Website Care" means the doc sells it inside that subscription, not on its own.</p>
 <hr />
-<h2 id="phase-1-free-tools-promotion-no-login">Phase 1: Free tools (promotion, no login)</h2>
-<p>Each tool is a single check on one domain or page, run once. No account and no billing. The
-visitor can enter an email to get the report, which arrives in the back office as a lead.</p>
+<h2 id="1-free">1. Free</h2>
+<p>One-time checks on one domain or page. No login, no billing. Given away as promotion; the visitor
+can enter an email to get the report, which arrives in the back office as a lead. The doc does not
+list free tools, so this group is your request plus my additions.</p>
 <table>
 <thead>
 <tr>
-<th>#</th>
 <th>Free tool</th>
+<th>Price per seat / subscription</th>
 <th>What it checks</th>
-<th>Built with</th>
-<th>Leads to (paid)</th>
+<th>Paid version it leads to</th>
+<th>Source</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1</td>
 <td>Website speed test</td>
-<td>Load speed and Core Web Vitals, mobile and desktop</td>
-<td>Google PageSpeed Insights API</td>
-<td>Website Care (performance monitoring)</td>
+<td>$0</td>
+<td>Load speed, Core Web Vitals (Google PageSpeed Insights API)</td>
+<td>Website Care: performance monitoring (RR §5.1)</td>
+<td>Your request</td>
 </tr>
 <tr>
-<td>2</td>
+<td>SEO check</td>
+<td>$0</td>
+<td>Title, meta, headings, sitemap, robots.txt, broken links on one page</td>
+<td>SEO and Website Growth: technical SEO (RR §5.7)</td>
+<td>Your request</td>
+</tr>
+<tr>
 <td>SSL checker</td>
-<td>Certificate valid, expiry date, chain</td>
-<td>Direct TLS check</td>
-<td>Website Care (SSL monitoring)</td>
+<td>$0</td>
+<td>Certificate valid, expiry, chain</td>
+<td>Website Care: SSL monitoring (RR §5.1)</td>
+<td>Not in doc</td>
 </tr>
 <tr>
-<td>3</td>
 <td>DNS checker</td>
+<td>$0</td>
 <td>A, MX, CNAME, NS records</td>
-<td>DNS lookups</td>
-<td>Domain and DNS management</td>
+<td>Domain and DNS management (RR §6)</td>
+<td>Not in doc</td>
 </tr>
 <tr>
-<td>4</td>
 <td>Domain expiry check</td>
+<td>$0</td>
 <td>Registrar and expiry date</td>
-<td>RDAP / WHOIS</td>
-<td>Domain and DNS management</td>
+<td>Domain and DNS management (RR §6)</td>
+<td>Not in doc</td>
 </tr>
 <tr>
-<td>5</td>
 <td>Website up/down check</td>
+<td>$0</td>
 <td>Is the site responding, response time</td>
-<td>HTTP check</td>
-<td>Website Care (uptime monitoring)</td>
+<td>Website Care: uptime monitoring (RR §5.1)</td>
+<td>Not in doc</td>
 </tr>
 <tr>
-<td>6</td>
 <td>Email setup check</td>
+<td>$0</td>
 <td>SPF, DKIM, DMARC, MX</td>
-<td>DNS lookups</td>
-<td>Email security</td>
+<td>Email security and phishing protection (RR §6)</td>
+<td>Not in doc</td>
 </tr>
 <tr>
-<td>7</td>
 <td>Security headers check</td>
+<td>$0</td>
 <td>HTTPS redirect, security headers</td>
-<td>HTTP check</td>
-<td>Cybersecurity subscription</td>
+<td>Cybersecurity Subscription (RR §5.4)</td>
+<td>Not in doc</td>
 </tr>
 <tr>
-<td>8</td>
-<td>SEO check (one page)</td>
-<td>Title, meta description, headings, sitemap, robots.txt, broken links</td>
-<td>Page fetch and parse</td>
-<td>SEO and Website Growth</td>
-</tr>
-<tr>
-<td>9</td>
-<td>Accessibility quick scan (one page)</td>
-<td>Automated WCAG 2.2 checks</td>
-<td>axe-core in a headless browser</td>
-<td>Accessibility Monitoring</td>
+<td>Accessibility quick scan</td>
+<td>$0</td>
+<td>Automated WCAG 2.2 checks on one page</td>
+<td>Accessibility Monitoring (RR §5.6)</td>
+<td>Not in doc</td>
 </tr>
 </tbody>
 </table>
-<p>Shared work for Phase 1:</p>
+<p>The accessibility scan must say that automated scanning is not certification or a guarantee of
+legal compliance (RR §5.6).</p>
+<hr />
+<h2 id="2-monitoring">2. Monitoring</h2>
+<p>Checks that run on a schedule, with alerts and a monthly report. Every item below is a monitoring
+line in the doc. Most reuse the Free checks.</p>
+<table>
+<thead>
+<tr>
+<th>Monitoring tool</th>
+<th>Price per seat / subscription</th>
+<th>Doc items</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uptime monitoring</td>
+<td>In Website Care, $29–$199/mo</td>
+<td>Hosting and uptime monitoring</td>
+<td>RR §5.1</td>
+</tr>
+<tr>
+<td>SSL and DNS monitoring</td>
+<td>In Website Care, $29–$199/mo</td>
+<td>SSL and DNS monitoring</td>
+<td>RR §5.1</td>
+</tr>
+<tr>
+<td>Performance monitoring</td>
+<td>In Website Care, $29–$199/mo</td>
+<td>Performance monitoring, performance reports</td>
+<td>RR §5.1, §8</td>
+</tr>
+<tr>
+<td>Malware scanning</td>
+<td>In Website Care, $29–$199/mo</td>
+<td>Malware scanning, security scanning</td>
+<td>RR §5.1, §8</td>
+</tr>
+<tr>
+<td>Domain and DNS management</td>
+<td>$5–$25/domain</td>
+<td>Domain and DNS management for domain owners and businesses</td>
+<td>RR §6</td>
+</tr>
+<tr>
+<td>Accessibility monitoring</td>
+<td>$19–$149/mo</td>
+<td>Scheduled WCAG scans, regression monitoring, broken component detection, monthly reports</td>
+<td>RR §5.6</td>
+</tr>
+<tr>
+<td>Search visibility monitoring</td>
+<td>In SEO, $99–$499/mo</td>
+<td>Search visibility, keyword tracking, competitor monitoring, content performance</td>
+<td>RR §5.7</td>
+</tr>
+<tr>
+<td>Review and reputation monitoring</td>
+<td>In Reputation, $29–$149/mo</td>
+<td>Review monitoring, Google Business Profile monitoring, directory consistency, competitor reviews</td>
+<td>RR §5.5</td>
+</tr>
+<tr>
+<td>Vulnerability monitoring</td>
+<td>In Cybersecurity, $49–$499/mo</td>
+<td>Vulnerability monitoring, security alerts, MFA monitoring</td>
+<td>RR §5.4</td>
+</tr>
+<tr>
+<td>Backup verification</td>
+<td>In Business Backup, $19–$199/mo</td>
+<td>Backup verification, recovery testing</td>
+<td>RR §5.3</td>
+</tr>
+<tr>
+<td>API and integration monitoring</td>
+<td>$49–$499/mo</td>
+<td>API uptime, failed transactions, webhook monitoring</td>
+<td>RR §6, §7.14</td>
+</tr>
+<tr>
+<td>Database monitoring</td>
+<td>$49–$399/mo</td>
+<td>Database monitoring and maintenance</td>
+<td>RR §6</td>
+</tr>
+<tr>
+<td>Cloud cost alerts</td>
+<td>In FinOps, $199–$1,500+/mo</td>
+<td>Budget alerts, cost anomaly detection</td>
+<td>RR §2.4, §7.10</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-technical">3. Technical</h2>
+<p>The 12 technical markets from RR §2, with the doc's own items. Where RR §6 or §7 sells the same
+thing as a subscription, it is noted.</p>
+<table>
+<thead>
+<tr>
+<th>Technical market</th>
+<th>Price per seat / subscription</th>
+<th>Tools and services in the doc</th>
+<th>Also sold as</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Managed Cybersecurity and Security Operations</td>
+<td>SOC/MDR $299–$2,500+/mo</td>
+<td>MDR, EDR, vulnerability management, incident monitoring, identity and access management, security awareness training</td>
+<td>Managed SOC/MDR (§7.9)</td>
+<td>RR §2.1</td>
+</tr>
+<tr>
+<td>Backup, Disaster Recovery and Business Continuity</td>
+<td>$19–$199/mo</td>
+<td>Cloud backups, endpoint and server backup, disaster recovery, continuity planning, recovery testing, ransomware recovery preparation</td>
+<td>Business Backup (§5.3)</td>
+<td>RR §2.2</td>
+</tr>
+<tr>
+<td>Managed IT and End-User Support</td>
+<td>M365/Workspace $5–$20/user; devices $8–$30/device; help desk $25–$100/user</td>
+<td>Remote IT support, help desk, device management, Microsoft 365 / Google Workspace administration, onboarding and offboarding, network and endpoint monitoring</td>
+<td>M365 admin, endpoint monitoring, help desk (§6)</td>
+<td>RR §2.3</td>
+</tr>
+<tr>
+<td>FinOps and Cloud Financial Management</td>
+<td>$199–$1,500+/mo; SaaS licences $49–$299/mo</td>
+<td>AWS, Azure and Google Cloud cost monitoring, waste detection, budget alerts, reserved capacity analysis, monthly reporting</td>
+<td>FinOps as a Service (§7.10), SaaS license management (§6)</td>
+<td>RR §2.4</td>
+</tr>
+<tr>
+<td>API Management and Integration Operations</td>
+<td>$149–$999+/mo</td>
+<td>API development and gateways, integration monitoring, middleware, EDI, data sync, failure monitoring, third-party API lifecycle</td>
+<td>Integration Operations (§7.14)</td>
+<td>RR §2.5</td>
+</tr>
+<tr>
+<td>Data Engineering and Business Intelligence</td>
+<td>Dashboards $49–$299/mo; Data Ops $199–$2,000+/mo</td>
+<td>Data warehouses, ETL/ELT pipelines, data quality monitoring, BI dashboards, master data management, reporting automation</td>
+<td>Business analytics dashboard (§6), Data Operations (§7.13)</td>
+<td>RR §2.6</td>
+</tr>
+<tr>
+<td>Identity, Access and Authentication</td>
+<td>TBD</td>
+<td>Single sign-on, MFA, privileged access management, identity lifecycle, access reviews, zero-trust architecture</td>
+<td></td>
+<td>RR §2.7</td>
+</tr>
+<tr>
+<td>Digital Accessibility and Website Compliance</td>
+<td>$19–$149/mo</td>
+<td>WCAG audits, automated monitoring, remediation, document accessibility, regression testing, compliance reporting</td>
+<td>Accessibility Monitoring (§5.6)</td>
+<td>RR §2.8</td>
+</tr>
+<tr>
+<td>Quality Engineering and DevSecOps</td>
+<td>TBD</td>
+<td>Automated testing, CI/CD, release management, dependency monitoring, code quality, application security testing, performance testing</td>
+<td></td>
+<td>RR §2.9</td>
+</tr>
+<tr>
+<td>IoT, Industrial Systems and OT</td>
+<td>TBD</td>
+<td>IoT device management, industrial telemetry, equipment monitoring, predictive maintenance, edge computing, industrial data integration</td>
+<td></td>
+<td>RR §2.10</td>
+</tr>
+<tr>
+<td>AI Governance and Model Operations</td>
+<td>$199–$2,000+/mo</td>
+<td>Model performance monitoring, output evaluation, prompt and model version management, AI security testing, RAG monitoring, AI usage and cost, audit trails</td>
+<td>AI Operations (§7.11)</td>
+<td>RR §2.11</td>
+</tr>
+<tr>
+<td>Communications Infrastructure and VoIP</td>
+<td>TBD (AI receptionist part: $49–$399/mo)</td>
+<td>Hosted PBX, business VoIP, SIP trunking, call recording and analytics, AI voice receptionists, contact center automation</td>
+<td></td>
+<td>RR §2.12</td>
+</tr>
+<tr>
+<td>Compliance Operations</td>
+<td>$299–$3,000+/mo</td>
+<td>SOC 2 readiness, HIPAA program support, ISO 27001 control monitoring, policy management, evidence collection, vendor risk, control assessments</td>
+<td>Compliance-as-a-Service (§7.12)</td>
+<td>RR §7.12</td>
+</tr>
+<tr>
+<td>Cloud infrastructure management</td>
+<td>$99–$999+/mo</td>
+<td>Cloud monitoring, infrastructure health, cost anomaly alerts, backup verification, patch management</td>
+<td>CloudOps (§8)</td>
+<td>RR §6, §8</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-universal">4. Universal</h2>
+<p>The eight universal digital subscriptions from RR §5 — what almost every business with an online
+presence can buy.</p>
+<table>
+<thead>
+<tr>
+<th>Universal subscription</th>
+<th>Price per seat / subscription</th>
+<th>What's included</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Website Care and Protection</td>
+<td>$29–$199/mo</td>
+<td>Hosting and uptime, SSL and DNS monitoring, CMS and plugin updates, malware scanning, backups, performance, minor content changes</td>
+<td>RR §5.1</td>
+</tr>
+<tr>
+<td>AI Receptionist and Voice Agent</td>
+<td>$49–$399/mo</td>
+<td>Answer calls, schedule appointments, FAQs, capture leads, route calls, after-hours, confirmations; voice usage billed separately</td>
+<td>RR §5.2</td>
+</tr>
+<tr>
+<td>Business Backup as a Service</td>
+<td>$19–$199/mo</td>
+<td>Website, database, Microsoft 365 / Google Workspace, computer and server backups; verification; recovery testing</td>
+<td>RR §5.3</td>
+</tr>
+<tr>
+<td>Cybersecurity Subscription</td>
+<td>$49–$499/mo</td>
+<td>Endpoint protection, vulnerability monitoring, security alerts, MFA monitoring, email security, posture reports, incident escalation</td>
+<td>RR §5.4</td>
+</tr>
+<tr>
+<td>Online Reputation and Business Presence</td>
+<td>$29–$149/mo</td>
+<td>Review monitoring, review response help, Google Business Profile, directory consistency, competitor reviews, reports, feedback collection</td>
+<td>RR §5.5</td>
+</tr>
+<tr>
+<td>Accessibility Monitoring</td>
+<td>$19–$149/mo</td>
+<td>Scheduled WCAG scans, regression monitoring, component detection, monthly reports, remediation support</td>
+<td>RR §5.6</td>
+</tr>
+<tr>
+<td>SEO and Website Growth</td>
+<td>$99–$499/mo</td>
+<td>Search visibility, technical SEO, content performance, keyword tracking, competitor monitoring, local SEO, monthly recommendations</td>
+<td>RR §5.7</td>
+</tr>
+<tr>
+<td>AI Customer Support</td>
+<td>$49–$299/mo</td>
+<td>Website chat, company knowledge base, product questions, lead capture, ticket creation, human escalation, conversation analytics</td>
+<td>RR §5.8</td>
+</tr>
+</tbody>
+</table>
+<p>The doc says these price bands are hypotheses to test, not verified market averages (RR §5).</p>
+<hr />
+<h2 id="5-ai-automation">5. AI Automation</h2>
+<p>AI that answers, follows up and completes work every month. Each row is an AI offering already on
+the website, sold as a monthly subscription. AI usage (voice minutes, model calls) is billed
+separately on top, as the doc says for the receptionist and support products (RR §5.2, §5.8).</p>
+<table>
+<thead>
+<tr>
+<th>AI automation</th>
+<th>Price per seat / subscription</th>
+<th>What it does every month</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI Receptionist (voice)</td>
+<td>$49–$399/mo</td>
+<td>Answers every call, routes calls, books appointments, collects details, qualifies leads, 24/7</td>
+<td>RR §5.2; site: AI voice</td>
+</tr>
+<tr>
+<td>AI Customer Support (chat)</td>
+<td>$49–$299/mo</td>
+<td>Website chat, answers from your knowledge base, creates tickets, hands off to your team</td>
+<td>RR §5.8; site: AI customer service</td>
+</tr>
+<tr>
+<td>AI Sales Agent</td>
+<td>Proposed $99–$499/mo</td>
+<td>Replies to new leads at once, qualifies them, follows up so no lead slips</td>
+<td>RR §12 (no price); site: AI sales</td>
+</tr>
+<tr>
+<td>AI Employee (task agent)</td>
+<td>Proposed $199–$999/mo per agent</td>
+<td>Completes a defined job from start to finish, around the clock</td>
+<td>RR §12, §17 (no price); site: AI workforce, AI development</td>
+</tr>
+<tr>
+<td>Workflow Automation</td>
+<td>Proposed $99–$499/mo</td>
+<td>Runs repeat processes between your systems; monitored and fixed when they break</td>
+<td>Site: Automation</td>
+</tr>
+<tr>
+<td>AI Knowledge Assistant</td>
+<td>Proposed $49–$299/mo</td>
+<td>Private assistant that answers staff questions from company documents; kept up to date</td>
+<td>Site: AI knowledge (set against AI Customer Support, RR §5.8)</td>
+</tr>
+<tr>
+<td>Ask Your Data (AI reporting)</td>
+<td>Proposed $99–$499/mo</td>
+<td>Questions in plain English, dashboards, automated reports, anomaly alerts</td>
+<td>Site: AI operations (set against analytics dashboard $49–$299, RR §6)</td>
+</tr>
+<tr>
+<td>AI Content</td>
+<td>Proposed $199–$999/mo</td>
+<td>Blog posts, newsletters, social posts, product descriptions; you approve before publishing</td>
+<td>Site: AI content</td>
+</tr>
+<tr>
+<td>AI Compliance Watch</td>
+<td>Proposed $199–$999/mo</td>
+<td>Tracks regulation and policy changes, alerts, risk scoring, audit trail</td>
+<td>Site: AI compliance</td>
+</tr>
+<tr>
+<td>AI Review Responses</td>
+<td>Proposed $29–$99/mo</td>
+<td>Drafts replies to new reviews for approval</td>
+<td>RR §5.5 (review response assistance)</td>
+</tr>
+<tr>
+<td>AI Integration Upkeep</td>
+<td>Proposed $99–$499/mo</td>
+<td>Keeps AI connected to your CRM, email and business systems as they change</td>
+<td>Site: AI development (AI integration)</td>
+</tr>
+<tr>
+<td>Knowledge Base and RAG Upkeep</td>
+<td>Proposed $199–$999/mo</td>
+<td>Updates the knowledge your AI uses; checks answers still come from current sources</td>
+<td>RR §2.11, §7.11; site: AI development (custom models and RAG)</td>
+</tr>
+<tr>
+<td>AI Usage and Cost Management</td>
+<td>Proposed $49–$199/mo</td>
+<td>Tracks AI use and spend by tool and team; monthly spend report</td>
+<td>RR §2.11, §7.11</td>
+</tr>
+<tr>
+<td>AI Operations</td>
+<td>$199–$1,000/mo</td>
+<td>Agents watched, workflows kept healthy, output quality checked, errors escalated</td>
+<td>RR §8, §7.11 ($199–$2,000+)</td>
+</tr>
+<tr>
+<td>AI Governance</td>
+<td>Proposed $299–$1,500/mo</td>
+<td>Output evaluation, prompt and model versions, AI security testing, audit trails</td>
+<td>RR §2.11 (set against Compliance Operations, RR §8)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-verticalsindustries-new">6. Verticals/industries (new)</h2>
+<p>Business tools that industries use every day. <strong>New:</strong> the doc names them as industry technology
+needs (RR §3) but does not list them as subscription tools. Ticketing is your example.</p>
+<h3 id="shared-business-tools">Shared business tools</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Price per seat / subscription</th>
+<th>Industries in the doc that need it</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer support ticketing</td>
+<td>TBD</td>
+<td>All (also in AI Customer Support and the portal's Support module)</td>
+<td>Your request; RR §5.8, §11</td>
+</tr>
+<tr>
+<td>Scheduling and appointment booking</td>
+<td>TBD</td>
+<td>Dental, veterinary</td>
+<td>RR §3</td>
+</tr>
+<tr>
+<td>Customer and patient communications</td>
+<td>TBD</td>
+<td>Dental</td>
+<td>RR §3</td>
+</tr>
+<tr>
+<td>CRM</td>
+<td>TBD</td>
+<td>Insurance; churches (donor management)</td>
+<td>RR §3</td>
+</tr>
+<tr>
+<td>Customer portals</td>
+<td>TBD</td>
+<td>Insurance; property managers (tenant portals)</td>
+<td>RR §3</td>
+</tr>
+<tr>
+<td>Secure document portal</td>
+<td>TBD</td>
+<td>Accounting</td>
+<td>RR §3</td>
+</tr>
+<tr>
+<td>Document automation</td>
+<td>TBD</td>
+<td>Legal</td>
+<td>RR §3</td>
+</tr>
+<tr>
+<td>Inventory</td>
+<td>TBD</td>
+<td>Retail, small manufacturers</td>
+<td>RR §3</td>
+</tr>
+<tr>
+<td>Multi-location reporting</td>
+<td>TBD</td>
+<td>Franchises</td>
+<td>RR §3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tools-by-industry">Tools by industry</h3>
+<table>
+<thead>
+<tr>
+<th>Industry</th>
+<th>Price per seat / subscription</th>
+<th>Technology needs in the doc</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Legal firms</td>
+<td>TBD</td>
+<td>Case management, document automation, cybersecurity</td>
+<td>RR §3</td>
+</tr>
+<tr>
+<td>Accounting firms</td>
+<td>TBD</td>
+<td>Tax workflows, integrations, secure document portals</td>
+<td>RR §3</td>
+</tr>
+<tr>
+<td>Insurance agencies</td>
+<td>TBD</td>
+<td>CRM, quoting, claims, customer portals</td>
+<td>RR §3</td>
+</tr>
+<tr>
+<td>Construction</td>
+<td>TBD</td>
+<td>Project systems, field applications, equipment tracking</td>
+<td>RR §3</td>
+</tr>
+<tr>
+<td>Dental practices</td>
+<td>TBD</td>
+<td>Scheduling, patient communications, integrations</td>
+<td>RR §3</td>
+</tr>
+<tr>
+<td>Veterinary practices</td>
+<td>TBD</td>
+<td>Practice management, appointment automation</td>
+<td>RR §3</td>
+</tr>
+<tr>
+<td>Retail businesses</td>
+<td>TBD</td>
+<td>POS, inventory, ecommerce, analytics</td>
+<td>RR §3</td>
+</tr>
+<tr>
+<td>Agriculture</td>
+<td>TBD</td>
+<td>IoT, sensors, farm management, analytics</td>
+<td>RR §3</td>
+</tr>
+<tr>
+<td>Utilities</td>
+<td>TBD</td>
+<td>Asset monitoring, operational technology</td>
+<td>RR §3</td>
+</tr>
+<tr>
+<td>Transportation</td>
+<td>TBD</td>
+<td>Fleet systems, dispatch, telematics</td>
+<td>RR §3</td>
+</tr>
+<tr>
+<td>Churches and ministries</td>
+<td>TBD</td>
+<td>Donor management, memberships, websites</td>
+<td>RR §3</td>
+</tr>
+<tr>
+<td>Franchises</td>
+<td>TBD</td>
+<td>Multi-location systems, reporting, centralized IT</td>
+<td>RR §3</td>
+</tr>
+<tr>
+<td>Small manufacturers</td>
+<td>TBD</td>
+<td>MES, inventory, machine monitoring</td>
+<td>RR §3</td>
+</tr>
+<tr>
+<td>Property managers</td>
+<td>TBD</td>
+<td>Tenant portals, maintenance, payments</td>
+<td>RR §3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="industry-bundles">Industry bundles</h3>
+<table>
+<thead>
+<tr>
+<th>Bundle</th>
+<th>Price per seat / subscription</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Legal Office Technology</td>
+<td>TBD</td>
+<td>RR §14, Wave 4</td>
+</tr>
+<tr>
+<td>Dental Practice Technology</td>
+<td>TBD</td>
+<td>RR §14, Wave 4</td>
+</tr>
+<tr>
+<td>Real Estate Office Technology</td>
+<td>TBD</td>
+<td>RR §14, Wave 4</td>
+</tr>
+<tr>
+<td>Construction Technology</td>
+<td>TBD</td>
+<td>RR §14, Wave 4</td>
+</tr>
+<tr>
+<td>Fleet and Logistics Technology</td>
+<td>TBD</td>
+<td>RR §14, Wave 4</td>
+</tr>
+<tr>
+<td>Nonprofit Technology</td>
+<td>TBD</td>
+<td>RR §14, Wave 4</td>
+</tr>
+<tr>
+<td>Franchise Technology</td>
+<td>TBD</td>
+<td>RR §14, Wave 4</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="conservative-projection-first-tools-live">Conservative projection: first tools live</h2>
+<p>What the first subscriptions could bring in if the lead generation and marketing tools convert
+<strong>4% of leads into paying subscribers</strong>. This is an illustration, not a forecast; like the doc's
+own scenarios (RR §10), it is gross revenue before software, labour, commissions, tax and other
+costs.</p>
+<h3 id="tools-live-in-this-projection">Tools live in this projection</h3>
+<p>The doc's Wave 1 (RR §14) plus AI Customer Support, with the Free tools bringing in leads:</p>
+<table>
+<thead>
+<tr>
+<th>Subscription</th>
+<th>Lowest doc price (used here)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Website Care</td>
+<td>$29/mo</td>
+</tr>
+<tr>
+<td>Business Backup</td>
+<td>$19/mo</td>
+</tr>
+<tr>
+<td>Domain and DNS Monitoring</td>
+<td>$5/domain</td>
+</tr>
+<tr>
+<td>AI Receptionist</td>
+<td>$49/mo</td>
+</tr>
+<tr>
+<td>Online Reputation</td>
+<td>$29/mo</td>
+</tr>
+<tr>
+<td>Accessibility Monitoring</td>
+<td>$19/mo</td>
+</tr>
+<tr>
+<td>AI Customer Support</td>
+<td>$49/mo</td>
+</tr>
+</tbody>
+</table>
+<h3 id="assumptions-all-conservative">Assumptions (all conservative)</h3>
+<table>
+<thead>
+<tr>
+<th>Assumption</th>
+<th>Value</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leads become paying subscribers</td>
+<td>4%</td>
+<td>Your figure</td>
+</tr>
+<tr>
+<td>Revenue per subscriber</td>
+<td>$28/mo</td>
+<td>Average of the lowest prices above. Each customer buys <strong>one</strong> subscription; no upsell counted</td>
+</tr>
+<tr>
+<td>Customers who cancel</td>
+<td>3% each month</td>
+<td>Assumption; about 30% of customers lost a year</td>
+</tr>
+<tr>
+<td>Launch ramp</td>
+<td>25%, 50%, 75% of leads in months 1–3, then full</td>
+<td>Tools and campaigns take time to reach full volume</td>
+</tr>
+<tr>
+<td>AI usage charges</td>
+<td>Not counted</td>
+<td>Billed on top (RR §5.2, §5.8); left out to stay conservative</td>
+</tr>
+<tr>
+<td>Leads per month</td>
+<td>250, 500 or 1,000</td>
+<td><strong>No traffic data yet</strong>, so three volumes are shown. Replace with real numbers once the Free tools and campaigns run</td>
+</tr>
+</tbody>
+</table>
+<h3 id="result">Result</h3>
+<p>Monthly recurring revenue (MRR) and total revenue to date:</p>
+<table>
+<thead>
+<tr>
+<th>Leads per month</th>
+<th>New subscribers per month</th>
+<th>Month 6 MRR</th>
+<th>Month 12 MRR</th>
+<th>Month 24 MRR</th>
+<th>Revenue in year 1</th>
+<th>Revenue in 24 months</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>250</td>
+<td>10</td>
+<td>$1,190</td>
+<td>$2,550</td>
+<td>$4,630</td>
+<td>$15,500</td>
+<td>$60,400</td>
+</tr>
+<tr>
+<td>500</td>
+<td>20</td>
+<td>$2,380</td>
+<td>$5,100</td>
+<td>$9,260</td>
+<td>$31,000</td>
+<td>$120,800</td>
+</tr>
+<tr>
+<td>1,000</td>
+<td>40</td>
+<td>$4,760</td>
+<td>$10,200</td>
+<td>$18,510</td>
+<td>$62,100</td>
+<td>$241,500</td>
+</tr>
+</tbody>
+</table>
+<p>Subscribers at month 24: 165, 331 and 661.</p>
+<h3 id="what-would-move-it-up">What would move it up</h3>
+<p>These are left out of the conservative case on purpose:</p>
 <ul>
-<li>One tools page and one report layout for all nine.</li>
-<li>Rate limits and bot protection on every tool.</li>
-<li>Email-the-report form, sent to the back office lead API (<code>POST /api/forms/{formKey}</code>).</li>
-<li>The accessibility scan states that automated scanning is not certification or a guarantee of
-  legal compliance (from the doc, section 5.6).</li>
+<li><strong>Second subscriptions.</strong> The doc's example accounting firm buys five services for $385/mo
+  (RR §9). If the average customer pays $50/mo instead of $28 (the doc's Scenario A, RR §10),
+  month 24 MRR becomes $8,250, $16,550 and $33,050.</li>
+<li><strong>Higher tiers.</strong> Every price above is the bottom of its band.</li>
+<li><strong>AI Automation and Technical subscriptions</strong>, which start at $99–$299/mo.</li>
+<li><strong>AI usage charges</strong> on top of the AI subscriptions.</li>
 </ul>
 <hr />
-<h2 id="phase-2-platform-core-monitoring-subscriptions">Phase 2: Platform core + monitoring subscriptions</h2>
-<p>The third login and the subscription engine, then the Phase 1 checks run on a schedule as paid
-products. Most of the checking code already exists from Phase 1.</p>
-<h3 id="2a-platform-core-build-internally-per-doc-section-15">2a. Platform core (build internally, per doc section 15)</h3>
+<h2 id="platform-core-needed-by-every-group-except-free">Platform core (needed by every group except Free)</h2>
+<p>From the customer portal and provisioning engine in RR §11:</p>
 <table>
 <thead>
 <tr>
 <th>Module</th>
+<th>Price per seat / subscription</th>
 <th>Function</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Sign-up and login</td>
-<td>The third login: account, email verification, password reset</td>
+<td>Included (not sold)</td>
+<td>The third login</td>
 </tr>
 <tr>
 <td>Organization</td>
+<td>Included (not sold)</td>
 <td>Users, permissions, locations</td>
 </tr>
 <tr>
 <td>Service catalog</td>
+<td>Included (not sold)</td>
 <td>Browse available subscriptions</td>
 </tr>
 <tr>
-<td>Checkout and billing</td>
-<td>Stripe payments, invoices, cards, payment history</td>
-</tr>
-<tr>
 <td>Subscription manager</td>
+<td>Included (not sold)</td>
 <td>Add, upgrade, downgrade, cancel</td>
 </tr>
 <tr>
-<td>Onboarding wizard</td>
-<td>Enter domain, business or device details</td>
+<td>Billing</td>
+<td>Included (not sold)</td>
+<td>Invoices, cards, ACH, payment history; usage billing</td>
 </tr>
 <tr>
-<td>Provisioning engine</td>
-<td>Common lifecycle: subscription created → payment confirmed → provisioning → activated → usage → renewal</td>
-</tr>
-<tr>
-<td>Alerts</td>
-<td>Email when a check fails</td>
-</tr>
-<tr>
-<td>Reports</td>
-<td>Monthly service report per subscription</td>
+<td>Onboarding and provisioning</td>
+<td>Included (not sold)</td>
+<td>Common lifecycle: catalog → checkout → subscription → payment → provisioning → activated → usage → billing → renewal</td>
 </tr>
 <tr>
 <td>Support</td>
+<td>Included (not sold)</td>
 <td>Tickets, incidents, requests</td>
 </tr>
-</tbody>
-</table>
-<h3 id="2b-monitoring-subscriptions-self-service">2b. Monitoring subscriptions (self-service)</h3>
-<table>
-<thead>
 <tr>
-<th>#</th>
-<th>Subscription</th>
-<th>Uses Phase 1 tools</th>
-<th>Doc price band</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>10</td>
-<td>Domain and DNS Monitoring</td>
-<td>3, 4</td>
-<td>$5–$25/domain</td>
-</tr>
-<tr>
-<td>11</td>
-<td>Website Monitoring (uptime, SSL, speed)</td>
-<td>1, 2, 5</td>
-<td>Part of Website Care, $29–$199</td>
-</tr>
-<tr>
-<td>12</td>
-<td>Accessibility Monitoring (scheduled scans, regression alerts, monthly report)</td>
-<td>9</td>
-<td>$19–$149</td>
-</tr>
-<tr>
-<td>13</td>
-<td>SEO Monitoring (technical rescans, keyword tracking, Search Console)</td>
-<td>8</td>
-<td>Part of SEO and Website Growth, $99–$499</td>
-</tr>
-<tr>
-<td>14</td>
-<td>Email and Website Security Posture</td>
-<td>6, 7</td>
-<td>Part of Email security, $3–$15/user</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="phase-3-subscriptions-that-connect-to-outside-providers">Phase 3: Subscriptions that connect to outside providers</h2>
-<p>Each needs a provider integration or our own AI orchestration. Bigger than Phase 2, but still
-self-service.</p>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>Subscription</th>
-<th>What we build</th>
-<th>Integrate / partner (doc section 15)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>15</td>
-<td>Website Care (full)</td>
-<td>Connect hosting, CMS and plugin updates, malware scanning, backups</td>
-<td>Hosting provider APIs, website monitoring providers</td>
-</tr>
-<tr>
-<td>16</td>
-<td>Business Backup</td>
-<td>Website, database, Microsoft 365 / Google Workspace backup; verification; restore tests</td>
-<td>White-label backup provider</td>
-</tr>
-<tr>
-<td>17</td>
-<td>Online Reputation</td>
-<td>Review monitoring, Google Business Profile, directory consistency, review response help</td>
-<td>Google Business Profile API, review sources</td>
-</tr>
-<tr>
-<td>18</td>
-<td>AI Customer Support</td>
-<td>Website chat, company knowledge base, lead capture, tickets, human handover</td>
-<td>Our own orchestration (the site chat is a start)</td>
-</tr>
-<tr>
-<td>19</td>
-<td>AI Receptionist</td>
-<td>Answer calls, book appointments, FAQs, call summaries</td>
-<td>Our own orchestration; voice/telephony provider; usage billed separately</td>
-</tr>
-<tr>
-<td>20</td>
-<td>Usage billing</td>
-<td>Metered charges for voice minutes and AI use</td>
-<td>Stripe metered billing</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="phase-4-larger-operational-subscriptions">Phase 4: Larger operational subscriptions</h2>
-<p>Deep integrations, agents on customer devices or accounts, and more support behind them.</p>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>Subscription</th>
-<th>Integrate / partner</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>21</td>
-<td>Cybersecurity subscription (endpoint protection, vulnerability monitoring, MFA monitoring)</td>
-<td>Established security providers</td>
-</tr>
-<tr>
-<td>22</td>
-<td>Microsoft 365 / Google Workspace administration</td>
-<td>Microsoft Graph, Google Admin APIs</td>
-</tr>
-<tr>
-<td>23</td>
-<td>Endpoint and device monitoring</td>
-<td>Device management provider</td>
-</tr>
-<tr>
-<td>24</td>
-<td>CloudOps (cloud health, cost anomaly alerts, patching)</td>
-<td>AWS, Azure, Google Cloud APIs; cloud monitoring providers</td>
-</tr>
-<tr>
-<td>25</td>
-<td>FinOps (spend, waste, forecasts, SaaS licence waste)</td>
-<td>Cloud billing APIs</td>
-</tr>
-<tr>
-<td>26</td>
-<td>SaaS license management</td>
-<td>SaaS and identity provider APIs</td>
-</tr>
-<tr>
-<td>27</td>
-<td>API and integration monitoring (uptime, failed transactions, webhooks)</td>
-<td>Build internally</td>
-</tr>
-<tr>
-<td>28</td>
-<td>AI Operations (agent uptime, API cost, output checks)</td>
-<td>Build internally</td>
-</tr>
-<tr>
-<td>29</td>
-<td>Data Operations (pipeline and data quality monitoring)</td>
-<td>Customer data platforms</td>
-</tr>
-<tr>
-<td>30</td>
-<td>Compliance Operations (control monitoring, evidence, policies)</td>
-<td>Build internally; shares the compliance module in the back office</td>
+<td>Reports</td>
+<td>Included (not sold)</td>
+<td>Monthly service reports</td>
 </tr>
 </tbody>
 </table>
 <hr />
 <h2 id="not-tools-delivered-by-people">Not tools: delivered by people</h2>
-<p>These subscriptions from the doc are services, not software. They are sold through the platform
-but run by staff through the back office and client portal: Managed IT help desk, Managed SOC/MDR,
-Virtual CTO, dedicated engineering.</p>
+<p>Sold through the platform, but run by staff.</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Price per seat / subscription</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Managed IT help desk</td>
+<td>$25–$100/user</td>
+<td>RR §6</td>
+</tr>
+<tr>
+<td>Managed SOC/MDR</td>
+<td>$299–$2,500+/mo</td>
+<td>RR §7.9</td>
+</tr>
+<tr>
+<td>Virtual CTO / IT Director</td>
+<td>$499–$3,000+/mo</td>
+<td>RR §7.15</td>
+</tr>
+<tr>
+<td>Dedicated engineering</td>
+<td>TBD</td>
+<td>RR §4, §16</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2 id="to-decide">To decide</h2>
 <ol>
 <li><strong>Separate stack vs PLAN.md decision 1.</strong> PLAN.md section 2 says one user system with two
-   portals. This list assumes a third login on a separate stack, as asked. Decide whether its users
-   are fully separate, or whether a subscriber who becomes a project client is linked to the same
-   account in the back office.</li>
+   portals. This list assumes a third login on a separate stack, as asked. Decide whether a
+   subscriber who becomes a project client is linked to the same account in the back office.</li>
 <li><strong>Where it lives.</strong> A domain or subdomain for the tools and the subscriber login.</li>
 <li><strong>Stack.</strong> The back office is Laravel + Filament. The subscription platform's stack is open.</li>
-<li><strong>Prices.</strong> The doc says the price bands are hypotheses to test, not verified market averages.</li>
+<li><strong>Free tools marked "Not in doc".</strong> Keep or delete.</li>
+<li><strong>"Proposed" AI prices.</strong> Approve or change each band.</li>
 </ol>
 </article>
 </body>

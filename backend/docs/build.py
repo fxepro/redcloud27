@@ -26,6 +26,9 @@ SOURCES = [
 ]
 
 
+# Pages shown at full width (wide tables); the tracker is always wide.
+WIDE = {"subscription-platform.html"}
+
 TEMPLATE = """<!doctype html>
 <html lang="en">
 <head>
@@ -130,7 +133,7 @@ def main() -> None:
             html = progress_bars(html)
         rel = src.relative_to(BACKEND.parent).as_posix()
         page = TEMPLATE.format(title=title, src=rel, body=html)
-        if tracker:
+        if tracker or out.name in WIDE:
             page = page.replace("<article>", '<article class="wide">', 1)
         out.write_text(page, encoding="utf-8")
         print(f"wrote {out.relative_to(BACKEND.parent).as_posix()}")
