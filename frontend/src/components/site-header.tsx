@@ -32,6 +32,8 @@ interface MegaSection {
   title: string;
   items: MegaItem[];
   wide?: boolean;
+  /** Optional link to the overview page for this group. */
+  more?: { label: string; href: string };
 }
 interface Mega {
   cols: string;
@@ -118,6 +120,7 @@ const MEGA: Record<string, Mega> = {
       {
         title: "AI Solutions by Industry",
         wide: true,
+        more: { label: "All AI by industry", href: "/ai-solutions" },
         items: aiSolutions.map((a) => ({
           icon: "Cpu",
           title: shortName(`/ai-solutions/${a.slug}`, a.title).replace(/ AI$/i, ""),
@@ -260,9 +263,20 @@ export function SiteHeader() {
                 <div className={cn("grid gap-x-10", active.cols)}>
                   {active.sections.map((sec) => (
                     <div key={sec.title} className={sec.wide ? "lg:col-span-2" : undefined}>
-                      <p className="mb-2 px-3 text-xs font-bold uppercase tracking-[0.14em] text-accent-700">
-                        {sec.title}
-                      </p>
+                      <div className="mb-2 flex items-center justify-between px-3">
+                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent-700">
+                          {sec.title}
+                        </p>
+                        {sec.more && (
+                          <Link
+                            href={sec.more.href}
+                            onClick={() => setOpen(null)}
+                            className="text-xs font-semibold text-brand-700 hover:text-brand-800"
+                          >
+                            {sec.more.label} →
+                          </Link>
+                        )}
+                      </div>
                       <div className={cn("grid gap-y-0.5", sec.wide && "sm:grid-cols-2")}>
                         {sec.items.map((it) => (
                           <Link
@@ -356,6 +370,15 @@ export function SiteHeader() {
                               {c.title}
                             </Link>
                           ))}
+                          {sec.more && (
+                            <Link
+                              href={sec.more.href}
+                              className="block rounded-md px-3 py-1.5 text-sm font-semibold text-brand-700"
+                              onClick={() => setMobile(false)}
+                            >
+                              {sec.more.label} →
+                            </Link>
+                          )}
                         </div>
                       ))
                     : MEGA[item.mega].items?.map((c) => (

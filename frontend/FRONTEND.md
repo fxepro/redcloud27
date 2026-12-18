@@ -83,47 +83,11 @@ calls" (Recurring revenue strategy, section 4).
 
 ---
 
-## 3. Menu: five divisions on existing pages
+## 3. Menu (five-division menu withdrawn)
 
-The doc recommends five commercial divisions. They become the main menu; each item links to a page
-that already exists.
-
-| Division | Menu item | Existing page |
-|---|---|---|
-| **Digital** | Website care plan | `/landing/care-growth` |
-| | Faster website | `/landing/performance` |
-| | WordPress care and rebuilds | `/landing/wordpress` |
-| | More visitors and leads (SEO, ads) | `/services/digital-marketing` |
-| | Content every week | `/landing/ai-content` |
-| | Free website check | `/landing/free-audit` |
-| | Free website offer | `/landing/free-website` |
-| **Managed IT & Security** | Your IT department, taken care of | `/services/ongoing-support` |
-| | Managed cloud | `/services/cloud-infrastructure` |
-| | Lower cloud bills | `/landing/cloud-cost` |
-| | Find your security gaps | `/landing/security-assessments` |
-| | Stay compliant every month | `/landing/ongoing-compliance-support` |
-| | Policies written for you | `/landing/policy-documentation` |
-| | Compliance programs (HIPAA, SOC 2, ISO 27001, PCI DSS, NIST, CMMC) | `/compliance` and its 6 pages |
-| **AI** | AI receptionist | `/landing/ai-voice` |
-| | AI customer support | `/landing/ai-customer-service` |
-| | AI sales assistant | `/landing/ai-sales` |
-| | AI employees | `/landing/ai-workforce` |
-| | Answers from your business data | `/landing/ai-operations` |
-| | Answers from your documents | `/landing/ai-knowledge` |
-| | Automate repetitive work | `/landing/automation` |
-| | Regulation alerts | `/landing/ai-compliance` |
-| | Custom AI | `/ai-development` |
-| | AI by industry | `/ai-solutions` and its 12 pages |
-| **Enterprise** | Software built for how you work | `/services/custom-software-development` |
-| | Business systems (ERP) | `/services/erp-implementation` |
-| | Replace outdated systems | `/landing/legacy` |
-| | Your business numbers in one place | `/services/executive-intelligence`, `/landing/executive-intelligence` |
-| | Launch a startup product | `/landing/startup-mvp` |
-| **Industries** | 12 industries | `/industries` and its 12 pages |
-
-The **Solutions** pages (`/solutions` and 9 pages) are already written around goals (cut costs,
-grow revenue, reduce risk). They become a **Results** menu, or move to the footer; see decisions.
-Portfolio, Blog and About move to the top bar and footer.
+The five-division menu (Digital, Managed IT & Security, AI, Enterprise, Industries, plus Results)
+was built and then withdrawn on 2026-12-17: it mixed ideas across headings and put campaign landing
+pages in the menu. The menu now uses the redcloud26 headings; see the next section.
 
 **Gaps with no page:** Backup, Microsoft 365 / Google Workspace, help desk and endpoint management
 from the doc's Managed Technology list. Since no pages are created, they are covered as sections on
@@ -134,7 +98,7 @@ from the doc's Managed Technology list. Since no pages are created, they are cov
 
 ## Menu: headings restored to the redcloud26 menu
 
-2026-12-17: the division menu (Digital, Managed IT & Security, AI, Enterprise, Industries, Results) is withdrawn. The top menu and footer use the redcloud26 headings again: **Solutions, Services, Industries, AI, Compliance, Portfolio, Blog, About**, with the same pages under each heading as before. Menu labels use the approved page names. Campaign landing pages are not added to the menu; they are reached from ads, email and campaigns. **Not connected** = no menu link reaches the page.
+2026-12-17: the division menu (Digital, Managed IT & Security, AI, Enterprise, Industries, Results) is withdrawn. The main menu uses the redcloud26 headings again: **Solutions, Services, Industries, AI, Compliance**, with the same pages under each heading as before, plus Contact and Get a Quote. Portfolio (shown as "Our work"), About, Blog and Contact sit in the top bar above it, beside the tagline "Higher standard, higher purpose". The footer keeps the redcloud26 columns. Menu labels use the approved page names; the footer Services column uses short labels (AI employees, Security and compliance, Managed cloud, Custom software, ERP systems, Business numbers, Marketing, IT support). The AI dropdown has an "All AI by industry →" link to `/ai-solutions`. Breadcrumbs use the same headings (for example Home > Solutions > Modern systems). Campaign landing pages are not added to the menu; they are reached from ads, email and campaigns. **Not connected** = no menu link reaches the page.
 
 | Page | Name | Menu heading |
 |---|---|---|
@@ -206,7 +170,7 @@ from the doc's Managed Technology list. Since no pages are created, they are cov
 | `/free-demo` | Free demo | **Not connected** |
 | `/privacy-policy` | Privacy policy | **Not connected** |
 | `/website-terms-of-use` | Terms of use | **Not connected** |
-| `/ai-solutions` | AI by industry | **Not connected** |
+| `/ai-solutions` | AI by industry | AI ("All AI by industry →") |
 | `/landing/ai-customer-service` | AI customer support, day and night | Not connected (campaign page) |
 | `/landing/ai-knowledge` | Answers from your documents in seconds | Not connected (campaign page) |
 | `/landing/ai-operations` | Answers from your business data | Not connected (campaign page) |
@@ -226,7 +190,7 @@ from the doc's Managed Technology list. Since no pages are created, they are cov
 | `/services/technical-consulting` | Technical consulting | **Not connected** |
 | `/landing/cloud-cost` | Lower cloud bills | Not connected (campaign page) |
 
-**Not connected:** 24 pages. 17 are campaign landing pages, by design; the rest are the 2 newer service pages (project management, technical consulting), `/ai-solutions`, booking and legal pages.
+**Not connected to the top menu:** 23 pages. 17 are campaign landing pages, by design. The rest are reached elsewhere: project management and technical consulting (from the home page Projects section), `/appointment` ("Book a call" buttons on 6 pages and the chat widget), `/free-demo` (footer and AI pages), and the three legal pages (footer).
 
 ## 4. Monthly plans on existing pages
 
@@ -327,7 +291,7 @@ rewritten in Phases F3 and F5.
 | 63 | `/landing/wordpress` | WordPress Modernization Program | WordPress care and rebuilds | Digital |
 | 64 | `/landing/free-website` | Free Business Website | Free website offer: a new site with a care plan | Digital |
 
-**64 pages covered**: every service, industry, AI, compliance and landing page. Not in this table: Home, Solutions (shown as "Results"), Portfolio, Blog, About,
+**64 pages covered**: every service, industry, AI, compliance and landing page. Not in this table: Home, Solutions, Portfolio, Blog, About,
 Contact, Quote, Free demo, Appointment, legal pages.
 
 **Not in the new menu yet:** `/services/ai-transformation` and `/services/compliance-security` are
@@ -351,7 +315,7 @@ but not linked from any menu or the Services page: `/services/project-management
 | Wording rules and replacement list | Section 2 of this doc | 100% |
 | Menu mapping to existing pages | Section 3 | 100% |
 | Plans mapped to host pages | Section 4 | 100% |
-| Approve the menu (five divisions) | Approved 2026-12-17 | 100% |
+| Approve the menu (five divisions) | Approved 2026-12-17, then withdrawn the same day; redcloud26 headings restored | 100% |
 | Approve proposition, plan names and prices | See open decisions | 0% |
 | Clarify what "250+ active customer installations" counts | Resolved 2026-12-17: the claim is removed site-wide until there is a source | 100% |
 
@@ -368,23 +332,23 @@ but not linked from any menu or the Services page: `/services/project-management
 
 | Task | Notes | Progress |
 |---|---|---|
-| Hero: eyebrow, headline, subtext, buttons | "Pick a plan. Our agents run it." with "See the plans" + "Book a call"; side panel shows example agent work | 100% |
+| Hero: eyebrow, headline, subtext, buttons | Eyebrow "Monthly plans"; headline "Technology that runs your business, for less."; subtext starts "Pick the monthly plans you need… We keep them working every day."; "See the plans" + "Book a call"; side panel "What we do for you every day" | 100% |
 | Stats panel: relabelled, specific numbers | "250+" removed (home now says "Serving businesses across 12 industries"); new numbers wait for real evidence (F6) | 50% |
-| "What we do": replaced by the six monthly plans | Data in `lib/plans.ts`; each card links to its host page; no prices | 100% |
+| "What we do": replaced by the six monthly plans | Data in `lib/plans.ts`; each card links to its host page; no prices; monthly items one per line | 100% |
 | "How it works": pick a plan, connect tools, agents work, people stay accountable | Replaces the project lifecycle steps | 100% |
 | "Agents and people": limited access, approval for anything important, everything logged | Replaces the AI cards section | 100% |
 | "Projects": project work kept, six links incl. project management | Replaces "Customer growth"; Get a Quote stays here | 100% |
 | Closing call-to-action banner | "Pick a plan, or tell us what to build"; See the plans + Get a Quote for a project | 100% |
-| Header menu: five divisions | `components/site-header.tsx`, data in `lib/divisions.ts`; Contact moved to the top bar | 100% |
-| Footer: same divisions; Portfolio, Blog, About | `components/site-footer.tsx`; Solutions shown as "Results" | 100% |
-| Top bar: company links (Our work, About, Blog, Contact) and one line on monthly plans | `components/top-bar.tsx`; "Our technology runs your business: for less, and better" | 100% |
+| Header menu: redcloud26 headings | `components/site-header.tsx`: Solutions, Services, Industries, AI, Compliance, Contact, Get a Quote; five-division menu withdrawn | 100% |
+| Footer: redcloud26 columns | `components/site-footer.tsx`: Company, Solutions, Services (short labels), Industries, AI, Compliance | 100% |
+| Top bar: company links (Our work, About, Blog, Contact) and tagline | `components/top-bar.tsx`; "Higher standard, higher purpose" | 100% |
 
 ### At the end of Phase F2
 
 | What should be working | Why |
 |---|---|
 | A first-time visitor understands in five seconds that we run their technology every month | The home page sets the frame for every other page. |
-| The menu shows five divisions, each item a result, every link to an existing page | Visitors pick by need, not by our internal service names. |
+| The menu keeps the redcloud26 headings, each item an approved page name, every link to an existing page | Returning visitors find pages where they were; every link is checked. |
 | The main buttons lead to plans or a call, with Get a Quote kept for projects | Ongoing plans become the first offer; projects still have a way in. |
 
 ---
@@ -487,7 +451,7 @@ but not linked from any menu or the Services page: `/services/project-management
 | Decision | Needed by |
 |---|---|
 | ~~Home headline~~ Decided 2026-12-17: "Pick a plan. We run it. You run your business." | Done |
-| ~~Menu: five divisions~~ Decided 2026-12-17: approved; Solutions pages listed as "Results" in the footer | Done |
+| ~~Menu: five divisions~~ Decided 2026-12-17: approved, then withdrawn; menu and footer use the redcloud26 headings, Solutions pages listed as "Solutions" | Done |
 | Plan names (keep "RedCloud Digital Care" etc. or plain names) | Phase F4 |
 | Plan prices: publish, show "from", or hide | Phase F4 |
 | Which plans to feature on each industry page (today all six) | Phase F5 |
@@ -500,6 +464,9 @@ but not linked from any menu or the Services page: `/services/project-management
 
 | Date | Change |
 |---|---|
+| 2026-12-17 | Link check: all 165 pages load and every internal link works. AI menu links now jump to their cards on `/ai-development` (anchors added); 6 blog posts' old WordPress contact link now goes to `/contact`. All redcloud26 pages and addresses are present in redcloud27. |
+| 2026-12-17 | Top bar tagline "Higher standard, higher purpose", with Our work, About, Blog, Contact; Portfolio, Blog, About removed from the main menu. Footer Services column uses short labels. AI dropdown gets "All AI by industry →". Breadcrumbs say "Solutions", not "Results". |
+| 2026-12-17 | Home page: headline "Technology that runs your business, for less.", eyebrow "Monthly plans", side panel "What we do for you every day"; plan card items one per line. |
 | 2026-12-17 | Menu and footer headings restored to the redcloud26 menu (Solutions, Services, Industries, AI, Compliance, Portfolio, Blog, About); division menu withdrawn; labels use approved page names; campaign landing pages kept out of the menu. Top bar shows "Technology that runs your business / For less, and better." |
 | 2026-12-17 | Restored as proposed results: "Cut your AWS bill by up to 80%" (headline, card, stat, chat answer) and 60–80% ticket deflection (card, After panel, stat). |
 | 2026-12-17 | Rule clarified: before/after figures are proposed results and stay. Figures stated as facts about us with no purpose (e.g. "20+ years experience") can be removed. |

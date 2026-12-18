@@ -204,7 +204,7 @@ export default function SolutionsPage() {
         icon="Layers"
         title="Results we deliver"
         tagline="Pick the result you want. We bring the plan and the project that get you there."
-        breadcrumbs={[{ label: "Results" }]}
+        breadcrumbs={[{ label: "Solutions" }]}
         cta={{ label: "Book a call", href: "/appointment", icon: <ArrowRight className="h-4 w-4" /> }}
       />
 

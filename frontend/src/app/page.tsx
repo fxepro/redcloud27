@@ -85,7 +85,7 @@ export default async function HomePage() {
           {/* Right: what agents do on a plan (illustration) */}
           <div className="lg:col-span-5">
             <div className="relative overflow-hidden rounded-[1.75rem] border border-ink-200/70 bg-white/70 p-8 shadow-lift backdrop-blur">
-              <p className="eyebrow">A day on your plans</p>
+              <p className="eyebrow">What we do for you every day</p>
               <ul className="mt-6 space-y-4">
                 {agentDay.map((a) => (
                   <li key={a.text} className="flex items-center gap-4 border-b border-ink-100 pb-4 last:border-0 last:pb-0">

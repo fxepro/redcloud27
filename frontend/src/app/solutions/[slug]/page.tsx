@@ -40,7 +40,7 @@ export default async function SolutionDetail({
         title={solution.title}
         tagline={solution.tagline}
         breadcrumbs={[
-          { label: "Results", href: "/solutions" },
+          { label: "Solutions", href: "/solutions" },
           { label: solution.title.split(":")[0] },
         ]}
         cta={{
