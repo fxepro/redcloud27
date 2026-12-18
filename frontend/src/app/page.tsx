@@ -78,7 +78,7 @@ export default async function HomePage() {
                 ))}
               </div>
               <p className="text-sm font-medium text-ink-600">
-                250+ active installations across 12 industries
+                Serving businesses across 12 industries
               </p>
             </div>
           </div>

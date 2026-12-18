@@ -7,9 +7,9 @@ import { StepGrid } from "@/components/step-grid";
 import { pageName } from "@/lib/page-names";
 import { MatchingPlans } from "@/components/matching-plans";
 export const metadata: Metadata = {
-  title: pageName("/landing/legacy", "Legacy Application Modernization Program"),
+  title: pageName("/landing/legacy", "Replace outdated systems without disruption"),
   description:
-    "Modernize outdated software without losing your data, your users, or your business continuity. Free legacy assessment.",
+    "Replace outdated software without losing your data, your users, or your business continuity. Free legacy assessment.",
 };
 
 const problems = [
@@ -24,24 +24,24 @@ const problems = [
 const modernizations = [
   { name: "PHP & Legacy Web Apps",      desc: "Migrate aging PHP codebases to modern Laravel, Next.js, or headless architectures without losing business logic." },
   { name: "Internal Portals & Tools",   desc: "Replace brittle internal systems with clean, maintainable platforms your team will actually want to use." },
-  { name: "Legacy Databases",           desc: "Migrate from outdated database engines to modern, scalable PostgreSQL or cloud-native alternatives." },
-  { name: "On-Premise to Cloud",        desc: "Lift, shift, and modernize on-premise systems to cloud infrastructure — with reduced cost and improved reliability." },
+  { name: "Legacy Databases",           desc: "Migrate from outdated database engines to modern PostgreSQL that grows with you or cloud-native alternatives." },
+  { name: "On-Premise to Cloud",        desc: "Move on-premise systems to cloud infrastructure — with reduced cost and improved reliability." },
   { name: "Monolith Decomposition",     desc: "Break large, tangled codebases into maintainable services or modules — without a risky big-bang rewrite." },
   { name: "API Layer Extraction",       desc: "Wrap legacy systems in modern APIs so new tools can integrate without touching the old code underneath." },
 ];
 
 const benefits = [
-  { icon: Shield,     title: "Eliminate Security Risk",   body: "Get off unsupported software and close the vulnerabilities that legacy systems accumulate year after year." },
-  { icon: Zap,        title: "Restore Velocity",          body: "Modern stacks move faster. New features that took months to build take days. Hiring becomes possible again." },
-  { icon: Layers,     title: "Full Ownership",            body: "Clean, documented, maintainable code your team understands — no more depending on one person who holds all the knowledge." },
-  { icon: TrendingUp, title: "Future-Ready Architecture", body: "Built to integrate with modern tools, AI systems, and cloud infrastructure — not just to replicate the old behavior." },
+  { icon: Shield,     title: "Eliminate security risk",   body: "Get off unsupported software and close the vulnerabilities that legacy systems accumulate year after year." },
+  { icon: Zap,        title: "Restore velocity",          body: "Modern stacks move faster. New features that took months to build take days. Hiring becomes possible again." },
+  { icon: Layers,     title: "Full ownership",            body: "Clean, documented, maintainable code your team understands — no more depending on one person who holds all the knowledge." },
+  { icon: TrendingUp, title: "Future-Ready architecture", body: "Built to integrate with modern tools, AI systems, and cloud infrastructure — not just to replicate the old behavior." },
 ];
 
 const steps = [
-  { n: "01", title: "Legacy Audit",         body: "We assess your codebase, infrastructure, and business logic — documenting what exists, what it does, and what the migration path looks like." },
-  { n: "02", title: "Modernization Plan",   body: "A phased roadmap that de-risks the migration — identifying what to rewrite, what to wrap, and what can be retired entirely." },
-  { n: "03", title: "Parallel Build",       body: "The new system is built and validated alongside the old one — your business never goes offline waiting for a rewrite to finish." },
-  { n: "04", title: "Cutover & Handoff",    body: "Traffic migrated in controlled stages. Full documentation, runbooks, and team training delivered at handoff." },
+  { n: "01", title: "Legacy audit",         body: "We assess your codebase, infrastructure, and business logic — documenting what exists, what it does, and what the migration path looks like." },
+  { n: "02", title: "Replacement plan",   body: "A phased roadmap that de-risks the migration — identifying what to rewrite, what to wrap, and what can be retired entirely." },
+  { n: "03", title: "Parallel build",       body: "The new system is built and validated alongside the old one — your business never goes offline waiting for a rewrite to finish." },
+  { n: "04", title: "Cutover & handoff",    body: "Traffic migrated in controlled stages. Full documentation, runbooks, and team training delivered at handoff." },
 ];
 
 const formFields = [
@@ -55,7 +55,7 @@ const formFields = [
     options: ["PHP / legacy web app", "Internal portal or admin tool", "On-premise server software", "Legacy database system", "Old SaaS / custom platform", "Not sure — need an assessment"],
   },
   {
-    name: "urgency", label: "How urgent is the modernization?",
+    name: "urgency", label: "How urgent is the replacement?",
     type: "select" as const,
     options: ["Critical — system is failing or at risk", "High — blocking growth and new hires", "Medium — planning ahead", "Exploring options"],
   },
@@ -71,9 +71,9 @@ export default function LegacyLandingPage() {
         <div className="container relative grid items-center gap-16 py-28 lg:grid-cols-2 lg:gap-20 lg:py-36">
           {/* Left */}
           <div>
-            <p className="eyebrow">{pageName("/landing/legacy", "Legacy Application Modernization Program")}</p>
+            <p className="eyebrow">{pageName("/landing/legacy", "Replace outdated systems without disruption")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-              Modernize Outdated Software Without Losing Your{" "}
+              Replace outdated software without losing your{" "}
               <span className="text-brand-600">Data, Your Users, or Your Business.</span>
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-ink-600">
@@ -83,7 +83,7 @@ export default function LegacyLandingPage() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#audit" className="btn-primary px-8 py-4 text-base">
-                Get Your Free Legacy Assessment <ArrowRight className="h-5 w-5" />
+                Get your free legacy assessment <ArrowRight className="h-5 w-5" />
               </a>
               <Link href="/portfolio" className="btn-ghost px-8 py-4 text-base">
                 See our work
@@ -134,15 +134,15 @@ export default function LegacyLandingPage() {
             <div>
               <AlertTriangle className="h-10 w-10 text-brand-400" />
               <h2 className="mt-6 text-3xl !text-cream sm:text-4xl">
-                Legacy Software Doesn&apos;t Stay Still — It Gets More Expensive Every Year You Keep It.
+                Legacy software doesn&apos;t stay still — it gets more expensive every year you keep it.
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-ink-300">
                 Every year you run on legacy software, the risk compounds. Security vulnerabilities
-                accumulate. The vendor ecosystem moves on. The developers who understand it retire
+                accumulate. The vendors move on. The developers who understand it retire
                 or leave. And the cost to finally migrate gets higher.
               </p>
               <p className="mt-4 leading-relaxed text-ink-400">
-                The best time to modernize was five years ago. The second best time is now —
+                The best time to replace it was five years ago. The second best time is now —
                 before a security incident, a key departure, or a vendor end-of-life forces
                 your hand in an emergency.
               </p>
@@ -164,7 +164,7 @@ export default function LegacyLandingPage() {
         <div className="grid items-start gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow">The Solution</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Replace the Risk. Keep the Business Logic.</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Replace the risk. Keep the business logic.</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               We don&apos;t just rewrite code — we preserve everything your business depends on.
               Every rule, every workflow, every edge case your team has learned over years gets
@@ -193,7 +193,7 @@ export default function LegacyLandingPage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="eyebrow">What You Get</p>
-              <h2 className="mt-4 text-3xl sm:text-4xl">Results, Not Features</h2>
+              <h2 className="mt-4 text-3xl sm:text-4xl">Results, not features</h2>
             </div>
             <p className="hidden max-w-sm text-right text-ink-600 lg:block">
               Measured in security risk eliminated, developer velocity restored, and technical debt retired.
@@ -216,7 +216,7 @@ export default function LegacyLandingPage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">How It Works</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Audit. Plan. Build in Parallel. Cut Over.</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Audit. plan. Build in parallel. Cut over.</h2>
           </div>
           <p className="hidden max-w-sm text-right text-ink-600 lg:block">
             Zero downtime. Zero data loss. Your business never stops running.
@@ -231,22 +231,20 @@ export default function LegacyLandingPage() {
           <div>
             <p className="eyebrow !text-brand-300">Why Redcloud</p>
             <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">
-              We&apos;ve Seen Every Version of Legacy. We Know How to Get Out.
+              We&apos;ve seen every version of legacy. We know how to get out.
             </h2>
             <blockquote className="mt-10 border-l-4 border-brand-500 pl-6">
               <p className="text-xl italic leading-relaxed text-cream">
-                &ldquo;The goal isn&apos;t just to modernize the code — it&apos;s to give your team
+                &ldquo;The goal isn&apos;t just to replace the code — it&apos;s to give your team
                 back the ability to move fast, hire confidently, and build without fear of
                 breaking something.&rdquo;
               </p>
-              <p className="mt-3 text-sm text-ink-400">— Redcloud Legacy Modernization Program</p>
+              <p className="mt-3 text-sm text-ink-400">— Redcloud</p>
             </blockquote>
           </div>
-          <div className="grid gap-5 sm:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-1">
             {[
-              { value: "20+",   label: "Years modernizing enterprise and SMB applications" },
-              { value: "0",     label: "Business disruptions during our parallel migration process" },
-              { value: "250+",  label: "Active installations across 12 industries" },
+              { value: "20+",   label: "Years updating business applications, large and small" },
             ].map((s) => (
               <div key={s.label} className="rounded-2xl border border-accent-800 bg-accent-900 p-8 text-center">
                 <p className="font-display text-5xl font-bold text-brand-400">{s.value}</p>
@@ -264,16 +262,16 @@ export default function LegacyLandingPage() {
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 lg:items-start">
           <div>
             <p className="eyebrow">Free Assessment</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Get Your Free Legacy Application Assessment</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Get your free legacy application assessment</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               We&apos;ll assess your current system, document the risks and costs of staying on it,
-              and give you a clear modernization path — with realistic timelines and cost estimates.
+              and give you a clear replacement path — with realistic timelines and cost estimates.
             </p>
             <ul className="mt-10 space-y-4">
               {[
                 "Codebase and infrastructure risk assessment",
                 "Business logic and data dependency mapping",
-                "Recommended modernization approach (rewrite vs. wrap vs. migrate)",
+                "Recommended approach (rewrite, wrap or migrate)",
                 "Phased roadmap with timeline and cost estimates",
                 "No obligation. No pressure.",
               ].map((item) => (
@@ -288,7 +286,7 @@ export default function LegacyLandingPage() {
               <p className="mt-1 text-sm text-ink-600">
                 If your system is modern but underperforming, see the{" "}
                 <Link href="/landing/performance" className="text-brand-700 underline">
-                  Performance Optimization Program
+                  Faster website and applications
                 </Link>{" "}
                 instead.
               </p>
@@ -296,7 +294,7 @@ export default function LegacyLandingPage() {
           </div>
 
           <div className="rounded-2xl border border-ink-200 bg-white p-10 shadow-lift lg:sticky lg:top-8">
-            <h3 className="text-2xl font-semibold text-ink-900">Get Your Free Assessment</h3>
+            <h3 className="text-2xl font-semibold text-ink-900">Get your free assessment</h3>
             <p className="mt-1 text-sm text-ink-500">We respond within 1 business day.</p>
             <div className="mt-6">
               <LeadForm

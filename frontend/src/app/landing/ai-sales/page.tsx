@@ -31,17 +31,17 @@ const automations = [
 ];
 
 const benefits = [
-  { icon: Target,     title: "Only Qualified Leads",    body: "AI filters out tire-kickers before they hit your pipeline. Your team talks to buyers, not browsers." },
-  { icon: Clock,      title: "Instant Response",        body: "Leads contacted within seconds of showing intent — when they're most likely to convert." },
-  { icon: TrendingUp, title: "More Revenue, Same Team", body: "Scale pipeline without scaling headcount. AI handles the volume, your team handles the close." },
-  { icon: Zap,        title: "Zero Slippage",           body: "No deal falls through the cracks. Every lead is tracked, followed up, and escalated automatically." },
+  { icon: Target,     title: "Only qualified leads",    body: "AI filters out tire-kickers before they hit your pipeline. Your team talks to buyers, not browsers." },
+  { icon: Clock,      title: "Instant response",        body: "Leads contacted within seconds of showing intent — when they're most likely to convert." },
+  { icon: TrendingUp, title: "More revenue, same team", body: "Scale pipeline without scaling headcount. AI handles the volume, your team handles the close." },
+  { icon: Zap,        title: "Zero slippage",           body: "No deal falls through the cracks. Every lead is tracked, followed up, and escalated automatically." },
 ];
 
 const steps = [
-  { n: "01", title: "Pipeline Audit",       body: "We map your current lead flow, identify where deals stall, and calculate where AI delivers fastest lift." },
-  { n: "02", title: "Agent Design",         body: "We configure scoring models, sequences, CRM integrations, and escalation rules around your sales process." },
-  { n: "03", title: "Pilot & Calibrate",    body: "Agent goes live on a segment of your pipeline — we measure conversion lift and tune behavior in real time." },
-  { n: "04", title: "Full Deployment",      body: "Rolled out across your full pipeline with dashboards, alerts, and ongoing optimization built in." },
+  { n: "01", title: "Pipeline audit",       body: "We map your current lead flow, identify where deals stall, and calculate where AI delivers fastest lift." },
+  { n: "02", title: "Agent design",         body: "We configure scoring models, sequences, CRM integrations, and escalation rules around your sales process." },
+  { n: "03", title: "Pilot & calibrate",    body: "Agent goes live on a segment of your pipeline — we measure conversion lift and tune behavior in real time." },
+  { n: "04", title: "Full deployment",      body: "Rolled out across your full pipeline with dashboards, alerts, and ongoing improvements built in." },
 ];
 
 const integrations = ["HubSpot", "Salesforce", "Zoho CRM", "Pipedrive", "Google Workspace", "Microsoft 365", "LinkedIn", "Slack"];
@@ -75,8 +75,8 @@ export default function AiSalesLandingPage() {
           <div>
             <p className="eyebrow">{pageName("/landing/ai-sales", "AI Sales Automation Program")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-              Qualify More Leads. Close More Deals.{" "}
-              <span className="text-brand-600">Without Adding Headcount.</span>
+              Qualify more leads. Close more deals.{" "}
+              <span className="text-brand-600">Without adding headcount.</span>
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-ink-600">
               We deploy AI agents that qualify inbound leads, trigger instant follow-up, book
@@ -85,7 +85,7 @@ export default function AiSalesLandingPage() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#audit" className="btn-primary px-8 py-4 text-base">
-                Get Your Free Pipeline Audit <ArrowRight className="h-5 w-5" />
+                Get your free pipeline audit <ArrowRight className="h-5 w-5" />
               </a>
               <Link href="/ai-solutions" className="btn-ghost px-8 py-4 text-base">
                 See AI solutions
@@ -136,11 +136,11 @@ export default function AiSalesLandingPage() {
             <div>
               <AlertTriangle className="h-10 w-10 text-brand-400" />
               <h2 className="mt-6 text-3xl !text-cream sm:text-4xl">
-                Your Leads Are Ready to Buy. Your Process Isn&apos;t Ready for Them.
+                Your leads are ready to buy. Your process isn&apos;t ready for them.
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-ink-300">
-                Studies show that responding to a lead within 5 minutes makes you 100x more likely
-                to connect. Most businesses respond in hours — or days. By then, the buyer has
+                The faster you respond to a lead, the more likely you are to reach them.
+                Most businesses respond in hours — or days. By then, the buyer has
                 already moved on.
               </p>
               <p className="mt-4 leading-relaxed text-ink-400">
@@ -165,7 +165,7 @@ export default function AiSalesLandingPage() {
         <div className="grid items-start gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow">The Solution</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">AI Agents That Run Your Sales Process While Your Team Closes.</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">AI agents that run your sales process while your team closes.</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               We deploy AI sales agents that integrate directly into your CRM and communication
               tools — qualifying leads, triggering follow-up, booking meetings, and keeping
@@ -202,7 +202,7 @@ export default function AiSalesLandingPage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="eyebrow">What You Get</p>
-              <h2 className="mt-4 text-3xl sm:text-4xl">Results, Not Features</h2>
+              <h2 className="mt-4 text-3xl sm:text-4xl">Results, not features</h2>
             </div>
             <p className="hidden max-w-sm text-right text-ink-600 lg:block">
               Measured in qualified pipeline, meetings booked, and revenue closed per rep.
@@ -225,7 +225,7 @@ export default function AiSalesLandingPage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">How It Works</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">From Pipeline Audit to Automated Revenue</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">From pipeline audit to automated revenue</h2>
           </div>
           <p className="hidden max-w-sm text-right text-ink-600 lg:block">
             Most clients see their first AI-qualified meeting booked within 2–3 weeks of kickoff.
@@ -240,19 +240,18 @@ export default function AiSalesLandingPage() {
           <div>
             <p className="eyebrow !text-brand-300">Why Redcloud</p>
             <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">
-              We Build Sales Automation That Converts — Not Just Notifies
+              We build sales automation that converts — not just notifies
             </h2>
             <blockquote className="mt-10 border-l-4 border-brand-500 pl-6">
               <p className="text-xl italic leading-relaxed text-cream">
-                &ldquo;Responding within 5 minutes makes you 100x more likely to connect with a
-                lead. AI makes that the floor, not the goal.&rdquo;
+                &ldquo;The first few minutes are when you&apos;re most likely to reach a lead.
+                AI makes that the floor, not the goal.&rdquo;
               </p>
               <p className="mt-3 text-sm text-ink-400">— Redcloud AI Sales Automation Program</p>
             </blockquote>
           </div>
-          <div className="grid gap-5 sm:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2">
             {[
-              { value: "100x",   label: "More likely to connect when responding in under 5 min" },
               { value: "< 60s",  label: "AI lead response time — day or night" },
               { value: "2–3wk",  label: "Average time from audit to first AI-booked meeting" },
             ].map((s) => (
@@ -272,7 +271,7 @@ export default function AiSalesLandingPage() {
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 lg:items-start">
           <div>
             <p className="eyebrow">Free Assessment</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Get Your Free Sales Pipeline Audit</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Get your free sales pipeline audit</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               We&apos;ll map your current lead flow, identify where deals stall and leads go cold,
               and show you exactly where AI can recover revenue you&apos;re currently leaving
@@ -305,7 +304,7 @@ export default function AiSalesLandingPage() {
           </div>
 
           <div className="rounded-2xl border border-ink-200 bg-white p-10 shadow-lift lg:sticky lg:top-8">
-            <h3 className="text-2xl font-semibold text-ink-900">Get Your Free Pipeline Audit</h3>
+            <h3 className="text-2xl font-semibold text-ink-900">Get your free pipeline audit</h3>
             <p className="mt-1 text-sm text-ink-500">We respond within 1 business day.</p>
             <div className="mt-6">
               <LeadForm

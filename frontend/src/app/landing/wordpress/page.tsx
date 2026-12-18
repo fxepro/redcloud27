@@ -7,7 +7,7 @@ import { StepGrid } from "@/components/step-grid";
 import { pageName } from "@/lib/page-names";
 import { MatchingPlans } from "@/components/matching-plans";
 export const metadata: Metadata = {
-  title: pageName("/landing/wordpress", "WordPress Modernization Program"),
+  title: pageName("/landing/wordpress", "WordPress care and rebuilds"),
   description:
     "Turn your slow, insecure WordPress website into a lightning-fast modern platform. Free assessment. No obligation.",
 };
@@ -22,24 +22,24 @@ const problems = [
 ];
 
 const benefits = [
-  { icon: Zap,          title: "Faster Load Times", body: "Pages that load in under 1 second — not 6. Better experience, better rankings, more revenue." },
-  { icon: TrendingUp,   title: "More Leads",         body: "Faster sites convert better. Every second of load time costs you conversions and revenue." },
-  { icon: DollarSign,   title: "Lower Costs",        body: "Cut hosting and maintenance bills. No more paying for plugins that break everything." },
-  { icon: Shield,       title: "Better Security",    body: "Eliminate the WordPress attack surface. No plugins, no known exploits, no emergency patches." },
+  { icon: Zap,          title: "Faster load times", body: "Pages that load in under 1 second — not 6. Better experience, better rankings, more revenue." },
+  { icon: TrendingUp,   title: "More leads",         body: "Faster sites convert better. Every second of load time costs you conversions and revenue." },
+  { icon: DollarSign,   title: "Lower costs",        body: "Cut hosting and maintenance bills. No more paying for plugins that break everything." },
+  { icon: Shield,       title: "Better security",    body: "Eliminate the WordPress attack surface. No plugins, no known exploits, no emergency patches." },
 ];
 
 const steps = [
-  { n: "01", title: "Free Website Audit",    body: "We analyze your existing site and identify performance, security, and SEO gaps. No cost, no commitment." },
-  { n: "02", title: "Migration Plan",        body: "A detailed roadmap with exact timelines, deliverables, and expected outcomes — before any work begins." },
-  { n: "03", title: "Platform Conversion",   body: "Content, images, branding, and SEO are preserved while we rebuild on a modern, fast architecture." },
-  { n: "04", title: "Launch & Support",      body: "We handle deployment, QA, and DNS cutover — then monitor and support you post-launch." },
+  { n: "01", title: "Free website audit",    body: "We analyze your existing site and identify performance, security, and SEO gaps. No cost, no commitment." },
+  { n: "02", title: "Migration plan",        body: "A detailed roadmap with exact timelines, deliverables, and expected outcomes — before any work begins." },
+  { n: "03", title: "Platform conversion",   body: "Content, images, branding, and SEO are preserved while we rebuild on a modern, fast architecture." },
+  { n: "04", title: "Launch & support",      body: "We handle deployment, QA, and DNS cutover — then monitor and support you post-launch." },
 ];
 
 const auditIncludes = [
   "PageSpeed and Core Web Vitals analysis",
   "Security vulnerability assessment",
   "SEO technical audit",
-  "Cost-to-modernize estimate",
+  "Cost-to-rebuild estimate",
   "No obligation. No pressure.",
 ];
 
@@ -60,18 +60,18 @@ export default function WordPressLandingPage() {
         <div className="container relative grid items-center gap-16 py-28 lg:grid-cols-2 lg:gap-20 lg:py-36">
           {/* Left — headline + CTA */}
           <div>
-            <p className="eyebrow">{pageName("/landing/wordpress", "Website Modernization Program")}</p>
+            <p className="eyebrow">{pageName("/landing/wordpress", "WordPress care and rebuilds")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-              Turn Your Slow WordPress Site Into A{" "}
-              <span className="text-brand-600">Lightning-Fast Modern Platform.</span>
+              Turn your slow WordPress site into a{" "}
+              <span className="text-brand-600">lightning-fast modern platform.</span>
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-ink-600">
-              We help businesses modernize legacy technology, reduce operating costs, and stop
+              We help businesses replace outdated technology, reduce operating costs, and stop
               losing leads to slow, insecure platforms — without disrupting daily business.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#audit" className="btn-primary px-8 py-4 text-base">
-                Claim Your Free Audit <ArrowRight className="h-5 w-5" />
+                Claim your free audit <ArrowRight className="h-5 w-5" />
               </a>
               <Link href="/portfolio" className="btn-ghost px-8 py-4 text-base">
                 See our work
@@ -122,7 +122,7 @@ export default function WordPressLandingPage() {
             <div>
               <AlertTriangle className="h-10 w-10 text-brand-400" />
               <h2 className="mt-6 text-3xl !text-cream sm:text-4xl">
-                Is Your WordPress Site Holding Your Business Back?
+                Is your WordPress site holding your business back?
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-ink-300">
                 Most WordPress sites degrade over time. More plugins. More conflicts. More cost.
@@ -151,7 +151,7 @@ export default function WordPressLandingPage() {
         <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow">The Solution</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Modernize Without Starting Over</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Rebuild without starting over</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               Redcloud Systems converts your WordPress site into a lightning-fast modern platform —
               preserving your content, branding, and SEO while eliminating everything that slows
@@ -186,7 +186,7 @@ export default function WordPressLandingPage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="eyebrow">What You Get</p>
-              <h2 className="mt-4 text-3xl sm:text-4xl">Results, Not Features</h2>
+              <h2 className="mt-4 text-3xl sm:text-4xl">Results, not features</h2>
             </div>
             <p className="hidden max-w-sm text-right text-ink-600 lg:block">
               We measure success by business outcomes — not the technology stack underneath.
@@ -209,7 +209,7 @@ export default function WordPressLandingPage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">How It Works</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Four Steps to a Modern Platform</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Four steps to a modern platform</h2>
           </div>
           <p className="hidden max-w-sm text-right text-ink-600 lg:block">
             From audit to launch — a clear, predictable process with no surprises.
@@ -224,7 +224,7 @@ export default function WordPressLandingPage() {
           <div>
             <p className="eyebrow !text-brand-300">Why Redcloud</p>
             <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">
-              We Focus On Business Outcomes — Not Technology Buzzwords
+              We focus on business outcomes — not technology buzzwords
             </h2>
             <blockquote className="mt-10 border-l-4 border-brand-500 pl-6">
               <p className="text-xl italic leading-relaxed text-cream">
@@ -234,10 +234,9 @@ export default function WordPressLandingPage() {
               <p className="mt-3 text-sm text-ink-400">— Redcloud Systems mission</p>
             </blockquote>
           </div>
-          <div className="grid gap-5 sm:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2">
             {[
               { value: "20+",  label: "Years engineering experience" },
-              { value: "250+", label: "Active client installations" },
               { value: "12",   label: "Industries served" },
             ].map((s) => (
               <div key={s.label} className="rounded-2xl border border-accent-800 bg-accent-900 p-8 text-center">
@@ -256,10 +255,10 @@ export default function WordPressLandingPage() {
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 lg:items-start">
           <div>
             <p className="eyebrow">Free Assessment</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Claim Your Free Website Audit</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Claim your free website audit</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               We&apos;ll review your site and deliver a clear report covering performance,
-              security, SEO, and exactly what it would take to modernize.
+              security, SEO, and exactly what it would take to rebuild.
             </p>
             <ul className="mt-10 space-y-4">
               {auditIncludes.map((item) => (
@@ -286,7 +285,7 @@ export default function WordPressLandingPage() {
           </div>
 
           <div className="rounded-2xl border border-ink-200 bg-white p-10 shadow-lift lg:sticky lg:top-8">
-            <h3 className="text-2xl font-semibold text-ink-900">Get Your Free Audit</h3>
+            <h3 className="text-2xl font-semibold text-ink-900">Get your free audit</h3>
             <p className="mt-1 text-sm text-ink-500">We respond within 1 business day.</p>
             <div className="mt-6">
               <LeadForm

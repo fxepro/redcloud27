@@ -23,22 +23,22 @@ const problems = [
 
 const benefits = [
   { icon: Clock,       title: "Works 24/7",           body: "AI agents don't sleep, take vacations, or call in sick. Tasks get done around the clock, every day." },
-  { icon: TrendingUp,  title: "Scales Instantly",     body: "Handle 10x the volume without hiring. AI agents scale up in minutes, not months." },
-  { icon: DollarSign,  title: "Reduces Labor Costs",  body: "Automate the repetitive work your team hates — and redeploy them to higher-value activities." },
-  { icon: Cpu,         title: "Zero Human Error",     body: "Consistent, rules-based execution on every task. No missed follow-ups, no data entry mistakes." },
+  { icon: TrendingUp,  title: "Scales instantly",     body: "Handle 10x the volume without hiring. AI agents scale up in minutes, not months." },
+  { icon: DollarSign,  title: "Reduces labor costs",  body: "Automate the repetitive work your team hates — and redeploy them to higher-value activities." },
+  { icon: Cpu,         title: "Zero human error",     body: "Consistent, rules-based execution on every task. No missed follow-ups, no data entry mistakes." },
 ];
 
 const steps = [
-  { n: "01", title: "Workflow Discovery",  body: "We map your current operations and identify the highest-value tasks to automate first — where AI delivers fastest ROI." },
-  { n: "02", title: "Agent Design",        body: "We design and scope an AI agent tailored to your workflow, systems, and business rules — not a generic chatbot." },
+  { n: "01", title: "Workflow discovery",  body: "We map your current operations and identify the highest-value tasks to automate first — where AI delivers fastest ROI." },
+  { n: "02", title: "Agent design",        body: "We design and scope an AI agent tailored to your workflow, systems, and business rules — not a generic chatbot." },
   { n: "03", title: "Deployment",          body: "Agent goes live in your existing tools — CRM, email, Slack, ERP, or custom systems — with full integration testing." },
-  { n: "04", title: "Monitor & Improve",   body: "We track agent performance, refine behavior, and expand automation as new opportunities emerge." },
+  { n: "04", title: "Monitor & improve",   body: "We track agent performance, refine behavior, and expand automation as new opportunities emerge." },
 ];
 
 const useCases = [
   { role: "Lead Qualification Agent",    desc: "Scores, enriches, and routes inbound leads 24/7 — before a human ever picks up the phone." },
   { role: "Customer Service Agent",      desc: "Handles tier-1 support tickets, answers FAQs, and escalates complex issues to your team." },
-  { role: "Data Entry & Reporting Agent",desc: "Extracts, transforms, and loads data between systems automatically — eliminating manual spreadsheet work." },
+  { role: "Data Entry & Reporting Agent",desc: "Moves data between systems automatically — eliminating manual spreadsheet work." },
   { role: "Follow-Up & Outreach Agent",  desc: "Sends personalized follow-ups at the right time, in the right channel, without manual intervention." },
   { role: "Research & Monitoring Agent", desc: "Tracks competitors, news, and market signals — and delivers a daily briefing to your inbox." },
   { role: "Scheduling & Dispatch Agent", desc: "Books meetings, assigns tasks, and routes work to the right person based on availability and priority." },
@@ -76,8 +76,8 @@ export default function AiWorkforceLandingPage() {
           <div>
             <p className="eyebrow">{pageName("/landing/ai-workforce", "AI Workforce Program")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-              Deploy AI Employees That Work 24/7 So Your Team Can{" "}
-              <span className="text-brand-600">Focus On Growth.</span>
+              Deploy AI employees that work 24/7 so your team can{" "}
+              <span className="text-brand-600">focus on growth.</span>
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-ink-600">
               We design, build, and deploy AI agents into your existing workflows — automating
@@ -86,7 +86,7 @@ export default function AiWorkforceLandingPage() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#audit" className="btn-primary px-8 py-4 text-base">
-                Get Your Free AI Assessment <ArrowRight className="h-5 w-5" />
+                Get your free AI assessment <ArrowRight className="h-5 w-5" />
               </a>
               <Link href="/ai-solutions" className="btn-ghost px-8 py-4 text-base">
                 See AI solutions
@@ -137,7 +137,7 @@ export default function AiWorkforceLandingPage() {
             <div>
               <AlertTriangle className="h-10 w-10 text-brand-400" />
               <h2 className="mt-6 text-3xl !text-cream sm:text-4xl">
-                Your Best People Are Buried in Work That Shouldn&apos;t Require a Human.
+                Your best people are buried in work that shouldn&apos;t require a human.
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-ink-300">
                 Data entry. Lead follow-up. Report generation. Scheduling. Customer FAQs. These
@@ -166,7 +166,7 @@ export default function AiWorkforceLandingPage() {
         <div className="grid items-start gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow">The Solution</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">AI Agents Built For Your Workflow — Not a Generic Demo.</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">AI agents built for your workflow — not a generic demo.</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               We don&apos;t sell off-the-shelf chatbots. We design and deploy AI agents that
               integrate directly into your existing systems — your CRM, your inbox, your ERP —
@@ -196,7 +196,7 @@ export default function AiWorkforceLandingPage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="eyebrow">What You Get</p>
-              <h2 className="mt-4 text-3xl sm:text-4xl">Results, Not Features</h2>
+              <h2 className="mt-4 text-3xl sm:text-4xl">Results, not features</h2>
             </div>
             <p className="hidden max-w-sm text-right text-ink-600 lg:block">
               We measure success by hours saved, errors eliminated, and revenue recovered.
@@ -219,7 +219,7 @@ export default function AiWorkforceLandingPage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">How It Works</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">From Discovery to Deployed Agent</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">From discovery to deployed agent</h2>
           </div>
           <p className="hidden max-w-sm text-right text-ink-600 lg:block">
             Most clients have their first agent live within 4–6 weeks.
@@ -234,7 +234,7 @@ export default function AiWorkforceLandingPage() {
           <div>
             <p className="eyebrow !text-brand-300">Why Redcloud</p>
             <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">
-              We Build AI That Ships — Not Pilots That Stall
+              We build AI that ships — not pilots that stall
             </h2>
             <blockquote className="mt-10 border-l-4 border-brand-500 pl-6">
               <p className="text-xl italic leading-relaxed text-cream">
@@ -266,7 +266,7 @@ export default function AiWorkforceLandingPage() {
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 lg:items-start">
           <div>
             <p className="eyebrow">Free Assessment</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Get Your Free AI Workflow Assessment</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Get your free AI workflow assessment</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               We&apos;ll map your current operations, identify your highest-value automation
               opportunities, and show you exactly what an AI agent would do — and what it would
@@ -299,7 +299,7 @@ export default function AiWorkforceLandingPage() {
           </div>
 
           <div className="rounded-2xl border border-ink-200 bg-white p-10 shadow-lift lg:sticky lg:top-8">
-            <h3 className="text-2xl font-semibold text-ink-900">Get Your Free Assessment</h3>
+            <h3 className="text-2xl font-semibold text-ink-900">Get your free assessment</h3>
             <p className="mt-1 text-sm text-ink-500">We respond within 1 business day.</p>
             <div className="mt-6">
               <LeadForm

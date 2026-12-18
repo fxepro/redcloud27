@@ -45,32 +45,32 @@ const problems = [
 const benefits = [
   {
     icon: MessageSquare,
-    title: "Instant Answers",
+    title: "Instant answers",
     body: "Employees ask a question in plain English and get an answer in seconds — with the source document cited.",
   },
   {
     icon: Lock,
-    title: "Fully Private",
+    title: "Fully private",
     body: "Your data never leaves your infrastructure. The AI is trained on your documents and serves only your team.",
   },
   {
     icon: Clock,
-    title: "Saves Hours Daily",
+    title: "Saves hours daily",
     body: "Eliminate the time spent searching, asking colleagues, or waiting for someone to find the right file.",
   },
   {
     icon: Users,
-    title: "Scales Your Experts",
+    title: "Scales your experts",
     body: "Your most experienced people's knowledge becomes available to everyone on the team, instantly.",
   },
   {
     icon: FileText,
-    title: "Always Up to Date",
+    title: "Always up to date",
     body: "Add new documents and the AI learns immediately. Policy changes propagate to the whole organization at once.",
   },
   {
     icon: Zap,
-    title: "Works Across Tools",
+    title: "Works across tools",
     body: "Embed the assistant in Slack, Teams, your intranet, or your website — wherever your team already works.",
   },
 ];
@@ -83,10 +83,10 @@ const exampleQueries = [
 ];
 
 const steps = [
-  { n: "01", title: "Document Discovery",   body: "We inventory your existing documents, folders, and systems to understand what knowledge needs to be captured." },
+  { n: "01", title: "Document discovery",   body: "We inventory your existing documents, folders, and systems to understand what knowledge needs to be captured." },
   { n: "02", title: "AI Training",          body: "We ingest your documents into a private AI model. Your data stays in your environment — nothing goes to the cloud." },
-  { n: "03", title: "Integration & Testing", body: "We connect the assistant to your preferred interface (Slack, Teams, intranet, or custom) and test accuracy." },
-  { n: "04", title: "Launch & Expand",       body: "Go live with your team. Add more document sources over time to keep the assistant growing with your business." },
+  { n: "03", title: "Integration & testing", body: "We connect the assistant to your preferred interface (Slack, Teams, intranet, or custom) and test accuracy." },
+  { n: "04", title: "Launch & expand",       body: "Go live with your team. Add more document sources over time to keep the assistant growing with your business." },
 ];
 
 const industries = [
@@ -118,8 +118,8 @@ export default function AIKnowledgePage() {
           <div>
             <p className="eyebrow">{pageName("/landing/ai-knowledge", "AI Knowledge Assistant")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-              Your Company Docs.{" "}
-              <span className="text-accent-700">Answered Instantly.</span>
+              Your company docs.{" "}
+              <span className="text-accent-700">Answered instantly.</span>
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-ink-600">
               Stop watching employees burn hours searching for files, policies, and past
@@ -128,7 +128,7 @@ export default function AIKnowledgePage() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#consult" className="btn-primary px-8 py-4 text-base">
-                Schedule a Free Consultation <ArrowRight className="h-5 w-5" />
+                Schedule a free consultation <ArrowRight className="h-5 w-5" />
               </a>
               <Link href="/services" className="btn-ghost px-8 py-4 text-base">
                 See our AI services
@@ -179,7 +179,7 @@ export default function AIKnowledgePage() {
             <div>
               <AlertTriangle className="h-10 w-10 text-accent-300" />
               <h2 className="mt-6 text-3xl !text-cream sm:text-4xl">
-                Your Most Valuable Asset Is Trapped in Files No One Can Find
+                Your most valuable asset is trapped in files no one can find
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-accent-200">
                 Every business runs on knowledge — policies, procedures, contracts, pricing,
@@ -208,7 +208,7 @@ export default function AIKnowledgePage() {
         <div className="grid items-start gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow">The Solution</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">A Private AI That Knows Your Business Inside and Out</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">A private AI that knows your business inside and out</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               We build a custom AI assistant trained exclusively on your company&apos;s documents —
               policies, contracts, procedures, emails, and more. Employees ask questions in plain
@@ -252,7 +252,7 @@ export default function AIKnowledgePage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="eyebrow">What You Gain</p>
-              <h2 className="mt-4 text-3xl sm:text-4xl">Six Ways It Changes How Your Team Works</h2>
+              <h2 className="mt-4 text-3xl sm:text-4xl">Six ways it changes how your team works</h2>
             </div>
             <p className="hidden max-w-sm text-right text-ink-600 lg:block">
               The impact compounds — every employee benefits every day.
@@ -275,7 +275,7 @@ export default function AIKnowledgePage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">How It Works</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Four Steps to Your Private AI Assistant</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Four steps to your private AI assistant</h2>
           </div>
           <p className="hidden max-w-sm text-right text-ink-600 lg:block">
             Most implementations go live in 2–4 weeks.
@@ -291,7 +291,7 @@ export default function AIKnowledgePage() {
             <div>
               <p className="eyebrow !text-accent-300">Industries We Serve</p>
               <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">
-                Every Industry Has Knowledge That Should Be Instant
+                Every industry has knowledge that should be instant
               </h2>
             </div>
             <div className="grid gap-5 sm:grid-cols-3 lg:grid-cols-3">
@@ -325,7 +325,7 @@ export default function AIKnowledgePage() {
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 lg:items-start">
           <div>
             <p className="eyebrow">Free Consultation</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">See What a Private AI Could Do for Your Team</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">See what a private AI could do for your team</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               Tell us about your business and where your knowledge currently lives. We&apos;ll walk
               you through what an AI knowledge assistant would look like for your specific
@@ -359,7 +359,7 @@ export default function AIKnowledgePage() {
           </div>
 
           <div className="rounded-2xl border border-ink-200 bg-white p-10 shadow-lift lg:sticky lg:top-8">
-            <h3 className="text-2xl font-semibold text-ink-900">Schedule a Free Consultation</h3>
+            <h3 className="text-2xl font-semibold text-ink-900">Schedule a free consultation</h3>
             <p className="mt-1 text-sm text-ink-500">We respond within 1 business day.</p>
             <div className="mt-6">
               <LeadForm

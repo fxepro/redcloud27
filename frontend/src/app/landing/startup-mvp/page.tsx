@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 const buildTypes = [
   {
     icon: Code2,
-    title: "SaaS Platforms",
+    title: "SaaS platforms",
     body: "Subscription products with auth, billing, dashboards, and user management — built to scale from day one.",
   },
   {
@@ -34,12 +34,12 @@ const buildTypes = [
   },
   {
     icon: ShieldCheck,
-    title: "Customer Portals",
+    title: "Customer portals",
     body: "Secure client-facing portals for invoices, project tracking, document sharing, and communication.",
   },
   {
     icon: Zap,
-    title: "Internal Business Tools",
+    title: "Internal business tools",
     body: "Custom operations tools that replace spreadsheets and legacy software — built exactly to your process.",
   },
 ];
@@ -55,11 +55,11 @@ const problems = [
 
 const benefits = [
   { icon: Rocket,      title: "30–60 Day Delivery",      body: "A working, deployed product in 30–60 days — not 6 months. Ship fast, learn fast, iterate." },
-  { icon: Code2,       title: "Production-Ready Code",   body: "Not a prototype. Real architecture, real security, real scalability — code you can build on for years." },
-  { icon: DollarSign,  title: "Fraction of the Cost",    body: "Modern tooling and an efficient process cuts cost dramatically vs. traditional agency or in-house teams." },
-  { icon: Users,       title: "Full Ownership",          body: "You own the code, the repo, the infrastructure. No vendor lock-in. Take it anywhere." },
-  { icon: ShieldCheck, title: "Built to Scale",          body: "Architecture designed for growth. Adding features later is straightforward — no costly rewrites." },
-  { icon: Zap,         title: "Rapid Iteration",         body: "After launch, we keep moving. Bug fixes, feature additions, and pivots happen in days — not sprints." },
+  { icon: Code2,       title: "Production-Ready code",   body: "Not a prototype. Real architecture, real security, room to grow — code you can build on for years." },
+  { icon: DollarSign,  title: "Fraction of the cost",    body: "Modern tooling and an efficient process cuts cost dramatically vs. traditional agency or in-house teams." },
+  { icon: Users,       title: "Full ownership",          body: "You own the code, the repo, the infrastructure. No vendor lock-in. Take it anywhere." },
+  { icon: ShieldCheck, title: "Built to scale",          body: "Architecture designed for growth. Adding features later is straightforward — no costly rewrites." },
+  { icon: Zap,         title: "Rapid iteration",         body: "After launch, we keep moving. Bug fixes, feature additions, and pivots happen in days — not sprints." },
 ];
 
 const stack = [
@@ -71,10 +71,10 @@ const stack = [
 ];
 
 const steps = [
-  { n: "01", title: "Scoping Sprint",      body: "One week. We define exactly what gets built: user stories, flows, data model, and technical architecture. No surprises." },
-  { n: "02", title: "Core Build",          body: "We build the critical path — the features your MVP must have to validate the idea. Nothing more, nothing less." },
+  { n: "01", title: "Scoping sprint",      body: "One week. We define exactly what gets built: user stories, flows, data model, and technical architecture. No surprises." },
+  { n: "02", title: "Core build",          body: "We build the critical path — the features your MVP must have to validate the idea. Nothing more, nothing less." },
   { n: "03", title: "QA & Staging",        body: "Full QA on a live staging environment. You test every feature before a single user sees it." },
-  { n: "04", title: "Launch & Iterate",    body: "Deploy to production. Real users. Real data. We stay with you for the iteration cycles that follow launch." },
+  { n: "04", title: "Launch & iterate",    body: "Deploy to production. Real users. Real data. We stay with you for the iteration cycles that follow launch." },
 ];
 
 const timeline = [
@@ -104,8 +104,8 @@ export default function StartupMVPPage() {
           <div>
             <p className="eyebrow">{pageName("/landing/startup-mvp", "Startup MVP Program")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-              Launch Your Product{" "}
-              <span className="text-brand-600">In 30–60 Days.</span>
+              Launch your product{" "}
+              <span className="text-brand-600">in 30–60 days.</span>
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-ink-600">
               SaaS platforms, marketplaces, customer portals, and internal tools — built
@@ -114,7 +114,7 @@ export default function StartupMVPPage() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#scope" className="btn-primary px-8 py-4 text-base">
-                Schedule a Free Scoping Call <ArrowRight className="h-5 w-5" />
+                Schedule a free scoping call <ArrowRight className="h-5 w-5" />
               </a>
               <Link href="/portfolio" className="btn-ghost px-8 py-4 text-base">
                 See our work
@@ -165,7 +165,7 @@ export default function StartupMVPPage() {
             <div>
               <AlertTriangle className="h-10 w-10 text-brand-400" />
               <h2 className="mt-6 text-3xl !text-cream sm:text-4xl">
-                Most Startups Die Before They Ever Ship
+                Most startups die before they ever ship
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-ink-300">
                 The number one startup killer isn&apos;t bad ideas — it&apos;s taking too long
@@ -194,7 +194,7 @@ export default function StartupMVPPage() {
         <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow">What We Build</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Four Product Categories. One Proven Process.</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Four product categories. One proven process.</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               Whether you&apos;re building a SaaS product, a marketplace, or a custom business
               tool — the approach is the same: define the critical path, build it right,
@@ -230,7 +230,7 @@ export default function StartupMVPPage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="eyebrow">Why Redcloud</p>
-              <h2 className="mt-4 text-3xl sm:text-4xl">Six Reasons Founders Choose Us</h2>
+              <h2 className="mt-4 text-3xl sm:text-4xl">Six reasons founders choose us</h2>
             </div>
             <p className="hidden max-w-sm text-right text-ink-600 lg:block">
               We&apos;ve built production software for 20+ years — not demos.
@@ -253,7 +253,7 @@ export default function StartupMVPPage() {
         <div className="grid items-start gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow">How It Works</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Four Phases. One Delivered Product.</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Four phases. One delivered product.</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               Every engagement runs through the same disciplined process — scoping, build,
               QA, launch. No surprises, no scope creep, no missed deadlines.
@@ -270,7 +270,7 @@ export default function StartupMVPPage() {
           </div>
           <div>
             <p className="eyebrow">Timeline</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Week by Week to Launch</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Week by week to launch</h2>
             <div className="mt-8 space-y-4">
               {timeline.map((t, i) => (
                 <div key={t.week} className="flex items-start gap-5">
@@ -299,7 +299,7 @@ export default function StartupMVPPage() {
           <div>
             <p className="eyebrow !text-brand-300">Why Redcloud</p>
             <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">
-              20+ Years Engineering Experience. Startup Speed.
+              20+ Years engineering experience. Startup speed.
             </h2>
             <blockquote className="mt-10 border-l-4 border-brand-500 pl-6">
               <p className="text-xl italic leading-relaxed text-cream">
@@ -332,7 +332,7 @@ export default function StartupMVPPage() {
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 lg:items-start">
           <div>
             <p className="eyebrow">Free Scoping Call</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Tell Us What You Want to Build</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Tell us what you want to build</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               Describe your product idea and where you are today. We&apos;ll tell you
               honestly whether an MVP can be delivered in 30–60 days, what it would take,
@@ -354,11 +354,11 @@ export default function StartupMVPPage() {
               ))}
             </ul>
             <div className="mt-10 rounded-xl border border-accent-200 bg-accent-50 p-6">
-              <p className="text-sm font-semibold text-ink-900">Already have a product — need to modernize it?</p>
+              <p className="text-sm font-semibold text-ink-900">Already have a product — need to replace or update it?</p>
               <p className="mt-1 text-sm text-ink-600">
                 See our{" "}
                 <Link href="/landing/legacy" className="text-accent-700 underline">
-                  Legacy Application Modernization Program
+                  Replace outdated systems without disruption
                 </Link>{" "}
                 instead.
               </p>
@@ -366,7 +366,7 @@ export default function StartupMVPPage() {
           </div>
 
           <div className="rounded-2xl border border-ink-200 bg-white p-10 shadow-lift lg:sticky lg:top-8">
-            <h3 className="text-2xl font-semibold text-ink-900">Schedule a Free Scoping Call</h3>
+            <h3 className="text-2xl font-semibold text-ink-900">Schedule a free scoping call</h3>
             <p className="mt-1 text-sm text-ink-500">We respond within 1 business day.</p>
             <div className="mt-6">
               <LeadForm

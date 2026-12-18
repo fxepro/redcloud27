@@ -256,7 +256,7 @@ but not linked from any menu or the Services page: `/services/project-management
 | Plans mapped to host pages | Section 4 | 100% |
 | Approve the menu (five divisions) | Approved 2026-12-17 | 100% |
 | Approve proposition, plan names and prices | See open decisions | 0% |
-| Clarify what "250+ active customer installations" counts | Customers, installs or deployments | 0% |
+| Clarify what "250+ active customer installations" counts | Resolved 2026-12-17: the claim is removed site-wide until there is a source | 100% |
 
 ### At the end of Phase F1
 
@@ -272,7 +272,7 @@ but not linked from any menu or the Services page: `/services/project-management
 | Task | Notes | Progress |
 |---|---|---|
 | Hero: eyebrow, headline, subtext, buttons | "Pick a plan. Our agents run it." with "See the plans" + "Book a call"; side panel shows example agent work | 100% |
-| Stats panel: relabelled, specific numbers | After the 250+ decision | 0% |
+| Stats panel: relabelled, specific numbers | "250+" removed (home now says "Serving businesses across 12 industries"); new numbers wait for real evidence (F6) | 50% |
 | "What we do": replaced by the six monthly plans | Data in `lib/plans.ts`; each card links to its host page; no prices | 100% |
 | "How it works": pick a plan, connect tools, agents work, people stay accountable | Replaces the project lifecycle steps | 100% |
 | "Agents and people": limited access, approval for anything important, everything logged | Replaces the AI cards section | 100% |
@@ -344,7 +344,7 @@ but not linked from any menu or the Services page: `/services/project-management
 | AI pages: "AI employees" framing, ongoing care of the AI after launch | "Agentic" replaced; AI operations + AI receptionist plans on every AI page; AI-by-industry overview and 12 pages reworded (banners, outcomes, plain section titles, "checked by people, kept running every month") | 85% |
 | Compliance pages: "continuous compliance" with a monthly option | Compliance plan on every compliance page; overview and 6 standard pages reworded ("stay compliant every month", plain card titles with acronyms explained, "Book a … review" buttons) | 90% |
 | Industry pages: which plans fit each industry | All 12 pages reworded (banner, needs, intro, "What we do for you"); broken intros on Not for Profits and Logistics fixed; all six plans on every page, per-industry picks need a decision | 80% |
-| 21 landing pages: check against wording rules; add the matching plan | Matching plans added before each form; jargon check clean | 100% |
+| 21 landing pages: check against wording rules; add the matching plan | Matching plans added before each form; jargon removed in context (optimization, modernize, posture, AI-powered, enterprise-grade); headings and buttons in sentence case; old program names replaced by page names | 100% |
 | Website chat assistant knowledge updated | Plans, how we work and new positioning in `lib/chat-knowledge.ts` and the chat prompt | 100% |
 
 ### At the end of Phase F5
@@ -391,7 +391,6 @@ but not linked from any menu or the Services page: `/services/project-management
 |---|---|
 | ~~Home headline~~ Decided 2026-12-17: "Pick a plan. We run it. You run your business." | Done |
 | ~~Menu: five divisions~~ Decided 2026-12-17: approved; Solutions pages listed as "Results" in the footer | Done |
-| What "250+ active customer installations" counts, and the replacement stats | Phase F2 |
 | Plan names (keep "RedCloud Digital Care" etc. or plain names) | Phase F4 |
 | Plan prices: publish, show "from", or hide | Phase F4 |
 | Which plans to feature on each industry page (today all six) | Phase F5 |
@@ -404,6 +403,10 @@ but not linked from any menu or the Services page: `/services/project-management
 
 | Date | Change |
 |---|---|
+| 2026-12-17 | Restored as proposed results: "Cut your AWS bill by up to 80%" (headline, card, stat, chat answer) and 60–80% ticket deflection (card, After panel, stat). |
+| 2026-12-17 | Rule clarified: before/after figures are proposed results and stay. Figures stated as facts about us with no purpose (e.g. "20+ years experience") can be removed. |
+| 2026-12-17 | Removed unsourced result claims site-wide: 80% cloud savings (headline, card, stat, chat answer), 40–80% audit savings, 60–80% ticket deflection, 80/20 lines, 85% callers, 100x lead response, "0 disruptions", and "250+ installations" (home page and seven landing pages). Stat boxes resized to what is left. |
+| 2026-12-17 | Landing pages reworded: about 90 jargon words replaced in context, 180+ headings, card titles and buttons changed to sentence case, old program names ("Performance Optimization Program", "Legacy Modernization Program") replaced with the approved page names. Unsourced result claims listed as an open decision. |
 | 2026-12-17 | Compliance pages reworded: overview and HIPAA, SOC 2, ISO 27001, PCI DSS, NIST, CMMC. Plain banners, intros and benefits from each page's own text; "security posture", "ePHI", "maturity", "stakeholders" removed; acronyms explained (ISMS, CUI, QSA, C3PAO, SSP, POA&M); buttons "Book a … review" to /appointment and "See the monthly compliance plan"; "AI Compliance Monitoring" renamed "Regulation alerts". |
 | 2026-12-17 | AI-by-industry pages reworded: plain banner lines and outcomes (no "RAG", "Document AI", "evals", "vertical"), section titles like "Leads and clients (CRM)", "AI-driven/AI-powered" removed from the capability lists, "See the monthly plans" button, breadcrumb "AI by industry"; overview page reworded. Product names in "Platforms we use" kept. |
 | 2026-12-17 | Removed the 24 unsourced percentage figures from the 12 industry pages (wording rule 4). |

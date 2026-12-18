@@ -22,17 +22,17 @@ const problems = [
 ];
 
 const benefits = [
-  { icon: TrendingDown,   title: "Cut Bills by Up to 80%",    body: "Move from complex, unpredictable AWS pricing to flat, transparent monthly billing on Railway." },
-  { icon: Gauge,          title: "Same Performance",          body: "No degradation in speed or reliability. Your app runs the same — just at a fraction of the cost." },
-  { icon: Lock,           title: "Zero Downtime Migration",   body: "We run old and new infrastructure in parallel until everything is verified and stable." },
-  { icon: HeartHandshake, title: "Simpler to Manage",         body: "Your team spends less time on infrastructure and more time shipping features that matter." },
+  { icon: TrendingDown,   title: "Cut bills by up to 80%",    body: "Move from complex, unpredictable AWS pricing to flat, transparent monthly billing on Railway." },
+  { icon: Gauge,          title: "Same performance",          body: "No degradation in speed or reliability. Your app runs the same — just at a fraction of the cost." },
+  { icon: Lock,           title: "Zero downtime migration",   body: "We run old and new infrastructure in parallel until everything is verified and stable." },
+  { icon: HeartHandshake, title: "Simpler to manage",         body: "Your team spends less time on infrastructure and more time shipping features that matter." },
 ];
 
 const steps = [
-  { n: "01", title: "Free Cost Audit",       body: "We analyze your current AWS spend, identify waste, and calculate exactly how much you could save." },
-  { n: "02", title: "Migration Blueprint",   body: "A detailed plan mapping every service, dependency, and cutover step — with expected savings at each stage." },
-  { n: "03", title: "Parallel Migration",    body: "We build and validate the new infrastructure while your existing setup stays live and untouched." },
-  { n: "04", title: "Cutover & Monitoring",  body: "DNS and traffic shifted when everything is confirmed stable. We monitor for 30 days post-migration." },
+  { n: "01", title: "Free cost audit",       body: "We analyze your current AWS spend, identify waste, and calculate exactly how much you could save." },
+  { n: "02", title: "Migration blueprint",   body: "A detailed plan mapping every service, dependency, and cutover step — with expected savings at each stage." },
+  { n: "03", title: "Parallel migration",    body: "We build and validate the new infrastructure while your existing setup stays live and untouched." },
+  { n: "04", title: "Cutover & monitoring",  body: "DNS and traffic shifted when everything is confirmed stable. We monitor for 30 days post-migration." },
 ];
 
 const formFields = [
@@ -56,8 +56,8 @@ export default function CloudCostLandingPage() {
           <div>
             <p className="eyebrow">{pageName("/landing/cloud-cost", "Cloud Cost Reduction Program")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-              Cut Your AWS Bill By Up To 80% Without{" "}
-              <span className="text-brand-600">Breaking Your Application.</span>
+              Cut your AWS bill by up to 80% without{" "}
+              <span className="text-brand-600">breaking your application.</span>
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-ink-600">
               We migrate businesses off expensive, over-complicated AWS infrastructure to
@@ -66,7 +66,7 @@ export default function CloudCostLandingPage() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#audit" className="btn-primary px-8 py-4 text-base">
-                Get Your Free Cost Audit <ArrowRight className="h-5 w-5" />
+                Get your free cost audit <ArrowRight className="h-5 w-5" />
               </a>
               <Link href="/portfolio" className="btn-ghost px-8 py-4 text-base">
                 See our work
@@ -117,7 +117,7 @@ export default function CloudCostLandingPage() {
             <div>
               <AlertTriangle className="h-10 w-10 text-brand-400" />
               <h2 className="mt-6 text-3xl !text-cream sm:text-4xl">
-                AWS Was Built for Amazon. Not for Your Business.
+                AWS was built for Amazon. Not for your business.
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-ink-300">
                 AWS is powerful — but it&apos;s also one of the most expensive and complex cloud
@@ -146,7 +146,7 @@ export default function CloudCostLandingPage() {
         <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow">The Solution</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Move Smart. Pay Less. Keep Everything Running.</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Move smart. Pay less. Keep everything running.</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               Redcloud Systems migrates your infrastructure to modern, right-sized cloud platforms
               with transparent, predictable pricing — without touching your codebase or taking
@@ -158,7 +158,7 @@ export default function CloudCostLandingPage() {
               nothing.
             </p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-0">
             {[
               { label: "No application changes",   sub: "We migrate the infrastructure — not the code. Your app runs exactly as it does today." },
               { label: "Parallel environments",    sub: "Both platforms run side-by-side until we verify the new setup is stable and complete." },
@@ -182,7 +182,7 @@ export default function CloudCostLandingPage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="eyebrow">What You Get</p>
-              <h2 className="mt-4 text-3xl sm:text-4xl">Results, Not Features</h2>
+              <h2 className="mt-4 text-3xl sm:text-4xl">Results, not features</h2>
             </div>
             <p className="hidden max-w-sm text-right text-ink-600 lg:block">
               We measure success by dollars saved and uptime maintained — not cloud certifications.
@@ -205,7 +205,7 @@ export default function CloudCostLandingPage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">How It Works</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Four Steps to a Leaner Cloud</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Four steps to a leaner Cloud</h2>
           </div>
           <p className="hidden max-w-sm text-right text-ink-600 lg:block">
             From audit to cutover — a clear process with no surprises and no downtime.
@@ -220,7 +220,7 @@ export default function CloudCostLandingPage() {
           <div>
             <p className="eyebrow !text-brand-300">Why Redcloud</p>
             <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">
-              We&apos;ve Moved Businesses Off Expensive Infrastructure Before
+              We&apos;ve moved businesses off expensive infrastructure before
             </h2>
             <blockquote className="mt-10 border-l-4 border-brand-500 pl-6">
               <p className="text-xl italic leading-relaxed text-cream">
@@ -230,10 +230,9 @@ export default function CloudCostLandingPage() {
               <p className="mt-3 text-sm text-ink-400">— Redcloud Systems</p>
             </blockquote>
           </div>
-          <div className="grid gap-5 sm:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2">
             {[
               { value: "80%",  label: "Average cloud cost reduction" },
-              { value: "250+", label: "Active client installations" },
               { value: "20+",  label: "Years infrastructure experience" },
             ].map((s) => (
               <div key={s.label} className="rounded-2xl border border-accent-800 bg-accent-900 p-8 text-center">
@@ -252,7 +251,7 @@ export default function CloudCostLandingPage() {
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 lg:items-start">
           <div>
             <p className="eyebrow">Free Assessment</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Get Your Free Cloud Cost Audit</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Get your free Cloud cost audit</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               We&apos;ll analyze your current AWS spend and show you exactly how much you could
               save — with a clear migration path and no obligation to proceed.
@@ -284,7 +283,7 @@ export default function CloudCostLandingPage() {
           </div>
 
           <div className="rounded-2xl border border-ink-200 bg-white p-10 shadow-lift lg:sticky lg:top-8">
-            <h3 className="text-2xl font-semibold text-ink-900">Get Your Free Audit</h3>
+            <h3 className="text-2xl font-semibold text-ink-900">Get your free audit</h3>
             <p className="mt-1 text-sm text-ink-500">We respond within 1 business day.</p>
             <div className="mt-6">
               <LeadForm

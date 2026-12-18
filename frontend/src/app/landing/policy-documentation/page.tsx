@@ -34,32 +34,32 @@ const whyItMatters = [
 const docServices = [
   {
     icon: Shield,
-    title: "Security Policies",
+    title: "Security policies",
     body: "Establish organizational security expectations and responsibilities.",
   },
   {
     icon: ClipboardList,
-    title: "Operational Procedures",
+    title: "Operational procedures",
     body: "Define repeatable processes for day-to-day operations.",
   },
   {
     icon: BookOpen,
-    title: "Compliance Documentation",
+    title: "Compliance documentation",
     body: "Support HIPAA, SOC 2, ISO 27001, PCI DSS, NIST, and CMMC initiatives.",
   },
   {
     icon: Siren,
-    title: "Incident Response Plans",
+    title: "Incident response plans",
     body: "Prepare for cybersecurity incidents and operational disruptions.",
   },
   {
     icon: KeyRound,
-    title: "Access Control Policies",
+    title: "Access control policies",
     body: "Define how systems and information are protected.",
   },
   {
     icon: Building2,
-    title: "Vendor Management Procedures",
+    title: "Vendor management procedures",
     body: "Reduce third-party risk and improve accountability.",
   },
 ];
@@ -76,22 +76,22 @@ const frameworks = [
 const steps = [
   {
     n: "01",
-    title: "Discovery & Gap Review",
+    title: "Discovery & gap review",
     body: "We review existing documentation, operational practices, and compliance obligations to identify gaps.",
   },
   {
     n: "02",
-    title: "Policy Development",
+    title: "Policy development",
     body: "We draft policies and procedures aligned with your frameworks, operations, and audit requirements.",
   },
   {
     n: "03",
-    title: "Implementation Alignment",
+    title: "Implementation alignment",
     body: "Documentation is refined to reflect how your organization actually works — not generic templates.",
   },
   {
     n: "04",
-    title: "Audit Readiness Review",
+    title: "Audit readiness review",
     body: "Final review ensures documentation supports audits, customer reviews, and ongoing governance.",
   },
 ];
@@ -128,8 +128,8 @@ export default function PolicyDocumentationPage() {
           <div>
             <p className="eyebrow">{pageName("/landing/policy-documentation", "Policy & Documentation")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-              Build The Governance Foundation{" "}
-              <span className="text-accent-700">Behind Compliance.</span>
+              Build the governance foundation{" "}
+              <span className="text-accent-700">behind compliance.</span>
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-ink-600">
               Technology alone does not create compliance. Redcloud Systems helps organizations
@@ -138,10 +138,10 @@ export default function PolicyDocumentationPage() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#consult" className="btn-primary px-8 py-4 text-base">
-                Schedule a Compliance Consultation <ArrowRight className="h-5 w-5" />
+                Schedule a compliance consultation <ArrowRight className="h-5 w-5" />
               </a>
               <Link href="/free-demo" className="btn-ghost px-8 py-4 text-base">
-                Request Documentation Review
+                Request documentation review
               </Link>
             </div>
           </div>
@@ -150,7 +150,7 @@ export default function PolicyDocumentationPage() {
             <div className="rounded-2xl border border-red-200 bg-red-50 p-8">
               <p className="text-xs font-semibold uppercase tracking-widest text-red-500">Without Documentation</p>
               <p className="mt-4 font-display text-4xl font-bold text-ink-900">Exposed</p>
-              <p className="mt-1 text-sm text-ink-500">Governance posture</p>
+              <p className="mt-1 text-sm text-ink-500">Policy status</p>
               <div className="mt-6 space-y-2.5 text-sm text-red-700">
                 <p className="flex items-center gap-2"><span>✗</span> Outdated or missing policies</p>
                 <p className="flex items-center gap-2"><span>✗</span> Inconsistent processes</p>
@@ -174,7 +174,7 @@ export default function PolicyDocumentationPage() {
                 <p className="flex items-center gap-2"><span>✓</span> Clear policies & procedures</p>
                 <p className="flex items-center gap-2"><span>✓</span> Framework-aligned controls</p>
                 <p className="flex items-center gap-2"><span>✓</span> Consistent operations</p>
-                <p className="flex items-center gap-2"><span>✓</span> Stronger audit posture</p>
+                <p className="flex items-center gap-2"><span>✓</span> Better prepared for audits</p>
               </div>
             </div>
           </div>
@@ -187,7 +187,7 @@ export default function PolicyDocumentationPage() {
           <div className="grid items-start gap-16 lg:grid-cols-2 lg:gap-24">
             <div>
               <AlertTriangle className="h-10 w-10 text-accent-300" />
-              <h2 className="mt-6 text-3xl !text-cream sm:text-4xl">Why Documentation Matters</h2>
+              <h2 className="mt-6 text-3xl !text-cream sm:text-4xl">Why documentation matters</h2>
               <p className="mt-5 text-lg leading-relaxed text-accent-200">
                 Every major compliance framework requires documented policies, procedures,
                 governance practices, and operational controls. Many organizations either have
@@ -218,7 +218,7 @@ export default function PolicyDocumentationPage() {
         <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow">Documentation Services</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Governance That Reflects How You Operate</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Governance that reflects how you operate</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               Our goal is not to create binders that sit on shelves. We help create documentation
               that reflects real-world operations and supports everyday decision-making.
@@ -242,7 +242,7 @@ export default function PolicyDocumentationPage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="eyebrow">What We Develop</p>
-              <h2 className="mt-4 text-3xl sm:text-4xl">Six Documentation Capabilities</h2>
+              <h2 className="mt-4 text-3xl sm:text-4xl">Six documentation capabilities</h2>
             </div>
             <p className="hidden max-w-sm text-right text-ink-600 lg:block">
               Practical documentation aligned to your compliance frameworks and operations.
@@ -265,7 +265,7 @@ export default function PolicyDocumentationPage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">How It Works</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Four Steps to Audit-Ready Documentation</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Four steps to audit-Ready documentation</h2>
           </div>
           <p className="hidden max-w-sm text-right text-ink-600 lg:block">
             From gap review to implementation-aligned policies your team can actually use.
@@ -280,7 +280,7 @@ export default function PolicyDocumentationPage() {
           <div>
             <p className="eyebrow !text-accent-300">Framework Support</p>
             <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">
-              Documentation Aligned to the Frameworks You Need
+              Documentation aligned to the frameworks you need
             </h2>
             <blockquote className="mt-10 border-l-4 border-accent-400 pl-6">
               <p className="text-xl italic leading-relaxed text-cream">
@@ -322,7 +322,7 @@ export default function PolicyDocumentationPage() {
           <div>
             <p className="eyebrow">Build a Stronger Foundation</p>
             <h2 className="mt-4 text-3xl sm:text-4xl">
-              Whether You&apos;re Preparing for an Audit or Building Long-Term Compliance
+              Whether you&apos;re preparing for an audit or building long-Term compliance
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               Strong documentation is essential. Tell us your framework and where you are today —
@@ -346,7 +346,7 @@ export default function PolicyDocumentationPage() {
           </div>
 
           <div className="rounded-2xl border border-ink-200 bg-white p-10 shadow-lift lg:sticky lg:top-8">
-            <h3 className="text-2xl font-semibold text-ink-900">Schedule a Consultation</h3>
+            <h3 className="text-2xl font-semibold text-ink-900">Schedule a consultation</h3>
             <p className="mt-1 text-sm text-ink-500">We respond within 1 business day.</p>
             <div className="mt-6">
               <LeadForm

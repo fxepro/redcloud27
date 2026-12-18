@@ -23,19 +23,19 @@ export const metadata: Metadata = {
 };
 
 const included = [
-  { icon: Globe,      title: "Single-Page Website",       body: "Clean, professional design that represents your business and builds trust from the first click." },
-  { icon: Mail,       title: "Contact Form",               body: "Capture leads directly from your site. Submissions go straight to your inbox — no setup needed." },
-  { icon: Smartphone, title: "Mobile Responsive",          body: "Looks and works perfectly on phones. Over 60% of local searches happen on mobile devices." },
-  { icon: MapPin,     title: "Google Maps Integration",    body: "Show your location, service area, and hours. Customers can get directions without leaving your site." },
+  { icon: Globe,      title: "Single-Page website",       body: "Clean, professional design that represents your business and builds trust from the first click." },
+  { icon: Mail,       title: "Contact form",               body: "Capture leads directly from your site. Submissions go straight to your inbox — no setup needed." },
+  { icon: Smartphone, title: "Mobile responsive",          body: "Looks and works perfectly on phones. Over 60% of local searches happen on mobile devices." },
+  { icon: MapPin,     title: "Google maps integration",    body: "Show your location, service area, and hours. Customers can get directions without leaving your site." },
   { icon: Search,     title: "Basic SEO",                  body: "Properly tagged pages so Google can find and index your business. The foundation of local search." },
-  { icon: CreditCard, title: "Hosting Consultation",       body: "We advise on the right hosting plan for your budget and traffic — no overpriced packages." },
+  { icon: CreditCard, title: "Hosting consultation",       body: "We advise on the right hosting plan for your budget and traffic — no overpriced packages." },
 ];
 
 const upgrades = [
-  { title: "Appointment Booking",  body: "Let customers book online 24/7. Reduce phone tag and fill your calendar automatically." },
+  { title: "Appointment booking",  body: "Let customers book online 24/7. Reduce phone tag and fill your calendar automatically." },
   { title: "CRM Integration",      body: "Every lead automatically logged in HubSpot, Zoho, or your CRM of choice." },
-  { title: "Online Payments",      body: "Accept deposits, invoices, or full payments directly on your website." },
-  { title: "Customer Portal",      body: "Give clients a login to view invoices, project updates, or service history." },
+  { title: "Online payments",      body: "Accept deposits, invoices, or full payments directly on your website." },
+  { title: "Customer portal",      body: "Give clients a login to view invoices, project updates, or service history." },
   { title: "E-commerce",           body: "Sell products or services online with a full shopping cart and checkout." },
 ];
 
@@ -49,10 +49,10 @@ const problems = [
 ];
 
 const steps = [
-  { n: "01", title: "Fill Out the Form",     body: "Tell us about your business — what you do, who you serve, and what you want the site to accomplish." },
-  { n: "02", title: "We Design Your Site",   body: "Our team builds a clean, professional single-page website using your branding, content, and photos." },
-  { n: "03", title: "You Review & Approve",  body: "We show you a preview. You give feedback. We make changes until you're happy — no rush." },
-  { n: "04", title: "Go Live This Week",     body: "We launch your site, set up hosting, and hand you complete access. You own everything." },
+  { n: "01", title: "Fill out the form",     body: "Tell us about your business — what you do, who you serve, and what you want the site to accomplish." },
+  { n: "02", title: "We design your site",   body: "Our team builds a clean, professional single-page website using your branding, content, and photos." },
+  { n: "03", title: "You review & approve",  body: "We show you a preview. You give feedback. We make changes until you're happy — no rush." },
+  { n: "04", title: "Go live this week",     body: "We launch your site, set up hosting, and hand you complete access. You own everything." },
 ];
 
 const industries = [
@@ -81,8 +81,8 @@ export default function FreeWebsitePage() {
           <div>
             <p className="eyebrow">{pageName("/landing/free-website", "Free Business Website Initiative")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-              Get Your Business Online{" "}
-              <span className="text-brand-600">This Week. Free.</span>
+              Get your business online{" "}
+              <span className="text-brand-600">this week. Free.</span>
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-ink-600">
               A professional website — contact form, mobile design, Google Maps, and basic SEO —
@@ -90,7 +90,7 @@ export default function FreeWebsitePage() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#get-started" className="btn-primary px-8 py-4 text-base">
-                Claim My Free Website <ArrowRight className="h-5 w-5" />
+                Claim my free website <ArrowRight className="h-5 w-5" />
               </a>
               <Link href="/portfolio" className="btn-ghost px-8 py-4 text-base">
                 See examples
@@ -173,7 +173,7 @@ export default function FreeWebsitePage() {
         <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow">What&apos;s Included — Free</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Everything You Need to Get Found and Get Called</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Everything you need to get found and get called</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               This isn&apos;t a template you fill out yourself. We design, build, and launch a
               real professional website for your business — built by developers, not a website
@@ -202,7 +202,7 @@ export default function FreeWebsitePage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="eyebrow">What You Get</p>
-              <h2 className="mt-4 text-3xl sm:text-4xl">Six Things Included at Zero Cost</h2>
+              <h2 className="mt-4 text-3xl sm:text-4xl">Six things included at zero cost</h2>
             </div>
             <p className="hidden max-w-sm text-right text-ink-600 lg:block">
               Plus optional paid upgrades when your business is ready to grow.
@@ -220,7 +220,7 @@ export default function FreeWebsitePage() {
 
           {/* Upgrades */}
           <div className="mt-20">
-            <h3 className="text-2xl font-semibold text-ink-900">Optional Paid Upgrades</h3>
+            <h3 className="text-2xl font-semibold text-ink-900">Optional paid upgrades</h3>
             <p className="mt-2 text-ink-600">Add these when you&apos;re ready — no pressure, no timeline.</p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
               {upgrades.map((u) => (
@@ -239,7 +239,7 @@ export default function FreeWebsitePage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">How It Works</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Four Steps to a Live Website This Week</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Four steps to a live website this week</h2>
           </div>
           <p className="hidden max-w-sm text-right text-ink-600 lg:block">
             Most sites go live within 5–7 business days of your form submission.
@@ -254,7 +254,7 @@ export default function FreeWebsitePage() {
           <div>
             <p className="eyebrow !text-brand-300">Who It&apos;s For</p>
             <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">
-              Built for Local Businesses That Need to Get Online Fast
+              Built for local businesses that need to get online fast
             </h2>
             <blockquote className="mt-10 border-l-4 border-brand-500 pl-6">
               <p className="text-xl italic leading-relaxed text-cream">
@@ -279,7 +279,6 @@ export default function FreeWebsitePage() {
             <div className="mt-10 grid grid-cols-3 gap-5">
               {[
                 { value: "20+",  label: "Years experience" },
-                { value: "250+", label: "Sites launched" },
                 { value: "5–7",  label: "Days to go live" },
               ].map((s) => (
                 <div key={s.label} className="rounded-2xl border border-ink-800 bg-ink-900 p-6 text-center">
@@ -299,7 +298,7 @@ export default function FreeWebsitePage() {
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 lg:items-start">
           <div>
             <p className="eyebrow">Get Started — It&apos;s Free</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Claim Your Free Business Website</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Claim your free business website</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               Fill out the form and we&apos;ll get started immediately. No meetings required.
               No credit card. No contracts. Your site launches this week.
@@ -332,7 +331,7 @@ export default function FreeWebsitePage() {
           </div>
 
           <div className="rounded-2xl border border-ink-200 bg-white p-10 shadow-lift lg:sticky lg:top-8">
-            <h3 className="text-2xl font-semibold text-ink-900">Get Online This Week — Free</h3>
+            <h3 className="text-2xl font-semibold text-ink-900">Get online this week — free</h3>
             <p className="mt-1 text-sm text-ink-500">We&apos;ll reach out within 1 business day to get started.</p>
             <div className="mt-6">
               <LeadForm

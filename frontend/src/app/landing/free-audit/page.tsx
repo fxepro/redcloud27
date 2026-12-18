@@ -19,13 +19,13 @@ import { MatchingPlans } from "@/components/matching-plans";
 export const metadata: Metadata = {
   title: pageName("/landing/free-audit", "Free Digital Audit"),
   description:
-    "Uncover hidden performance, SEO, security, and cost issues in your business. Free 10–15 page report with actionable recommendations. No obligation.",
+    "Uncover hidden performance, SEO, security, and cost issues in your business. Free 10–15 page report with clear next steps. No obligation.",
 };
 
 const auditAreas = [
   {
     icon: Monitor,
-    title: "Website Performance",
+    title: "Website performance",
     body: "Page speed, Core Web Vitals, mobile experience, and load time bottlenecks that are costing you visitors.",
   },
   {
@@ -35,22 +35,22 @@ const auditAreas = [
   },
   {
     icon: Shield,
-    title: "Security Assessment",
+    title: "Security assessment",
     body: "Vulnerabilities, outdated software, exposed endpoints, and risks that could take your business offline.",
   },
   {
     icon: DollarSign,
-    title: "Hosting & Cloud Costs",
-    body: "Overpaying for infrastructure? We identify savings of 40–80% that most businesses don't know exist.",
+    title: "Hosting & Cloud costs",
+    body: "Overpaying for infrastructure? We find savings most businesses don't know exist.",
   },
   {
     icon: Search,
-    title: "User Experience",
+    title: "User experience",
     body: "Friction points, confusing navigation, and conversion killers that cause visitors to leave without acting.",
   },
   {
     icon: BarChart3,
-    title: "Conversion Rates",
+    title: "Conversion rates",
     body: "Where your funnel leaks, what's preventing leads from converting, and quick wins to fix it now.",
   },
 ];
@@ -65,10 +65,10 @@ const problems = [
 ];
 
 const steps = [
-  { n: "01", title: "Submit the Form", body: "Tell us your website and what you're most concerned about. Takes 2 minutes." },
+  { n: "01", title: "Submit the form", body: "Tell us your website and what you're most concerned about. Takes 2 minutes." },
   { n: "02", title: "We Run the Audit", body: "Our team analyzes your site across 6 dimensions using professional-grade tools." },
   { n: "03", title: "You Get the Report", body: "A 10–15 page PDF covering every finding, ranked by impact, with specific action items." },
-  { n: "04", title: "Optional Strategy Call", body: "If you want to discuss the findings, we'll walk you through them — no sales pressure." },
+  { n: "04", title: "Optional strategy call", body: "If you want to discuss the findings, we'll walk you through them — no sales pressure." },
 ];
 
 const reportIncludes = [
@@ -99,8 +99,8 @@ export default function FreeDigitalAuditPage() {
           <div>
             <p className="eyebrow">{pageName("/landing/free-audit", "Free Digital Audit")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-              Find The Hidden Revenue{" "}
-              <span className="text-accent-700">In Your Business.</span>
+              Find the hidden revenue{" "}
+              <span className="text-accent-700">in your business.</span>
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-ink-600">
               Most businesses are losing leads, overpaying for hosting, and sitting on unfixed
@@ -109,7 +109,7 @@ export default function FreeDigitalAuditPage() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#audit" className="btn-primary px-8 py-4 text-base">
-                Claim Your Free Audit <ArrowRight className="h-5 w-5" />
+                Claim your free audit <ArrowRight className="h-5 w-5" />
               </a>
               <Link href="/services" className="btn-ghost px-8 py-4 text-base">
                 See our services
@@ -189,7 +189,7 @@ export default function FreeDigitalAuditPage() {
         <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow">What We Audit</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Six Areas That Determine Your Digital Health</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Six areas that determine your digital health</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               Our audit covers every layer of your digital presence — from the code to the cost.
               We don&apos;t just run a tool and email you a score. We analyze what the data means
@@ -217,7 +217,7 @@ export default function FreeDigitalAuditPage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="eyebrow">What&apos;s In The Report</p>
-              <h2 className="mt-4 text-3xl sm:text-4xl">Six Areas. One Clear Action Plan.</h2>
+              <h2 className="mt-4 text-3xl sm:text-4xl">Six areas. One clear action plan.</h2>
             </div>
             <p className="hidden max-w-sm text-right text-ink-600 lg:block">
               Ranked by revenue impact — so you know exactly where to start.
@@ -240,7 +240,7 @@ export default function FreeDigitalAuditPage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">How It Works</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Four Steps to a Clear Action Plan</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Four steps to a clear action plan</h2>
           </div>
           <p className="hidden max-w-sm text-right text-ink-600 lg:block">
             From form submission to your finished report — typically 24–48 hours.
@@ -255,7 +255,7 @@ export default function FreeDigitalAuditPage() {
           <div>
             <p className="eyebrow !text-accent-300">Why Redcloud</p>
             <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">
-              We Find Problems Others Miss — Then We Fix Them
+              We find problems others miss — then we fix them
             </h2>
             <blockquote className="mt-10 border-l-4 border-accent-400 pl-6">
               <p className="text-xl italic leading-relaxed text-cream">
@@ -265,10 +265,9 @@ export default function FreeDigitalAuditPage() {
               <p className="mt-3 text-sm text-accent-400">— Redcloud Systems</p>
             </blockquote>
           </div>
-          <div className="grid gap-5 sm:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2">
             {[
               { value: "20+",  label: "Years engineering experience" },
-              { value: "250+", label: "Active client installations" },
               { value: "12",   label: "Industries served" },
             ].map((s) => (
               <div key={s.label} className="rounded-2xl border border-accent-700 bg-accent-800 p-8 text-center">
@@ -287,7 +286,7 @@ export default function FreeDigitalAuditPage() {
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 lg:items-start">
           <div>
             <p className="eyebrow">Free Report</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Claim Your Free Digital Audit</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Claim your free digital audit</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               Submit your website URL and we&apos;ll return a comprehensive report covering all
               six areas — with specific, prioritized action items your team can act on immediately.
@@ -317,7 +316,7 @@ export default function FreeDigitalAuditPage() {
           </div>
 
           <div className="rounded-2xl border border-ink-200 bg-white p-10 shadow-lift lg:sticky lg:top-8">
-            <h3 className="text-2xl font-semibold text-ink-900">Get Your Free Audit Report</h3>
+            <h3 className="text-2xl font-semibold text-ink-900">Get your free audit report</h3>
             <p className="mt-1 text-sm text-ink-500">Report delivered within 24–48 hours.</p>
             <div className="mt-6">
               <LeadForm

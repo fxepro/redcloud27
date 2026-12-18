@@ -33,32 +33,32 @@ const challenges = [
 const assessAreas = [
   {
     icon: Server,
-    title: "Infrastructure Security",
+    title: "Infrastructure security",
     body: "Servers, networks, cloud environments, and operational systems.",
   },
   {
     icon: KeyRound,
-    title: "Identity & Access Management",
+    title: "Identity & access management",
     body: "User access, authentication, and privilege management.",
   },
   {
     icon: Database,
-    title: "Data Protection",
+    title: "Data protection",
     body: "Encryption, storage, transmission, and backup controls.",
   },
   {
     icon: Eye,
-    title: "Security Monitoring",
+    title: "Security monitoring",
     body: "Logging, alerting, and visibility capabilities.",
   },
   {
     icon: ShieldCheck,
-    title: "Compliance Readiness",
+    title: "Compliance readiness",
     body: "HIPAA, SOC 2, ISO 27001, PCI DSS, NIST, and CMMC alignment.",
   },
   {
     icon: ClipboardList,
-    title: "Operational Security",
+    title: "Operational security",
     body: "Policies, procedures, governance, and incident response.",
   },
 ];
@@ -66,22 +66,22 @@ const assessAreas = [
 const steps = [
   {
     n: "01",
-    title: "Discovery & Scoping",
+    title: "Discovery & scoping",
     body: "We review your environment, systems, compliance obligations, and business context to define assessment scope.",
   },
   {
     n: "02",
-    title: "Technical Assessment",
+    title: "Technical assessment",
     body: "We evaluate infrastructure, access controls, data protection, monitoring, and operational security practices.",
   },
   {
     n: "03",
-    title: "Risk & Gap Analysis",
+    title: "Risk & gap analysis",
     body: "Findings are analyzed for business impact, compliance implications, and remediation priority.",
   },
   {
     n: "04",
-    title: "Report & Roadmap",
+    title: "Report & roadmap",
     body: "You receive an executive summary, risk register, and a practical remediation roadmap your team can act on.",
   },
 ];
@@ -126,8 +126,8 @@ export default function SecurityAssessmentsPage() {
           <div>
             <p className="eyebrow">{pageName("/landing/security-assessments", "Security Assessments")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-              Identify Risks{" "}
-              <span className="text-accent-700">Before They Become Incidents.</span>
+              Identify risks{" "}
+              <span className="text-accent-700">before they become incidents.</span>
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-ink-600">
               You can&apos;t protect what you can&apos;t see. Redcloud Systems helps organizations
@@ -137,10 +137,10 @@ export default function SecurityAssessmentsPage() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#consult" className="btn-primary px-8 py-4 text-base">
-                Schedule Security Assessment <ArrowRight className="h-5 w-5" />
+                Schedule security assessment <ArrowRight className="h-5 w-5" />
               </a>
               <Link href="/free-demo" className="btn-ghost px-8 py-4 text-base">
-                Request Risk Review
+                Request risk review
               </Link>
             </div>
           </div>
@@ -149,7 +149,7 @@ export default function SecurityAssessmentsPage() {
             <div className="rounded-2xl border border-red-200 bg-red-50 p-8">
               <p className="text-xs font-semibold uppercase tracking-widest text-red-500">Without Visibility</p>
               <p className="mt-4 font-display text-4xl font-bold text-ink-900">Exposed</p>
-              <p className="mt-1 text-sm text-ink-500">Security posture</p>
+              <p className="mt-1 text-sm text-ink-500">Security status</p>
               <div className="mt-6 space-y-2.5 text-sm text-red-700">
                 <p className="flex items-center gap-2"><span>✗</span> Unknown vulnerabilities</p>
                 <p className="flex items-center gap-2"><span>✗</span> Compliance gaps discovered late</p>
@@ -173,7 +173,7 @@ export default function SecurityAssessmentsPage() {
                 <p className="flex items-center gap-2"><span>✓</span> Risks identified early</p>
                 <p className="flex items-center gap-2"><span>✓</span> Compliance gaps mapped</p>
                 <p className="flex items-center gap-2"><span>✓</span> Executive-ready reporting</p>
-                <p className="flex items-center gap-2"><span>✓</span> Actionable remediation plan</p>
+                <p className="flex items-center gap-2"><span>✓</span> A clear plan to fix what we find</p>
               </div>
             </div>
           </div>
@@ -190,8 +190,7 @@ export default function SecurityAssessmentsPage() {
                 You Can&apos;t Protect What You Can&apos;t See
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-accent-200">
-                Most organizations believe they have a reasonable understanding of their security
-                posture. Unfortunately, attackers, auditors, customers, and regulators often see
+                Most businesses believe they know how secure they are. Unfortunately, attackers, auditors, customers, and regulators often see
                 things differently.
               </p>
               <p className="mt-4 leading-relaxed text-accent-300">
@@ -220,7 +219,7 @@ export default function SecurityAssessmentsPage() {
         <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow">What We Assess</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">A Complete View of Your Security Posture</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">A complete view of your security</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               We evaluate the technical, operational, and compliance dimensions that determine
               whether your organization is prepared for audits, customer security reviews, and
@@ -249,7 +248,7 @@ export default function SecurityAssessmentsPage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="eyebrow">Assessment Scope</p>
-              <h2 className="mt-4 text-3xl sm:text-4xl">Six Areas That Define Security Readiness</h2>
+              <h2 className="mt-4 text-3xl sm:text-4xl">Six areas that define security readiness</h2>
             </div>
             <p className="hidden max-w-sm text-right text-ink-600 lg:block">
               From infrastructure to governance — mapped to your compliance and business requirements.
@@ -272,7 +271,7 @@ export default function SecurityAssessmentsPage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">How It Works</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Four Steps to a Clear Security Roadmap</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Four steps to a clear security roadmap</h2>
           </div>
           <p className="hidden max-w-sm text-right text-ink-600 lg:block">
             Practical assessments designed for leadership, IT, and compliance teams.
@@ -287,7 +286,7 @@ export default function SecurityAssessmentsPage() {
           <div>
             <p className="eyebrow !text-accent-300">Outcomes</p>
             <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">
-              Visibility That Drives Better Decisions
+              Visibility that drives better decisions
             </h2>
             <blockquote className="mt-10 border-l-4 border-accent-400 pl-6">
               <p className="text-xl italic leading-relaxed text-cream">
@@ -319,7 +318,7 @@ export default function SecurityAssessmentsPage() {
           <div>
             <p className="eyebrow">Schedule Your Assessment</p>
             <h2 className="mt-4 text-3xl sm:text-4xl">
-              Gain a Clear Understanding of Your Security Posture
+              See clearly how secure you are
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               Tell us about your environment and what is driving the assessment. We&apos;ll scope
@@ -351,7 +350,7 @@ export default function SecurityAssessmentsPage() {
           </div>
 
           <div className="rounded-2xl border border-ink-200 bg-white p-10 shadow-lift lg:sticky lg:top-8">
-            <h3 className="text-2xl font-semibold text-ink-900">Schedule a Security Assessment</h3>
+            <h3 className="text-2xl font-semibold text-ink-900">Schedule a security assessment</h3>
             <p className="mt-1 text-sm text-ink-500">We respond within 1 business day.</p>
             <div className="mt-6">
               <LeadForm

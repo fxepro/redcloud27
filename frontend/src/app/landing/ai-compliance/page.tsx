@@ -24,11 +24,11 @@ export const metadata: Metadata = {
 
 const monitored = [
   { icon: Shield,      title: "Regulations",             body: "Federal, state, and local regulatory changes tracked in real time across the agencies that govern your industry." },
-  { icon: FileSearch,  title: "Compliance Requirements", body: "Requirements, thresholds, and deadlines that affect your operations, licenses, and certifications." },
-  { icon: RefreshCw,   title: "Policy Changes",          body: "Updates to industry standards, best practices, and internal policy frameworks — from both regulators and trade bodies." },
-  { icon: Bell,        title: "Automated Alerts",        body: "Instant notifications the moment a change is detected that could affect your business — with a plain-English summary." },
-  { icon: BarChart3,   title: "Risk Scoring",            body: "Each alert includes a severity rating and recommended action — so you know what needs urgent attention." },
-  { icon: Clock,       title: "Audit Trail",             body: "A complete log of every regulatory change and your team's response — ready for audits, board reviews, or regulators." },
+  { icon: FileSearch,  title: "Compliance requirements", body: "Requirements, thresholds, and deadlines that affect your operations, licenses, and certifications." },
+  { icon: RefreshCw,   title: "Policy changes",          body: "Updates to industry standards, best practices, and internal policy frameworks — from both regulators and trade bodies." },
+  { icon: Bell,        title: "Automated alerts",        body: "Instant notifications the moment a change is detected that could affect your business — with a plain-English summary." },
+  { icon: BarChart3,   title: "Risk scoring",            body: "Each alert includes a severity rating and recommended action — so you know what needs urgent attention." },
+  { icon: Clock,       title: "Audit trail",             body: "A complete log of every regulatory change and your team's response — ready for audits, board reviews, or regulators." },
 ];
 
 const problems = [
@@ -41,10 +41,10 @@ const problems = [
 ];
 
 const steps = [
-  { n: "01", title: "Scope Definition",     body: "We map the regulatory landscape for your industry — the agencies, standards bodies, and jurisdictions that affect your business." },
+  { n: "01", title: "Scope definition",     body: "We map the regulatory landscape for your industry — the agencies, standards bodies, and jurisdictions that affect your business." },
   { n: "02", title: "AI Configuration",     body: "We configure your monitoring profile: which regulations to watch, alert thresholds, and delivery preferences for your team." },
-  { n: "03", title: "Integration & Alerts", body: "Alerts delivered via email, Slack, or your compliance platform — with plain-English summaries and direct links to source documents." },
-  { n: "04", title: "Ongoing Monitoring",   body: "The system runs continuously. You receive a weekly digest plus immediate alerts for high-priority changes." },
+  { n: "03", title: "Integration & alerts", body: "Alerts delivered via email, Slack, or your compliance platform — with plain-English summaries and direct links to source documents." },
+  { n: "04", title: "Ongoing monitoring",   body: "The system runs continuously. You receive a weekly digest plus immediate alerts for high-priority changes." },
 ];
 
 const industries = [
@@ -98,8 +98,8 @@ export default function AICompliancePage() {
           <div>
             <p className="eyebrow">{pageName("/landing/ai-compliance", "AI Compliance & Policy Monitoring")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-              Never Miss A{" "}
-              <span className="text-accent-700">Regulatory Change.</span>
+              Never miss a{" "}
+              <span className="text-accent-700">regulatory change.</span>
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-ink-600">
               AI monitors regulations, compliance requirements, and policy changes across
@@ -108,7 +108,7 @@ export default function AICompliancePage() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#consult" className="btn-primary px-8 py-4 text-base">
-                Schedule a Free Consultation <ArrowRight className="h-5 w-5" />
+                Schedule a free consultation <ArrowRight className="h-5 w-5" />
               </a>
               <Link href="/services" className="btn-ghost px-8 py-4 text-base">
                 See our AI services
@@ -121,7 +121,7 @@ export default function AICompliancePage() {
             <div className="rounded-2xl border border-red-200 bg-red-50 p-8">
               <p className="text-xs font-semibold uppercase tracking-widest text-red-500">Without Monitoring</p>
               <p className="mt-4 font-display text-4xl font-bold text-ink-900">Exposed</p>
-              <p className="mt-1 text-sm text-ink-500">Compliance posture</p>
+              <p className="mt-1 text-sm text-ink-500">Compliance status</p>
               <div className="mt-6 space-y-2.5 text-sm text-red-700">
                 <p className="flex items-center gap-2"><span>✗</span> Missed rule changes</p>
                 <p className="flex items-center gap-2"><span>✗</span> Fines & penalties</p>
@@ -159,7 +159,7 @@ export default function AICompliancePage() {
             <div>
               <AlertTriangle className="h-10 w-10 text-accent-300" />
               <h2 className="mt-6 text-3xl !text-cream sm:text-4xl">
-                Regulatory Fines Don&apos;t Care That You Didn&apos;t Know
+                Regulatory fines don&apos;t care that you didn&apos;t know
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-accent-200">
                 Regulators issue hundreds of changes every year. Most businesses learn about
@@ -189,7 +189,7 @@ export default function AICompliancePage() {
         <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow">The Solution</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">AI That Reads Regulations So You Don&apos;t Have To</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">AI that reads regulations so you don&apos;t have to</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               We configure an AI monitoring system scoped to your industry and jurisdiction.
               It watches every relevant regulatory body, standards organization, and government
@@ -220,7 +220,7 @@ export default function AICompliancePage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="eyebrow">What You Get</p>
-              <h2 className="mt-4 text-3xl sm:text-4xl">Six Layers of Compliance Protection</h2>
+              <h2 className="mt-4 text-3xl sm:text-4xl">Six layers of compliance protection</h2>
             </div>
             <p className="hidden max-w-sm text-right text-ink-600 lg:block">
               From daily digests to instant alerts — full coverage across your regulatory landscape.
@@ -243,7 +243,7 @@ export default function AICompliancePage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">How It Works</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Four Steps to Continuous Compliance Coverage</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Four steps to continuous compliance coverage</h2>
           </div>
           <p className="hidden max-w-sm text-right text-ink-600 lg:block">
             Fully configured and monitoring within 2 weeks.
@@ -259,7 +259,7 @@ export default function AICompliancePage() {
             <div>
               <p className="eyebrow !text-accent-300">Industries We Cover</p>
               <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">
-                Every Regulated Industry. Every Relevant Agency.
+                Every regulated industry. Every relevant agency.
               </h2>
               <blockquote className="mt-8 border-l-4 border-accent-400 pl-6">
                 <p className="text-lg italic leading-relaxed text-cream">
@@ -306,7 +306,7 @@ export default function AICompliancePage() {
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 lg:items-start">
           <div>
             <p className="eyebrow">Free Consultation</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Get Ahead of Your Next Regulatory Change</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Get ahead of your next regulatory change</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               Tell us your industry and the regulatory bodies that affect you. We&apos;ll show
               you exactly what a monitoring system would look like for your business and what
@@ -333,7 +333,7 @@ export default function AICompliancePage() {
           </div>
 
           <div className="rounded-2xl border border-ink-200 bg-white p-10 shadow-lift lg:sticky lg:top-8">
-            <h3 className="text-2xl font-semibold text-ink-900">Schedule a Free Consultation</h3>
+            <h3 className="text-2xl font-semibold text-ink-900">Schedule a free consultation</h3>
             <p className="mt-1 text-sm text-ink-500">We respond within 1 business day.</p>
             <div className="mt-6">
               <LeadForm

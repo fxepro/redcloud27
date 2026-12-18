@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const problems = [
   "Support tickets pile up overnight and on weekends",
   "Customers wait hours for answers to simple questions",
-  "Agents spend 80% of their time on the same 20 questions",
+  "Agents spend most of their time on the same few questions",
   "High staff turnover means constant retraining costs",
   "Scaling support means hiring — costs grow with volume",
   "One bad support experience kills a customer relationship",
@@ -31,17 +31,17 @@ const channels = [
 ];
 
 const benefits = [
-  { icon: Clock,      title: "Instant Response",       body: "Zero wait time. Every customer gets an answer in seconds — at 3am on a Sunday or peak Monday morning." },
-  { icon: ThumbsUp,   title: "Higher Satisfaction",    body: "Fast, accurate answers improve CSAT scores and reduce churn from frustrated customers." },
-  { icon: DollarSign, title: "Lower Support Costs",    body: "Deflect 60–80% of tier-1 tickets with AI — shrink your support headcount without cutting quality." },
-  { icon: PhoneCall,  title: "Seamless Escalation",    body: "When AI can't resolve it, the handoff to a human is smooth — with full context already captured." },
+  { icon: Clock,      title: "Instant response",       body: "Zero wait time. Every customer gets an answer in seconds — at 3am on a Sunday or peak Monday morning." },
+  { icon: ThumbsUp,   title: "Higher satisfaction",    body: "Fast, accurate answers improve CSAT scores and reduce churn from frustrated customers." },
+  { icon: DollarSign, title: "Lower support costs",    body: "Deflect 60–80% of tier-1 tickets with AI — shrink your support headcount without cutting quality." },
+  { icon: PhoneCall,  title: "Smooth hand-off to your team",    body: "When AI can't resolve it, the handoff to a human is smooth — with full context already captured." },
 ];
 
 const steps = [
-  { n: "01", title: "Knowledge Audit",      body: "We inventory your FAQs, support docs, policies, and past tickets to build the AI's knowledge base." },
-  { n: "02", title: "Agent Configuration",  body: "We configure tone, escalation rules, channel integrations, and fallback behavior to match your brand." },
-  { n: "03", title: "Pilot Deployment",     body: "Agent launches on one channel first — we monitor conversations, tune responses, and measure deflection rates." },
-  { n: "04", title: "Full Rollout",         body: "Once performance is validated, we expand across all channels and hand you a fully documented system." },
+  { n: "01", title: "Knowledge audit",      body: "We inventory your FAQs, support docs, policies, and past tickets to build the AI's knowledge base." },
+  { n: "02", title: "Agent configuration",  body: "We configure tone, escalation rules, channel integrations, and fallback behavior to match your brand." },
+  { n: "03", title: "Pilot deployment",     body: "Agent launches on one channel first — we monitor conversations, tune responses, and measure deflection rates." },
+  { n: "04", title: "Full rollout",         body: "Once performance is validated, we expand across all channels and hand you a fully documented system." },
 ];
 
 const formFields = [
@@ -73,17 +73,17 @@ export default function AiCustomerServiceLandingPage() {
           <div>
             <p className="eyebrow">{pageName("/landing/ai-customer-service", "AI Customer Service Program")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-              Answer Every Customer Question Instantly —{" "}
-              <span className="text-brand-600">24/7, Across Chat and Voice.</span>
+              Answer every customer question instantly —{" "}
+              <span className="text-brand-600">24/7, across chat and voice.</span>
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-ink-600">
               We deploy AI customer service agents that handle inbound questions, resolve tier-1
-              issues, and escalate seamlessly — so your team focuses on complex problems, not
+              issues, and hand off smoothly — so your team focuses on complex problems, not
               the same questions they answered yesterday.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#audit" className="btn-primary px-8 py-4 text-base">
-                Get Your Free Assessment <ArrowRight className="h-5 w-5" />
+                Get your free assessment <ArrowRight className="h-5 w-5" />
               </a>
               <Link href="/ai-solutions" className="btn-ghost px-8 py-4 text-base">
                 See AI solutions
@@ -134,7 +134,7 @@ export default function AiCustomerServiceLandingPage() {
             <div>
               <AlertTriangle className="h-10 w-10 text-brand-400" />
               <h2 className="mt-6 text-3xl !text-cream sm:text-4xl">
-                Every Hour a Customer Waits Is a Chance They Leave.
+                Every hour a customer waits is a chance they leave.
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-ink-300">
                 Customers expect answers in seconds — not hours. When they don&apos;t get them,
@@ -163,7 +163,7 @@ export default function AiCustomerServiceLandingPage() {
         <div className="grid items-start gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow">The Solution</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">AI Agents Trained On Your Business, Deployed On Every Channel.</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">AI agents trained on your business, deployed on every channel.</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               We build AI customer service agents trained on your documentation, policies, and
               past support history — then deploy them across every channel your customers use.
@@ -192,7 +192,7 @@ export default function AiCustomerServiceLandingPage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="eyebrow">What You Get</p>
-              <h2 className="mt-4 text-3xl sm:text-4xl">Results, Not Features</h2>
+              <h2 className="mt-4 text-3xl sm:text-4xl">Results, not features</h2>
             </div>
             <p className="hidden max-w-sm text-right text-ink-600 lg:block">
               Measured in response time, ticket deflection, CSAT scores, and support cost per ticket.
@@ -215,7 +215,7 @@ export default function AiCustomerServiceLandingPage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">How It Works</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">From Audit to Live in Weeks</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">From audit to live in weeks</h2>
           </div>
           <p className="hidden max-w-sm text-right text-ink-600 lg:block">
             Most clients have their AI support agent live on a primary channel within 3–4 weeks.
@@ -230,7 +230,7 @@ export default function AiCustomerServiceLandingPage() {
           <div>
             <p className="eyebrow !text-brand-300">Why Redcloud</p>
             <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">
-              We Build Support Systems That Actually Deflect — Not Just Demo Well
+              We build support systems that actually deflect — not just demo well
             </h2>
             <blockquote className="mt-10 border-l-4 border-brand-500 pl-6">
               <p className="text-xl italic leading-relaxed text-cream">
@@ -262,7 +262,7 @@ export default function AiCustomerServiceLandingPage() {
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 lg:items-start">
           <div>
             <p className="eyebrow">Free Assessment</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Get Your Free Customer Service AI Assessment</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Get your free customer service AI assessment</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               We&apos;ll analyze your current support volume, identify your highest-deflection
               opportunities, and show you exactly what an AI agent would handle — and what it
@@ -295,7 +295,7 @@ export default function AiCustomerServiceLandingPage() {
           </div>
 
           <div className="rounded-2xl border border-ink-200 bg-white p-10 shadow-lift lg:sticky lg:top-8">
-            <h3 className="text-2xl font-semibold text-ink-900">Get Your Free Assessment</h3>
+            <h3 className="text-2xl font-semibold text-ink-900">Get your free assessment</h3>
             <p className="mt-1 text-sm text-ink-500">We respond within 1 business day.</p>
             <div className="mt-6">
               <LeadForm

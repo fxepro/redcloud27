@@ -31,17 +31,17 @@ const workflows = [
 ];
 
 const benefits = [
-  { icon: Repeat,      title: "Eliminate Manual Work",  body: "Every task that runs on rules — routing, updating, notifying, syncing — gets automated end to end." },
-  { icon: Shield,      title: "Zero Human Error",       body: "Automated processes don't mistype, forget steps, or skip fields. Consistent, every time." },
-  { icon: DollarSign,  title: "Reduce Operating Costs", body: "Redeploy staff from repetitive tasks to high-value work. Do more without growing headcount." },
-  { icon: TrendingUp,  title: "Faster Operations",      body: "Processes that took days complete in minutes. Customers onboarded faster, deals closed sooner." },
+  { icon: Repeat,      title: "Eliminate manual work",  body: "Every task that runs on rules — routing, updating, notifying, syncing — gets automated end to end." },
+  { icon: Shield,      title: "Zero human error",       body: "Automated processes don't mistype, forget steps, or skip fields. Consistent, every time." },
+  { icon: DollarSign,  title: "Reduce operating costs", body: "Redeploy staff from repetitive tasks to high-value work. Do more without growing headcount." },
+  { icon: TrendingUp,  title: "Faster operations",      body: "Processes that took days complete in minutes. Customers onboarded faster, deals closed sooner." },
 ];
 
 const steps = [
-  { n: "01", title: "Process Mapping",      body: "We document your current manual workflows, identify automation candidates, and rank by time savings and ROI." },
-  { n: "02", title: "Integration Design",   body: "We design the automation logic and map integrations across your existing tools — CRM, email, ERP, and more." },
-  { n: "03", title: "Build & Test",         body: "Automations are built, tested with real data, and validated before any live traffic runs through them." },
-  { n: "04", title: "Deploy & Monitor",     body: "Go live with monitoring and alerting in place. We optimize and expand as new workflows are identified." },
+  { n: "01", title: "Process mapping",      body: "We document your current manual workflows, identify automation candidates, and rank by time savings and ROI." },
+  { n: "02", title: "Integration design",   body: "We design the automation logic and map integrations across your existing tools — CRM, email, ERP, and more." },
+  { n: "03", title: "Build & test",         body: "Automations are built, tested with real data, and validated before any live traffic runs through them." },
+  { n: "04", title: "Deploy & monitor",     body: "Go live with monitoring and alerting in place. We improve and expand as new workflows are identified." },
 ];
 
 const integrations = [
@@ -81,8 +81,8 @@ export default function AutomationLandingPage() {
           <div>
             <p className="eyebrow">{pageName("/landing/automation", "Business Automation Program")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-              Eliminate Repetitive Work Across Your Entire{" "}
-              <span className="text-brand-600">Business.</span>
+              Eliminate repetitive work across your entire{" "}
+              <span className="text-brand-600">business.</span>
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-ink-600">
               We automate the manual, rule-based processes that eat your team&apos;s time — form
@@ -91,7 +91,7 @@ export default function AutomationLandingPage() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#audit" className="btn-primary px-8 py-4 text-base">
-                Get Your Free Process Audit <ArrowRight className="h-5 w-5" />
+                Get your free process audit <ArrowRight className="h-5 w-5" />
               </a>
               <Link href="/services/custom-software-development" className="btn-ghost px-8 py-4 text-base">
                 See our work
@@ -142,7 +142,7 @@ export default function AutomationLandingPage() {
             <div>
               <AlertTriangle className="h-10 w-10 text-brand-400" />
               <h2 className="mt-6 text-3xl !text-cream sm:text-4xl">
-                Your Team Is Doing Work a System Should Be Doing.
+                Your team is doing work a system should be doing.
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-ink-300">
                 Every hour your team spends copying data, chasing approvals, and building the
@@ -171,7 +171,7 @@ export default function AutomationLandingPage() {
         <div className="grid items-start gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow">The Solution</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Automate the Process. Keep the People for What Matters.</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Automate the process. Keep the people for what matters.</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               We map your existing workflows, identify every manual step that runs on rules, and
               replace it with automation that connects your existing tools — no rip and replace,
@@ -207,7 +207,7 @@ export default function AutomationLandingPage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="eyebrow">What You Get</p>
-              <h2 className="mt-4 text-3xl sm:text-4xl">Results, Not Features</h2>
+              <h2 className="mt-4 text-3xl sm:text-4xl">Results, not features</h2>
             </div>
             <p className="hidden max-w-sm text-right text-ink-600 lg:block">
               Measured in hours saved, errors eliminated, and operational costs reduced per month.
@@ -230,7 +230,7 @@ export default function AutomationLandingPage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">How It Works</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">From Process Map to Fully Automated</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">From process map to fully automated</h2>
           </div>
           <p className="hidden max-w-sm text-right text-ink-600 lg:block">
             Most clients have their first workflow automated and live within 2–3 weeks.
@@ -245,7 +245,7 @@ export default function AutomationLandingPage() {
           <div>
             <p className="eyebrow !text-brand-300">Why Redcloud</p>
             <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">
-              We Build Automation That Runs in Production — Not Just in Demos
+              We build automation that runs in production — not just in demos
             </h2>
             <blockquote className="mt-10 border-l-4 border-brand-500 pl-6">
               <p className="text-xl italic leading-relaxed text-cream">
@@ -256,11 +256,10 @@ export default function AutomationLandingPage() {
               <p className="mt-3 text-sm text-ink-400">— Redcloud Business Automation Program</p>
             </blockquote>
           </div>
-          <div className="grid gap-5 sm:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2">
             {[
               { value: "20+",    label: "Years building enterprise integrations" },
               { value: "2–3wk",  label: "Average time from audit to first automation live" },
-              { value: "250+",   label: "Active client installations across 12 industries" },
             ].map((s) => (
               <div key={s.label} className="rounded-2xl border border-accent-800 bg-accent-900 p-8 text-center">
                 <p className="font-display text-5xl font-bold text-brand-400">{s.value}</p>
@@ -278,7 +277,7 @@ export default function AutomationLandingPage() {
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 lg:items-start">
           <div>
             <p className="eyebrow">Free Assessment</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Get Your Free Process Automation Audit</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Get your free process automation audit</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               We&apos;ll map your most time-consuming manual processes, calculate the hours and
               cost they represent, and show you exactly what automation would look like — and
@@ -315,7 +314,7 @@ export default function AutomationLandingPage() {
           </div>
 
           <div className="rounded-2xl border border-ink-200 bg-white p-10 shadow-lift lg:sticky lg:top-8">
-            <h3 className="text-2xl font-semibold text-ink-900">Get Your Free Audit</h3>
+            <h3 className="text-2xl font-semibold text-ink-900">Get your free audit</h3>
             <p className="mt-1 text-sm text-ink-500">We respond within 1 business day.</p>
             <div className="mt-6">
               <LeadForm

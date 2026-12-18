@@ -25,27 +25,27 @@ export const metadata: Metadata = {
 const capabilities = [
   {
     icon: Phone,
-    title: "Answer Every Call",
+    title: "Answer every call",
     body: "Your AI receptionist picks up on the first ring — at 2am on a Sunday or during your busiest hour. Every caller gets a response.",
   },
   {
     icon: ArrowRight,
-    title: "Route Intelligently",
+    title: "Route intelligently",
     body: "The AI asks the right questions and routes calls to the right person, department, or voicemail — instantly and accurately.",
   },
   {
     icon: CalendarCheck,
-    title: "Schedule Appointments",
+    title: "Schedule appointments",
     body: "Callers book directly into your calendar. No back-and-forth. No double bookings. No phone tag.",
   },
   {
     icon: Mic,
-    title: "Collect Information",
+    title: "Collect information",
     body: "Gather caller name, contact info, reason for calling, and any other data you need — before a human ever gets involved.",
   },
   {
     icon: TrendingUp,
-    title: "Qualify Leads",
+    title: "Qualify leads",
     body: "Ask your qualification questions automatically. Hot leads get flagged and fast-tracked. Tire-kickers are handled efficiently.",
   },
   {
@@ -65,10 +65,10 @@ const problems = [
 ];
 
 const steps = [
-  { n: "01", title: "Voice Design",         body: "We map your call flows — how calls should be answered, routed, and what information to collect for your business." },
+  { n: "01", title: "Voice design",         body: "We map your call flows — how calls should be answered, routed, and what information to collect for your business." },
   { n: "02", title: "AI Configuration",     body: "We build and train your voice agent on your business, your FAQs, your services, and your brand voice." },
   { n: "03", title: "Integration",          body: "We connect to your phone system, calendar, and CRM. Works with your existing number — no migration required." },
-  { n: "04", title: "Live & Learning",      body: "Your AI agent goes live. It improves with every call and we monitor quality to keep responses accurate." },
+  { n: "04", title: "Live & learning",      body: "Your AI agent goes live. It improves with every call and we monitor quality to keep responses accurate." },
 ];
 
 const industries = [
@@ -115,8 +115,8 @@ export default function AIVoicePage() {
           <div>
             <p className="eyebrow">{pageName("/landing/ai-voice", "AI Voice Agents")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-              Never Miss A Lead{" "}
-              <span className="text-brand-600">Again.</span>
+              Never miss a lead{" "}
+              <span className="text-brand-600">again.</span>
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-ink-600">
               An AI receptionist that answers every call, routes customers, schedules
@@ -125,7 +125,7 @@ export default function AIVoicePage() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#consult" className="btn-primary px-8 py-4 text-base">
-                Schedule a Free Consultation <ArrowRight className="h-5 w-5" />
+                Schedule a free consultation <ArrowRight className="h-5 w-5" />
               </a>
               <Link href="/services" className="btn-ghost px-8 py-4 text-base">
                 See our AI services
@@ -176,11 +176,11 @@ export default function AIVoicePage() {
             <div>
               <AlertTriangle className="h-10 w-10 text-brand-400" />
               <h2 className="mt-6 text-3xl !text-cream sm:text-4xl">
-                Every Unanswered Call Is a Lead Walking to Your Competitor
+                Every unanswered call is a lead walking to your competitor
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-ink-300">
-                Studies show that 85% of callers who can&apos;t reach a business on the first
-                try will not call back. They move on — usually to whoever is listed next in
+                Many callers who can&apos;t reach a business on the first try don&apos;t
+                call back. They move on — usually to whoever is listed next in
                 search results.
               </p>
               <p className="mt-4 leading-relaxed text-ink-400">
@@ -206,7 +206,7 @@ export default function AIVoicePage() {
         <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow">The Solution</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">An AI Receptionist That Never Calls in Sick</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">An AI receptionist that never calls in sick</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               We deploy a custom AI voice agent trained on your business — your services,
               your FAQs, your call flows. It speaks naturally, handles common requests,
@@ -235,7 +235,7 @@ export default function AIVoicePage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="eyebrow">Full Capabilities</p>
-              <h2 className="mt-4 text-3xl sm:text-4xl">Six Things Your AI Receptionist Does</h2>
+              <h2 className="mt-4 text-3xl sm:text-4xl">Six things your AI receptionist does</h2>
             </div>
             <p className="hidden max-w-sm text-right text-ink-600 lg:block">
               Handles the repetitive work so your team can focus on high-value conversations.
@@ -258,7 +258,7 @@ export default function AIVoicePage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">How It Works</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Four Steps to a Live AI Receptionist</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Four steps to a live AI receptionist</h2>
           </div>
           <p className="hidden max-w-sm text-right text-ink-600 lg:block">
             Most deployments go live within 2–3 weeks.
@@ -274,21 +274,13 @@ export default function AIVoicePage() {
             <div>
               <p className="eyebrow !text-brand-300">Industries We Serve</p>
               <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">
-                Built for Every Business That Runs on Inbound Calls
+                Built for every business that runs on inbound calls
               </h2>
-              <blockquote className="mt-8 border-l-4 border-brand-500 pl-6">
-                <p className="text-lg italic leading-relaxed text-cream">
-                  &ldquo;85% of callers who can&apos;t reach a business on the first try
-                  will not call back.&rdquo;
-                </p>
-                <p className="mt-2 text-sm text-ink-400">— Industry research</p>
-              </blockquote>
             </div>
-            <div className="grid grid-cols-3 gap-5">
+            <div className="grid grid-cols-2 gap-5">
               {[
                 { value: "24/7",  label: "Availability" },
                 { value: "< 1s",  label: "Answer time" },
-                { value: "85%",   label: "Callers won't call back if missed" },
               ].map((s) => (
                 <div key={s.label} className="rounded-2xl border border-ink-800 bg-ink-900 p-6 text-center">
                   <p className="font-display text-4xl font-bold text-brand-400">{s.value}</p>
@@ -322,7 +314,7 @@ export default function AIVoicePage() {
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 lg:items-start">
           <div>
             <p className="eyebrow">Free Consultation</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Stop Losing Leads to Voicemail</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Stop losing leads to voicemail</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               Tell us about your call volume and business, and we&apos;ll show you exactly how
               an AI voice agent would work for your specific situation. Free consultation,
@@ -356,7 +348,7 @@ export default function AIVoicePage() {
           </div>
 
           <div className="rounded-2xl border border-ink-200 bg-white p-10 shadow-lift lg:sticky lg:top-8">
-            <h3 className="text-2xl font-semibold text-ink-900">Never Miss Another Call</h3>
+            <h3 className="text-2xl font-semibold text-ink-900">Never miss another call</h3>
             <p className="mt-1 text-sm text-ink-500">We respond within 1 business day.</p>
             <div className="mt-6">
               <LeadForm

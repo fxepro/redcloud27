@@ -7,7 +7,7 @@ import { StepGrid } from "@/components/step-grid";
 import { pageName } from "@/lib/page-names";
 import { MatchingPlans } from "@/components/matching-plans";
 export const metadata: Metadata = {
-  title: pageName("/landing/performance", "Performance Optimization Program"),
+  title: pageName("/landing/performance", "Faster website and applications"),
   description:
     "Slow applications cost you users, revenue, and search rankings. We diagnose and fix performance problems across your entire stack.",
 };
@@ -23,25 +23,25 @@ const problems = [
 
 const optimizations = [
   { name: "Core Web Vitals & SEO",       desc: "Achieve 90+ Lighthouse scores. Fix LCP, CLS, and FID to recover rankings and stop losing organic traffic." },
-  { name: "Database Query Optimization", desc: "Index analysis, query rewrites, and caching strategies that reduce response times from seconds to milliseconds." },
-  { name: "API & Backend Performance",   desc: "Profile and optimize your API layer — eliminate bottlenecks, add caching, and prepare for 10x traffic spikes." },
+  { name: "Faster database queries", desc: "Index analysis, query rewrites, and caching strategies that reduce response times from seconds to milliseconds." },
+  { name: "API & Backend Performance",   desc: "Find and fix what slows your API — eliminate bottlenecks, add caching, and prepare for 10x traffic spikes." },
   { name: "Image & Asset Delivery",      desc: "Modern formats, lazy loading, and CDN configuration that shave seconds off initial load — especially on mobile." },
   { name: "Infrastructure Right-Sizing", desc: "Match your server and cloud resources to actual load — stop overpaying for capacity you don't use." },
   { name: "Load Testing & Capacity",     desc: "Simulate traffic spikes before they happen in production and find the breaking points before your users do." },
 ];
 
 const benefits = [
-  { icon: Gauge,       title: "Faster at Every Layer",  body: "Frontend, backend, database, and infrastructure — we optimize the full stack, not just the surface." },
-  { icon: TrendingUp,  title: "Higher Rankings",        body: "Google uses Core Web Vitals as a ranking signal. Faster apps rank higher and get more organic traffic." },
-  { icon: DollarSign,  title: "Lower Infrastructure Cost", body: "Efficient code needs less compute. Performance optimization often pays for itself in reduced server bills." },
-  { icon: Shield,      title: "More Reliable Under Load", body: "Optimized systems handle traffic spikes without degrading. No more 3am alerts when you hit the news." },
+  { icon: Gauge,       title: "Faster at every layer",  body: "Frontend, backend, database, and infrastructure — we speed up every layer, not just the surface." },
+  { icon: TrendingUp,  title: "Higher rankings",        body: "Google uses Core Web Vitals as a ranking signal. Faster apps rank higher and get more organic traffic." },
+  { icon: DollarSign,  title: "Lower infrastructure cost", body: "Efficient code needs less compute. Speeding things up often pays for itself in reduced server bills." },
+  { icon: Shield,      title: "More reliable under load", body: "Faster systems handle traffic spikes without degrading. No more 3am alerts when you hit the news." },
 ];
 
 const steps = [
-  { n: "01", title: "Performance Audit",    body: "We run a full-stack diagnostic — frontend, backend, database, and infrastructure — and produce a prioritized fix list with expected impact." },
-  { n: "02", title: "Fix Roadmap",          body: "Findings organized by effort and impact. Quick wins identified for immediate deployment while larger optimizations are scoped." },
-  { n: "03", title: "Implementation",       body: "We execute the fixes — query rewrites, caching layers, CDN config, asset optimization, and code-level improvements." },
-  { n: "04", title: "Validate & Monitor",   body: "Before/after benchmarks documented. Monitoring in place to catch regressions and track improvements over time." },
+  { n: "01", title: "Performance audit",    body: "We run a full-stack diagnostic — frontend, backend, database, and infrastructure — and produce a prioritized fix list with expected impact." },
+  { n: "02", title: "Fix Roadmap",          body: "Findings organized by effort and impact. Quick wins identified for immediate deployment while larger fixes are planned." },
+  { n: "03", title: "Implementation",       body: "We execute the fixes — query rewrites, caching layers, CDN config, smaller images and files, and code-level improvements." },
+  { n: "04", title: "Validate & monitor",   body: "Before/after benchmarks documented. Monitoring in place to catch regressions and track improvements over time." },
 ];
 
 const formFields = [
@@ -66,10 +66,10 @@ export default function PerformanceLandingPage() {
         <div className="container relative grid items-center gap-16 py-28 lg:grid-cols-2 lg:gap-20 lg:py-36">
           {/* Left */}
           <div>
-            <p className="eyebrow">{pageName("/landing/performance", "Performance Optimization Program")}</p>
+            <p className="eyebrow">{pageName("/landing/performance", "Faster website and applications")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-              Every Second Your App Is Slow,{" "}
-              <span className="text-brand-600">You&apos;re Losing Users and Revenue.</span>
+              Every second your app is slow,{" "}
+              <span className="text-brand-600">you&apos;re losing users and revenue.</span>
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-ink-600">
               We diagnose and fix performance problems across your entire stack — frontend, API,
@@ -78,7 +78,7 @@ export default function PerformanceLandingPage() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#audit" className="btn-primary px-8 py-4 text-base">
-                Get Your Free Performance Audit <ArrowRight className="h-5 w-5" />
+                Get your free performance audit <ArrowRight className="h-5 w-5" />
               </a>
               <Link href="/services/technical-consulting" className="btn-ghost px-8 py-4 text-base">
                 See our work
@@ -129,7 +129,7 @@ export default function PerformanceLandingPage() {
             <div>
               <AlertTriangle className="h-10 w-10 text-brand-400" />
               <h2 className="mt-6 text-3xl !text-cream sm:text-4xl">
-                Slow Applications Don&apos;t Just Frustrate Users — They Cost You Money.
+                Slow applications don&apos;t just frustrate users — they cost you money.
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-ink-300">
                 Amazon found that every 100ms of latency costs 1% in revenue. Google drops pages
@@ -158,7 +158,7 @@ export default function PerformanceLandingPage() {
         <div className="grid items-start gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow">The Solution</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Full-Stack Performance — Diagnosed, Fixed, Monitored.</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Full-Stack performance — diagnosed, fixed, monitored.</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               We start with a comprehensive performance audit across every layer of your
               stack — then execute fixes in priority order, from quick wins to deep architectural
@@ -187,7 +187,7 @@ export default function PerformanceLandingPage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="eyebrow">What You Get</p>
-              <h2 className="mt-4 text-3xl sm:text-4xl">Results, Not Features</h2>
+              <h2 className="mt-4 text-3xl sm:text-4xl">Results, not features</h2>
             </div>
             <p className="hidden max-w-sm text-right text-ink-600 lg:block">
               Measured in load time, Lighthouse score, bounce rate, infrastructure cost, and uptime.
@@ -210,7 +210,7 @@ export default function PerformanceLandingPage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">How It Works</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Audit. Fix. Validate. Monitor.</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Audit. fix. Validate. monitor.</h2>
           </div>
           <p className="hidden max-w-sm text-right text-ink-600 lg:block">
             Most clients see measurable performance improvements within the first sprint.
@@ -225,22 +225,22 @@ export default function PerformanceLandingPage() {
           <div>
             <p className="eyebrow !text-brand-300">Why Redcloud</p>
             <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">
-              We Fix the Whole Stack — Not Just What&apos;s Easy to Measure
+              We fix the whole stack — not just what&apos;s easy to measure
             </h2>
             <blockquote className="mt-10 border-l-4 border-brand-500 pl-6">
               <p className="text-xl italic leading-relaxed text-cream">
                 &ldquo;Every 100ms of latency costs 1% in revenue. We&apos;ve seen clients recover
-                significant organic traffic and conversion rate within weeks of an optimization
+                significant organic traffic and conversion rate within weeks of a speed-up
                 sprint.&rdquo;
               </p>
-              <p className="mt-3 text-sm text-ink-400">— Redcloud Performance Optimization Program</p>
+              <p className="mt-3 text-sm text-ink-400">— Redcloud</p>
             </blockquote>
           </div>
           <div className="grid gap-5 sm:grid-cols-3">
             {[
               { value: "90+",    label: "Target Lighthouse score for every engagement" },
               { value: "100ms",  label: "Latency reduction = 1% revenue gain (Amazon research)" },
-              { value: "20+",    label: "Years optimizing applications across every stack" },
+              { value: "20+",    label: "Years speeding up applications on every kind of system" },
             ].map((s) => (
               <div key={s.label} className="rounded-2xl border border-accent-800 bg-accent-900 p-8 text-center">
                 <p className="font-display text-5xl font-bold text-brand-400">{s.value}</p>
@@ -258,7 +258,7 @@ export default function PerformanceLandingPage() {
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 lg:items-start">
           <div>
             <p className="eyebrow">Free Assessment</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Get Your Free Performance Audit</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Get your free performance audit</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               We&apos;ll run a full diagnostic across your stack and deliver a prioritized list
               of performance fixes — with expected impact and effort estimates for each.
@@ -267,7 +267,7 @@ export default function PerformanceLandingPage() {
               {[
                 "Full Lighthouse and Core Web Vitals report",
                 "Backend and database query profiling",
-                "Infrastructure utilization analysis",
+                "How much of your servers you actually use",
                 "Prioritized fix list with effort and impact estimates",
                 "No obligation. No pressure.",
               ].map((item) => (
@@ -278,11 +278,11 @@ export default function PerformanceLandingPage() {
               ))}
             </ul>
             <div className="mt-10 rounded-xl border border-ink-200 bg-sand-100 p-6">
-              <p className="text-sm font-semibold text-ink-900">Need more than optimization?</p>
+              <p className="text-sm font-semibold text-ink-900">Need more than a speed-up?</p>
               <p className="mt-1 text-sm text-ink-600">
                 If your application is fundamentally outdated, see the{" "}
                 <Link href="/landing/legacy" className="text-brand-700 underline">
-                  Legacy Modernization Program
+                  Replace outdated systems without disruption
                 </Link>{" "}
                 instead.
               </p>
@@ -290,7 +290,7 @@ export default function PerformanceLandingPage() {
           </div>
 
           <div className="rounded-2xl border border-ink-200 bg-white p-10 shadow-lift lg:sticky lg:top-8">
-            <h3 className="text-2xl font-semibold text-ink-900">Get Your Free Audit</h3>
+            <h3 className="text-2xl font-semibold text-ink-900">Get your free audit</h3>
             <p className="mt-1 text-sm text-ink-500">We respond within 1 business day.</p>
             <div className="mt-6">
               <LeadForm

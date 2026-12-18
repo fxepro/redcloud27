@@ -36,32 +36,32 @@ const dataSources = [
 const benefits = [
   {
     icon: MessageSquare,
-    title: "Ask In Plain English",
+    title: "Ask in plain English",
     body: "No SQL. No spreadsheets. Ask 'Which product line has the highest margin?' and get the answer in seconds.",
   },
   {
     icon: Database,
-    title: "All Systems Connected",
+    title: "All systems connected",
     body: "CRM, ERP, accounting, inventory, and marketing data unified in one place — so answers reflect your full business, not one silo.",
   },
   {
     icon: Zap,
-    title: "Instant Answers",
+    title: "Instant answers",
     body: "Stop waiting for your analyst to run a report. Get the answer in the meeting, not three days after.",
   },
   {
     icon: BarChart3,
-    title: "Executive Dashboards",
+    title: "Executive dashboards",
     body: "Live dashboards showing the KPIs that matter — revenue, margin, pipeline, churn, inventory — always current.",
   },
   {
     icon: RefreshCw,
-    title: "Automated Reporting",
+    title: "Automated reporting",
     body: "Weekly and monthly reports generated and distributed automatically — no manual assembly, no formatting work.",
   },
   {
     icon: Eye,
-    title: "Anomaly Detection",
+    title: "Anomaly detection",
     body: "The AI flags unusual patterns — a sudden drop in orders, a spike in support tickets, an inventory shortfall — before they become crises.",
   },
 ];
@@ -85,8 +85,8 @@ const exampleQueries = [
 ];
 
 const steps = [
-  { n: "01", title: "Data Audit",         body: "We inventory all your data systems, identify the key metrics your business needs to run, and map the connections." },
-  { n: "02", title: "Integration Build",  body: "We connect your systems — CRM, ERP, accounting, and more — into a unified data layer the AI can query in real time." },
+  { n: "01", title: "Data audit",         body: "We inventory all your data systems, identify the key metrics your business needs to run, and map the connections." },
+  { n: "02", title: "Integration build",  body: "We connect your systems — CRM, ERP, accounting, and more — into a unified data layer the AI can query in real time." },
   { n: "03", title: "AI Configuration",   body: "We configure your AI operations center with your KPIs, dashboards, alert thresholds, and reporting cadence." },
   { n: "04", title: "Go Live",            body: "Your team starts asking questions and gets answers. Dashboards populate. Reports go out automatically." },
 ];
@@ -110,17 +110,17 @@ export default function AIOperationsPage() {
           <div>
             <p className="eyebrow">{pageName("/landing/ai-operations", "AI Operations Center")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-              Ask Your Business{" "}
-              <span className="text-accent-700">Any Question.</span>
+              Ask your business{" "}
+              <span className="text-accent-700">any question.</span>
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-ink-600">
               Connect your CRM, ERP, accounting, inventory, and marketing systems into one
-              AI-powered operations center. Ask any question about your business in plain
+              An operations center that answers for you. Ask any question about your business in plain
               English — and get the answer in seconds, not days.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#consult" className="btn-primary px-8 py-4 text-base">
-                Schedule a Free Consultation <ArrowRight className="h-5 w-5" />
+                Schedule a free consultation <ArrowRight className="h-5 w-5" />
               </a>
               <Link href="/services" className="btn-ghost px-8 py-4 text-base">
                 See our AI services
@@ -171,7 +171,7 @@ export default function AIOperationsPage() {
             <div>
               <AlertTriangle className="h-10 w-10 text-accent-300" />
               <h2 className="mt-6 text-3xl !text-cream sm:text-4xl">
-                You Have More Data Than Ever — And Less Clarity
+                You have more data than ever — and less clarity
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-accent-200">
                 Most businesses run on 5–10 systems that don&apos;t talk to each other. The
@@ -201,7 +201,7 @@ export default function AIOperationsPage() {
         <div className="grid items-start gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow">What It Looks Like</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Questions Your Business Should Be Able to Answer Instantly</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Questions your business should be able to answer instantly</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               These are real questions that most business owners can&apos;t answer quickly because
               the data lives in too many places. An AI operations center makes every one of
@@ -241,7 +241,7 @@ export default function AIOperationsPage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="eyebrow">What You Gain</p>
-              <h2 className="mt-4 text-3xl sm:text-4xl">Six Capabilities That Change How You Run the Business</h2>
+              <h2 className="mt-4 text-3xl sm:text-4xl">Six capabilities that change how you run the business</h2>
             </div>
             <p className="hidden max-w-sm text-right text-ink-600 lg:block">
               Real-time intelligence — not end-of-month surprises.
@@ -264,7 +264,7 @@ export default function AIOperationsPage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">How It Works</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Four Steps to a Live Operations Center</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Four steps to a live operations center</h2>
           </div>
           <p className="hidden max-w-sm text-right text-ink-600 lg:block">
             Connected and operational in 3–6 weeks depending on data complexity.
@@ -279,7 +279,7 @@ export default function AIOperationsPage() {
           <div>
             <p className="eyebrow !text-accent-300">Why Redcloud</p>
             <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">
-              Built for Leaders Who Need Answers, Not More Dashboards
+              Built for leaders who need answers, not more dashboards
             </h2>
             <blockquote className="mt-10 border-l-4 border-accent-400 pl-6">
               <p className="text-xl italic leading-relaxed text-cream">
@@ -312,7 +312,7 @@ export default function AIOperationsPage() {
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 lg:items-start">
           <div>
             <p className="eyebrow">Free Consultation</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Get Answers From Your Data — Starting This Month</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Get answers from your data — starting this month</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               Tell us what systems you run and what questions you can&apos;t currently answer
               fast enough. We&apos;ll show you what an AI operations center would look like
@@ -346,7 +346,7 @@ export default function AIOperationsPage() {
           </div>
 
           <div className="rounded-2xl border border-ink-200 bg-white p-10 shadow-lift lg:sticky lg:top-8">
-            <h3 className="text-2xl font-semibold text-ink-900">Schedule a Free Consultation</h3>
+            <h3 className="text-2xl font-semibold text-ink-900">Schedule a free consultation</h3>
             <p className="mt-1 text-sm text-ink-500">We respond within 1 business day.</p>
             <div className="mt-6">
               <LeadForm

@@ -19,16 +19,16 @@ import { MatchingPlans } from "@/components/matching-plans";
 export const metadata: Metadata = {
   title: pageName("/landing/ai-content", "AI Content & Marketing Factory"),
   description:
-    "Generate blog posts, newsletters, social media, and more at scale. AI-powered content creation with a Research → Draft → Review → Publish workflow — largely automated.",
+    "Generate blog posts, newsletters, social media, and more at scale. Content written for you with a Research → Draft → Review → Publish workflow — largely automated.",
 };
 
 const contentTypes = [
-  { icon: PenTool,    title: "Blog Posts",            body: "SEO-optimized long-form articles researched, drafted, and formatted — ready for your editor's final pass." },
+  { icon: PenTool,    title: "Blog posts",            body: "Search-friendly long-form articles researched, drafted, and formatted — ready for your editor's final pass." },
   { icon: Mail,       title: "Newsletters",           body: "Weekly or monthly email newsletters curated and written from your latest content, news, and offers." },
-  { icon: Share2,     title: "Social Media",          body: "Platform-specific posts for LinkedIn, Instagram, X, and Facebook — with copy, hooks, and hashtags." },
-  { icon: FileText,   title: "Product Descriptions",  body: "Compelling, benefit-led product and service descriptions at any volume — consistent tone, zero writer's block." },
-  { icon: Megaphone,  title: "Press Releases",        body: "Professionally formatted press releases for announcements, launches, and milestones — ready to distribute." },
-  { icon: TrendingUp, title: "Landing Pages",         body: "Conversion-focused landing page copy for campaigns, offers, and launches — built to the proven formula." },
+  { icon: Share2,     title: "Social media",          body: "Platform-specific posts for LinkedIn, Instagram, X, and Facebook — with copy, hooks, and hashtags." },
+  { icon: FileText,   title: "Product descriptions",  body: "Compelling, benefit-led product and service descriptions at any volume — consistent tone, zero writer's block." },
+  { icon: Megaphone,  title: "Press releases",        body: "Professionally formatted press releases for announcements, launches, and milestones — ready to distribute." },
+  { icon: TrendingUp, title: "Landing pages",         body: "Conversion-focused landing page copy for campaigns, offers, and launches — built to the proven formula." },
 ];
 
 const problems = [
@@ -60,10 +60,10 @@ const workflow = [
 ];
 
 const steps = [
-  { n: "01", title: "Content Audit",       body: "We review your existing content, brand voice, audience, and goals to establish the foundation for your content strategy." },
-  { n: "02", title: "System Build",        body: "We configure your AI content pipeline — research sources, tone of voice, templates, approval workflows, and distribution channels." },
-  { n: "03", title: "First Production Run", body: "We produce a full month of content across all formats. You review, approve, and see the system in action." },
-  { n: "04", title: "Ongoing Delivery",    body: "Content is produced continuously on your schedule. You spend minutes reviewing instead of hours writing." },
+  { n: "01", title: "Content audit",       body: "We review your existing content, brand voice, audience, and goals to establish the foundation for your content strategy." },
+  { n: "02", title: "System build",        body: "We configure your AI content pipeline — research sources, tone of voice, templates, approval workflows, and distribution channels." },
+  { n: "03", title: "First production run", body: "We produce a full month of content across all formats. You review, approve, and see the system in action." },
+  { n: "04", title: "Ongoing delivery",    body: "Content is produced continuously on your schedule. You spend minutes reviewing instead of hours writing." },
 ];
 
 const volumeComparison = [
@@ -93,17 +93,17 @@ export default function AIContentPage() {
           <div>
             <p className="eyebrow">{pageName("/landing/ai-content", "AI Content & Marketing Factory")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-              Publish More.{" "}
-              <span className="text-brand-600">Write Less.</span>
+              Publish more.{" "}
+              <span className="text-brand-600">Write less.</span>
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-ink-600">
               Blog posts, newsletters, social content, and landing pages — produced at scale
-              with an AI-powered workflow that handles the research, drafting, and
+              with a workflow that handles the research, drafting, and
               distribution while your team focuses on approvals and strategy.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#consult" className="btn-primary px-8 py-4 text-base">
-                Schedule a Free Consultation <ArrowRight className="h-5 w-5" />
+                Schedule a free consultation <ArrowRight className="h-5 w-5" />
               </a>
               <Link href="/services" className="btn-ghost px-8 py-4 text-base">
                 See our AI services
@@ -154,7 +154,7 @@ export default function AIContentPage() {
             <div>
               <AlertTriangle className="h-10 w-10 text-brand-400" />
               <h2 className="mt-6 text-3xl !text-cream sm:text-4xl">
-                Your Competitors Are Publishing. You&apos;re Still Drafting.
+                Your competitors are publishing. You&apos;re still drafting.
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-ink-300">
                 Content marketing is the highest-ROI channel for most B2B businesses —
@@ -162,9 +162,9 @@ export default function AIContentPage() {
                 know this and still struggle because the production burden is too high.
               </p>
               <p className="mt-4 leading-relaxed text-ink-400">
-                AI doesn&apos;t replace your voice or your expertise. It removes the 80% of
-                content work that is research, formatting, and repetitive drafting —
-                so your team spends time on the 20% that actually requires a human.
+                AI doesn&apos;t replace your voice or your expertise. It removes the
+                research, formatting, and repetitive drafting, so your team spends its time
+                on the part that actually needs a person.
               </p>
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -184,7 +184,7 @@ export default function AIContentPage() {
         <div className="grid items-start gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow">The Workflow</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Research → Draft → Review → Publish</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Research → draft → review → publish</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               Every piece of content moves through a structured pipeline. AI handles the
               time-intensive stages. Your team stays in control at the review gate — but
@@ -214,7 +214,7 @@ export default function AIContentPage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="eyebrow">What We Produce</p>
-              <h2 className="mt-4 text-3xl sm:text-4xl">Six Content Formats. One Integrated System.</h2>
+              <h2 className="mt-4 text-3xl sm:text-4xl">Six content formats. One integrated system.</h2>
             </div>
             <p className="hidden max-w-sm text-right text-ink-600 lg:block">
               All formats produced from the same brand voice — consistent across every channel.
@@ -237,7 +237,7 @@ export default function AIContentPage() {
         <div className="grid items-start gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow">The Numbers</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Manual vs. AI-Powered Production</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Doing it by hand vs. having it done for you</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               The difference isn&apos;t marginal — it&apos;s an order of magnitude. The same
               marketing budget produces 5–10x more content output with an AI pipeline
@@ -273,7 +273,7 @@ export default function AIContentPage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="eyebrow !text-brand-300">How It Works</p>
-              <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">Four Steps to a Running Content Machine</h2>
+              <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">Four steps to a running content machine</h2>
             </div>
             <p className="hidden max-w-sm text-right text-ink-400 lg:block">
               From audit to first published batch — typically 2–3 weeks.
@@ -290,7 +290,7 @@ export default function AIContentPage() {
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 lg:items-start">
           <div>
             <p className="eyebrow">Free Consultation</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Start Publishing at Scale This Month</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Start publishing at scale this month</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               Tell us what content you need and where your current process breaks down.
               We&apos;ll show you exactly what an AI content pipeline would look like for
@@ -324,7 +324,7 @@ export default function AIContentPage() {
           </div>
 
           <div className="rounded-2xl border border-ink-200 bg-white p-10 shadow-lift lg:sticky lg:top-8">
-            <h3 className="text-2xl font-semibold text-ink-900">Schedule a Free Consultation</h3>
+            <h3 className="text-2xl font-semibold text-ink-900">Schedule a free consultation</h3>
             <p className="mt-1 text-sm text-ink-500">We respond within 1 business day.</p>
             <div className="mt-6">
               <LeadForm

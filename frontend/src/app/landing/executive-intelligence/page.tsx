@@ -9,7 +9,7 @@ import { MatchingPlans } from "@/components/matching-plans";
 export const metadata: Metadata = {
   title: pageName("/landing/executive-intelligence", "Executive Intelligence Program"),
   description:
-    "AI-powered research and monitoring that delivers executive-grade intelligence daily — without an analyst on staff.",
+    "Research and monitoring that delivers executive-grade intelligence daily — without an analyst on staff.",
 };
 
 const problems = [
@@ -31,17 +31,17 @@ const monitors = [
 ];
 
 const benefits = [
-  { icon: Eye,        title: "See What's Coming",     body: "Know what competitors are doing, what the market is shifting toward, and what risks are building — before they hit you." },
-  { icon: Bell,       title: "Always On Monitoring",  body: "AI watches hundreds of sources 24/7 so you don't have to. Important signals surface immediately, not days later." },
-  { icon: TrendingUp, title: "Better Decisions",      body: "Executives make faster, more confident decisions when they have current intelligence — not gut feel and old reports." },
-  { icon: BarChart3,  title: "No Analyst Required",   body: "Get enterprise-grade research output without hiring a team of analysts. AI does the work; you get the insight." },
+  { icon: Eye,        title: "See what's coming",     body: "Know what competitors are doing, what the market is shifting toward, and what risks are building — before they hit you." },
+  { icon: Bell,       title: "Always on monitoring",  body: "AI watches hundreds of sources 24/7 so you don't have to. Important signals surface immediately, not days later." },
+  { icon: TrendingUp, title: "Better decisions",      body: "Executives make faster, more confident decisions when they have current intelligence — not gut feel and old reports." },
+  { icon: BarChart3,  title: "No analyst required",   body: "Get the research a large company would have, without hiring a team of analysts. AI does the work; you get the insight." },
 ];
 
 const steps = [
-  { n: "01", title: "Intelligence Scoping",  body: "We define what matters to you — competitors, markets, accounts, regulations — and configure the monitoring accordingly." },
-  { n: "02", title: "Source Configuration", body: "We connect the news feeds, databases, web sources, and internal data streams relevant to your industry and goals." },
-  { n: "03", title: "Briefing Design",       body: "We set up your daily executive briefing format — what's included, how it's structured, and where it's delivered." },
-  { n: "04", title: "Live & Refine",         body: "Monitoring goes live and we refine signal quality over the first 30 days — reducing noise, elevating what matters." },
+  { n: "01", title: "Intelligence scoping",  body: "We define what matters to you — competitors, markets, accounts, regulations — and configure the monitoring accordingly." },
+  { n: "02", title: "Source configuration", body: "We connect the news feeds, databases, web sources, and internal data streams relevant to your industry and goals." },
+  { n: "03", title: "Briefing design",       body: "We set up your daily executive briefing format — what's included, how it's structured, and where it's delivered." },
+  { n: "04", title: "Live & refine",         body: "Monitoring goes live and we refine signal quality over the first 30 days — reducing noise, elevating what matters." },
 ];
 
 const formFields = [
@@ -73,8 +73,8 @@ export default function ExecutiveIntelligenceLandingPage() {
           <div>
             <p className="eyebrow">{pageName("/landing/executive-intelligence", "Executive Intelligence Program")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-              Know What Your Competitors Are Doing Before{" "}
-              <span className="text-brand-600">They Do It to You.</span>
+              Know what your competitors are doing before{" "}
+              <span className="text-brand-600">they do it to you.</span>
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-ink-600">
               We deploy AI research and monitoring agents that track your competitors, markets,
@@ -83,7 +83,7 @@ export default function ExecutiveIntelligenceLandingPage() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#audit" className="btn-primary px-8 py-4 text-base">
-                Get Your Free Intelligence Audit <ArrowRight className="h-5 w-5" />
+                Get your free intelligence audit <ArrowRight className="h-5 w-5" />
               </a>
               <Link href="/ai-solutions" className="btn-ghost px-8 py-4 text-base">
                 See AI solutions
@@ -134,7 +134,7 @@ export default function ExecutiveIntelligenceLandingPage() {
             <div>
               <AlertTriangle className="h-10 w-10 text-brand-400" />
               <h2 className="mt-6 text-3xl !text-cream sm:text-4xl">
-                Your Competitors Have More Information Than You — And They&apos;re Using It.
+                Your competitors have more information than you — and they&apos;re using it.
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-ink-300">
                 Enterprise competitors employ teams of analysts to monitor the market, track
@@ -143,7 +143,7 @@ export default function ExecutiveIntelligenceLandingPage() {
               </p>
               <p className="mt-4 leading-relaxed text-ink-400">
                 AI changes this equation. For the first time, businesses of any size can have
-                enterprise-grade intelligence — without an analyst on the payroll.
+                research a large company would have — without an analyst on the payroll.
               </p>
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -163,7 +163,7 @@ export default function ExecutiveIntelligenceLandingPage() {
         <div className="grid items-start gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow">The Solution</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Your Own AI Intelligence Team. Delivered Every Morning.</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Your own AI intelligence team. Delivered every morning.</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               We configure AI agents that continuously monitor the sources, signals, and entities
               that matter to your business — then synthesize everything into a concise executive
@@ -193,7 +193,7 @@ export default function ExecutiveIntelligenceLandingPage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="eyebrow">What You Get</p>
-              <h2 className="mt-4 text-3xl sm:text-4xl">Results, Not Features</h2>
+              <h2 className="mt-4 text-3xl sm:text-4xl">Results, not features</h2>
             </div>
             <p className="hidden max-w-sm text-right text-ink-600 lg:block">
               Measured in decisions made faster, risks caught earlier, and competitive moves
@@ -217,7 +217,7 @@ export default function ExecutiveIntelligenceLandingPage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">How It Works</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Configured Once. Delivers Every Day.</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Configured once. Delivers every day.</h2>
           </div>
           <p className="hidden max-w-sm text-right text-ink-600 lg:block">
             Most clients receive their first AI briefing within 1–2 weeks of kickoff.
@@ -232,12 +232,12 @@ export default function ExecutiveIntelligenceLandingPage() {
           <div>
             <p className="eyebrow !text-brand-300">Why Redcloud</p>
             <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">
-              Enterprise Intelligence. Without the Enterprise Budget.
+              Enterprise intelligence. Without the enterprise budget.
             </h2>
             <blockquote className="mt-10 border-l-4 border-brand-500 pl-6">
               <p className="text-xl italic leading-relaxed text-cream">
                 &ldquo;The best executives don&apos;t react to the market — they anticipate it.
-                AI-powered intelligence is how you stop reacting and start leading.&rdquo;
+                Good intelligence is how you stop reacting and start leading.&rdquo;
               </p>
               <p className="mt-3 text-sm text-ink-400">— Redcloud Executive Intelligence Program</p>
             </blockquote>
@@ -264,7 +264,7 @@ export default function ExecutiveIntelligenceLandingPage() {
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 lg:items-start">
           <div>
             <p className="eyebrow">Free Assessment</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Get Your Free Intelligence Audit</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Get your free intelligence audit</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               We&apos;ll assess your current intelligence gaps — what you&apos;re missing on
               competitors, markets, and accounts — and show you exactly what an AI monitoring
@@ -297,7 +297,7 @@ export default function ExecutiveIntelligenceLandingPage() {
           </div>
 
           <div className="rounded-2xl border border-ink-200 bg-white p-10 shadow-lift lg:sticky lg:top-8">
-            <h3 className="text-2xl font-semibold text-ink-900">Get Your Free Audit</h3>
+            <h3 className="text-2xl font-semibold text-ink-900">Get your free audit</h3>
             <p className="mt-1 text-sm text-ink-500">We respond within 1 business day.</p>
             <div className="mt-6">
               <LeadForm

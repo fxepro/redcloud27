@@ -37,37 +37,37 @@ const continuousNeeds = [
 const supportServices = [
   {
     icon: Activity,
-    title: "Compliance Monitoring",
+    title: "Compliance monitoring",
     body: "Track the health of your compliance program.",
   },
   {
     icon: FileText,
-    title: "Documentation Maintenance",
+    title: "Documentation maintenance",
     body: "Keep policies and procedures current.",
   },
   {
     icon: CalendarCheck,
-    title: "Quarterly Compliance Reviews",
+    title: "Quarterly compliance reviews",
     body: "Review controls, risks, and improvement opportunities.",
   },
   {
     icon: ClipboardCheck,
-    title: "Audit Preparation",
+    title: "Audit preparation",
     body: "Support assessments, reviews, and certification efforts.",
   },
   {
     icon: Shield,
-    title: "Security Reviews",
+    title: "Security reviews",
     body: "Identify emerging risks and vulnerabilities.",
   },
   {
     icon: Bell,
-    title: "Regulatory Monitoring",
+    title: "Regulatory monitoring",
     body: "Stay informed about changing requirements.",
   },
   {
     icon: Building2,
-    title: "Vendor Risk Reviews",
+    title: "Vendor risk reviews",
     body: "Evaluate third-party security and compliance risks.",
   },
 ];
@@ -77,22 +77,22 @@ const frameworks = ["HIPAA", "SOC 2", "ISO 27001", "PCI DSS", "NIST", "CMMC"];
 const steps = [
   {
     n: "01",
-    title: "Program Baseline",
-    body: "We review your current compliance posture, frameworks, documentation, and operational controls.",
+    title: "Program baseline",
+    body: "We review your where your compliance stands today, the standards, documentation, and operational controls.",
   },
   {
     n: "02",
-    title: "Support Plan",
+    title: "Support plan",
     body: "We define ongoing activities — monitoring, reviews, documentation maintenance, and audit preparation.",
   },
   {
     n: "03",
-    title: "Continuous Execution",
+    title: "Continuous execution",
     body: "Regular reviews, updates, and risk assessments keep your program aligned with how the business operates.",
   },
   {
     n: "04",
-    title: "Improve & Adapt",
+    title: "Improve & adapt",
     body: "Findings and regulatory changes drive ongoing improvements — not one-time fixes before audits.",
   },
 ];
@@ -129,8 +129,8 @@ export default function OngoingComplianceSupportPage() {
           <div>
             <p className="eyebrow">{pageName("/landing/ongoing-compliance-support", "Ongoing Compliance Support")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-              Compliance Is Not A Project.{" "}
-              <span className="text-accent-700">It&apos;s A Continuous Program.</span>
+              Compliance is not a project.{" "}
+              <span className="text-accent-700">It&apos;s a continuous program.</span>
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-ink-600">
               Staying compliant is often harder than becoming compliant. Redcloud Systems provides
@@ -139,10 +139,10 @@ export default function OngoingComplianceSupportPage() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#consult" className="btn-primary px-8 py-4 text-base">
-                Schedule a Compliance Review <ArrowRight className="h-5 w-5" />
+                Schedule a compliance review <ArrowRight className="h-5 w-5" />
               </a>
               <Link href="/free-demo" className="btn-ghost px-8 py-4 text-base">
-                Request Ongoing Support Information
+                Request ongoing support information
               </Link>
             </div>
           </div>
@@ -151,7 +151,7 @@ export default function OngoingComplianceSupportPage() {
             <div className="rounded-2xl border border-red-200 bg-red-50 p-8">
               <p className="text-xs font-semibold uppercase tracking-widest text-red-500">Without Support</p>
               <p className="mt-4 font-display text-4xl font-bold text-ink-900">Drift</p>
-              <p className="mt-1 text-sm text-ink-500">Compliance posture</p>
+              <p className="mt-1 text-sm text-ink-500">Compliance status</p>
               <div className="mt-6 space-y-2.5 text-sm text-red-700">
                 <p className="flex items-center gap-2"><span>✗</span> Controls fall out of date</p>
                 <p className="flex items-center gap-2"><span>✗</span> Documentation becomes stale</p>
@@ -188,7 +188,7 @@ export default function OngoingComplianceSupportPage() {
           <div className="grid items-start gap-16 lg:grid-cols-2 lg:gap-24">
             <div>
               <AlertTriangle className="h-10 w-10 text-accent-300" />
-              <h2 className="mt-6 text-3xl !text-cream sm:text-4xl">Why Ongoing Support Matters</h2>
+              <h2 className="mt-6 text-3xl !text-cream sm:text-4xl">Why ongoing support matters</h2>
               <p className="mt-5 text-lg leading-relaxed text-accent-200">
                 Many organizations successfully complete readiness initiatives, audits, or certification
                 efforts — then systems change, employees leave, processes evolve, new risks emerge,
@@ -218,7 +218,7 @@ export default function OngoingComplianceSupportPage() {
         <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow">Ongoing Support Services</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Maintain Momentum After Certification</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Maintain momentum after certification</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               The most successful compliance programs are not driven by audits — they are driven by
               continuous improvement. We help organizations maintain momentum, improve security maturity,
@@ -243,7 +243,7 @@ export default function OngoingComplianceSupportPage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="eyebrow">What We Provide</p>
-              <h2 className="mt-4 text-3xl sm:text-4xl">Seven Ongoing Support Capabilities</h2>
+              <h2 className="mt-4 text-3xl sm:text-4xl">Seven ongoing support capabilities</h2>
             </div>
             <p className="hidden max-w-sm text-right text-ink-600 lg:block">
               From monitoring to audit prep — a program built for long-term compliance value.
@@ -266,7 +266,7 @@ export default function OngoingComplianceSupportPage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">How It Works</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Four Steps to Continuous Compliance</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Four steps to continuous compliance</h2>
           </div>
           <p className="hidden max-w-sm text-right text-ink-600 lg:block">
             A structured program — not ad-hoc firefighting before every audit.
@@ -280,7 +280,7 @@ export default function OngoingComplianceSupportPage() {
         <div className="container grid items-start gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow !text-accent-300">Compliance as a Service</p>
-            <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">Your Compliance Partner</h2>
+            <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">Your compliance partner</h2>
             <p className="mt-5 text-lg leading-relaxed text-accent-200">
               Many organizations cannot justify hiring compliance managers, security managers, or
               governance specialists full time. We provide access to experienced resources without
@@ -329,7 +329,7 @@ export default function OngoingComplianceSupportPage() {
           <div>
             <p className="eyebrow">Maintain Your Compliance Advantage</p>
             <h2 className="mt-4 text-3xl sm:text-4xl">
-              Keep Your Compliance Investment Delivering Value
+              Keep your compliance investment delivering value
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               Whether you&apos;re managing HIPAA, SOC 2, ISO 27001, PCI DSS, NIST, or CMMC initiatives,
@@ -354,7 +354,7 @@ export default function OngoingComplianceSupportPage() {
           </div>
 
           <div className="rounded-2xl border border-ink-200 bg-white p-10 shadow-lift lg:sticky lg:top-8">
-            <h3 className="text-2xl font-semibold text-ink-900">Schedule a Compliance Review</h3>
+            <h3 className="text-2xl font-semibold text-ink-900">Schedule a compliance review</h3>
             <p className="mt-1 text-sm text-ink-500">We respond within 1 business day.</p>
             <div className="mt-6">
               <LeadForm

@@ -25,12 +25,12 @@ export const metadata: Metadata = {
 const services = [
   {
     icon: RefreshCw,
-    title: "Updates & Maintenance",
+    title: "Updates & maintenance",
     body: "Platform, plugin, and dependency updates applied and tested — keeping your site current, stable, and compatible.",
   },
   {
     icon: Shield,
-    title: "Security Monitoring",
+    title: "Security monitoring",
     body: "24/7 monitoring for threats, intrusions, and vulnerabilities. Incidents addressed before they become outages.",
   },
   {
@@ -45,12 +45,12 @@ const services = [
   },
   {
     icon: Search,
-    title: "Performance Monitoring",
+    title: "Performance monitoring",
     body: "Lighthouse and Core Web Vitals tracked monthly. Performance regressions caught and fixed before they cost you rankings.",
   },
   {
     icon: FileEdit,
-    title: "Content Updates",
+    title: "Content updates",
     body: "Text, images, team pages, service listings, pricing — updated promptly without a support ticket queue.",
   },
 ];
@@ -88,7 +88,7 @@ const plans = [
       "Everything in Essential",
       "Daily backups",
       "Monthly SEO improvements",
-      "Core Web Vitals optimization",
+      "Faster page loads (Core Web Vitals)",
       "Up to 6 content updates/mo",
       "Priority support",
       "Quarterly strategy review",
@@ -105,7 +105,7 @@ const plans = [
       "Unlimited content updates",
       "Monthly blog post",
       "A/B testing",
-      "Conversion rate optimization",
+      "More visitors turned into enquiries",
       "Dedicated account manager",
       "Monthly video call",
     ],
@@ -115,10 +115,10 @@ const plans = [
 ];
 
 const steps = [
-  { n: "01", title: "Site Onboarding",    body: "We audit your current site, set up monitoring, configure backups, and document everything we need to manage it properly." },
-  { n: "02", title: "Baseline Work",      body: "We fix any critical issues identified in the audit — security gaps, performance problems, outdated plugins — in week one." },
-  { n: "03", title: "Monthly Cycle",      body: "Every month: updates applied, backups verified, performance checked, SEO work done, content updates handled." },
-  { n: "04", title: "Quarterly Review",   body: "We meet to review what was done, what improved, and what opportunities exist to grow traffic and conversions further." },
+  { n: "01", title: "Site onboarding",    body: "We audit your current site, set up monitoring, configure backups, and document everything we need to manage it properly." },
+  { n: "02", title: "Baseline work",      body: "We fix any critical issues identified in the audit — security gaps, performance problems, outdated plugins — in week one." },
+  { n: "03", title: "Monthly cycle",      body: "Every month: updates applied, backups verified, performance checked, SEO work done, content updates handled." },
+  { n: "04", title: "Quarterly review",   body: "We meet to review what was done, what improved, and what opportunities exist to grow traffic and conversions further." },
 ];
 
 const formFields = [
@@ -141,8 +141,8 @@ export default function CareGrowthPage() {
           <div>
             <p className="eyebrow">{pageName("/landing/care-growth", "Website Care & Growth Plan")}</p>
             <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-              Your Website.{" "}
-              <span className="text-accent-700">Professionally Managed.</span>
+              Your website.{" "}
+              <span className="text-accent-700">Professionally managed.</span>
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-ink-600">
               Stop firefighting your own website. A monthly plan that covers updates,
@@ -151,7 +151,7 @@ export default function CareGrowthPage() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#plans" className="btn-primary px-8 py-4 text-base">
-                See Plans & Pricing <ArrowRight className="h-5 w-5" />
+                See plans & pricing <ArrowRight className="h-5 w-5" />
               </a>
               <Link href="/landing/free-audit" className="btn-ghost px-8 py-4 text-base">
                 Get a free site audit first
@@ -202,7 +202,7 @@ export default function CareGrowthPage() {
             <div>
               <AlertTriangle className="h-10 w-10 text-brand-400" />
               <h2 className="mt-6 text-3xl !text-cream sm:text-4xl">
-                Your Website Is a Business Asset — Are You Treating It Like One?
+                Your website is a business asset — are you treating it like one?
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-ink-300">
                 Most businesses spend good money building a website — then leave it to
@@ -232,7 +232,7 @@ export default function CareGrowthPage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">What&apos;s Covered</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Six Things Handled Every Month</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Six things handled every month</h2>
           </div>
           <p className="hidden max-w-sm text-right text-ink-600 lg:block">
             Everything your site needs to stay healthy and keep improving.
@@ -254,7 +254,7 @@ export default function CareGrowthPage() {
         <div className="container">
           <div className="text-center">
             <p className="eyebrow">Plans & Pricing</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Simple Monthly Plans. No Contracts.</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Simple monthly plans. No contracts.</h2>
             <p className="mt-4 text-lg text-ink-600">Cancel anytime. No setup fees. Start within 48 hours.</p>
           </div>
           <div className="mt-16 grid gap-6 lg:grid-cols-3">
@@ -310,7 +310,7 @@ export default function CareGrowthPage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">How It Works</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Onboard Once. We Handle the Rest.</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Onboard once. We handle the rest.</h2>
           </div>
           <p className="hidden max-w-sm text-right text-ink-600 lg:block">
             Up and running within 48 hours of signing up.
@@ -325,7 +325,7 @@ export default function CareGrowthPage() {
           <div>
             <p className="eyebrow !text-accent-300">Why Redcloud</p>
             <h2 className="mt-4 text-3xl !text-cream sm:text-4xl">
-              We Treat Your Website Like a Business Asset, Not a Side Task
+              We treat your website like a business asset, not a side task
             </h2>
             <blockquote className="mt-10 border-l-4 border-accent-400 pl-6">
               <p className="text-xl italic leading-relaxed text-cream">
@@ -336,10 +336,9 @@ export default function CareGrowthPage() {
               <p className="mt-3 text-sm text-accent-400">— Redcloud Systems</p>
             </blockquote>
           </div>
-          <div className="grid gap-5 sm:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2">
             {[
               { value: "20+",    label: "Years engineering experience" },
-              { value: "250+",   label: "Active client installations" },
               { value: "48hr",   label: "Onboarding turnaround" },
             ].map((s) => (
               <div key={s.label} className="rounded-2xl border border-accent-700 bg-accent-800 p-8 text-center">
@@ -358,7 +357,7 @@ export default function CareGrowthPage() {
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 lg:items-start">
           <div>
             <p className="eyebrow">Get Started</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Stop Maintaining Your Site. Let Us Do It.</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Stop maintaining your site. Let us do it.</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-600">
               Tell us about your site and what&apos;s been frustrating you most. We&apos;ll
               recommend the right plan and have you onboarded within 48 hours.
@@ -391,7 +390,7 @@ export default function CareGrowthPage() {
           </div>
 
           <div className="rounded-2xl border border-ink-200 bg-white p-10 shadow-lift lg:sticky lg:top-8">
-            <h3 className="text-2xl font-semibold text-ink-900">Get Started Today</h3>
+            <h3 className="text-2xl font-semibold text-ink-900">Get started today</h3>
             <p className="mt-1 text-sm text-ink-500">We respond within 1 business day.</p>
             <div className="mt-6">
               <LeadForm
